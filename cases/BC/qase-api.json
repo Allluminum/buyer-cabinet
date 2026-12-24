@@ -216,7 +216,7 @@
   ]
  },
  {
-  "title": "Второй валидный веб-маршрут GET /order/853933 открывает кабинет заявки",
+  "title": "Второй валидный веб-маршрут /order/853933 (вкл. trailing slash и query-параметры) открывает кабинет",
   "description": "BUYER-CABINET · BC-HD-13",
   "preconditions": "1. Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.\n2. Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900.",
   "postconditions": "",
@@ -227,8 +227,8 @@
   "automation": 2,
   "steps": [
    {
-    "action": "Открыть напрямую URL «/order/853933».",
-    "expected_result": "Сервер отвечает HTTP 200 (index.html), загружается кабинет заявки № 853933 без ошибок в консоли.",
+    "action": "Открыть /order/853933, /order/853933/ и /order/853933?utm_source=review.",
+    "expected_result": "Все три варианта маршрута возвращают HTTP 200 HTML и отображают заявку № 853933 с итогом 131 786 ₽.",
     "data": ""
    }
   ]
@@ -1759,7 +1759,7 @@
   ]
  },
  {
-  "title": "PATCH /api/orders/853933/demo-state с невалидным stage возвращает 400",
+  "title": "PATCH /demo-state с невалидным stage или конфликтом scenario+stage возвращает 400",
   "description": "BUYER-CABINET · BC-AP-06",
   "preconditions": "1. Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
   "postconditions": "",
@@ -1770,8 +1770,8 @@
   "automation": 2,
   "steps": [
    {
-    "action": "Отправить PATCH с телом {\"stage\":\"hacked\"}.",
-    "expected_result": "HTTP 400, состояние в БД не изменяется.",
+    "action": "Отправить PATCH /api/orders/853933/demo-state с {stage: 'hacked'}, затем с {scenario: 'shipped', stage: 'received'}.",
+    "expected_result": "Оба запроса возвращают HTTP 400; второй содержит formErrors «Нельзя одновременно передавать scenario вместе со stage или paymentStatus».",
     "data": "{\"stage\":\"hacked\"}"
    }
   ]
@@ -2175,6 +2175,42 @@
    {
     "action": "Проверить в карточке № 10 на мобильном (390×844).",
     "expected_result": "Ширина и высота SVG в .item-pair__pending равны 14×14 px.",
+    "data": ""
+   }
+  ]
+ },
+ {
+  "title": "Клиентская валидация формы «Вопрос менеджеру» при превышении лимита 1000 символов (1001 символ)",
+  "description": "BUYER-CABINET · BC-CM-13",
+  "preconditions": "1. Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.\n2. Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900.",
+  "postconditions": "",
+  "severity": 4,
+  "priority": 2,
+  "type": 2,
+  "layer": 1,
+  "automation": 2,
+  "steps": [
+   {
+    "action": "Ввести в поле «Вопрос менеджеру» строку длиной 1001 символ и нажать «Отправить вопрос менеджеру».",
+    "expected_result": "Показывается ошибка «Максимум 1000 символов (сейчас 1001).», POST-запрос на /api/orders/853933/comments не отправляется.",
+    "data": "«я».repeat(1001)"
+   }
+  ]
+ },
+ {
+  "title": "Неизвестный маршрут /api/* возвращает 404 JSON даже без собранного фронтенда dist/",
+  "description": "BUYER-CABINET · BC-AP-17",
+  "preconditions": "1. Приложение запущено через createApp с несуществующим distDir и :memory: SQLite.",
+  "postconditions": "",
+  "severity": 3,
+  "priority": 2,
+  "type": 2,
+  "layer": 2,
+  "automation": 2,
+  "steps": [
+   {
+    "action": "Выполнить GET /api/missing.",
+    "expected_result": "HTTP 404, JSON {\"error\": \"Эндпоинт API не найден\"}.",
     "data": ""
    }
   ]

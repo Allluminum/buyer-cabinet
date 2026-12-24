@@ -4,7 +4,8 @@ Fullstack-прототип кабинета клиента торговой ко
 
 - **Работающее приложение:** https://cabinet.porcospinus.ru/
 - **Репозиторий:** https://github.com/Allluminum/buyer-cabinet
-- **Тест-кейсы (115 кейсов, 7 сьютов):** [`cases/BC/cases.md`](cases/BC/cases.md) (экспорт в Qase: [`cases/BC/qase.csv`](cases/BC/qase.csv), [`cases/BC/qase-api.json`](cases/BC/qase-api.json))
+- **Тест-кейсы (117 кейсов, 7 сьютов):** [`cases/BC/cases.md`](cases/BC/cases.md) (экспорт в Qase: [`cases/BC/qase.csv`](cases/BC/qase.csv), [`cases/BC/qase-api.json`](cases/BC/qase-api.json))
+- **Архитектура и правила проекта:** [`AGENTS.md`](AGENTS.md)
 
 > Все реквизиты, товарные позиции, цены и PDF-счёт являются учебными и не предназначены для реальных платежей.
 

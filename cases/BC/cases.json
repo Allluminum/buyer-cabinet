@@ -35,7 +35,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -69,7 +69,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -102,7 +102,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -134,7 +134,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -168,7 +168,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -201,7 +201,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -235,7 +235,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -267,7 +267,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -300,7 +300,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -332,7 +332,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -365,7 +365,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -398,12 +398,12 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
       "id": "BC-HD-13",
-      "title": "Второй валидный веб-маршрут GET /order/853933 открывает кабинет заявки",
+      "title": "Второй валидный веб-маршрут /order/853933 (вкл. trailing slash и query-параметры) открывает кабинет",
       "suite": "Шапка заявки и реквизиты",
       "type": "functional",
       "priority": "medium",
@@ -417,9 +417,9 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Открыть напрямую URL «/order/853933».",
+          "action": "Открыть /order/853933, /order/853933/ и /order/853933?utm_source=review.",
           "data": "",
-          "expected": "Сервер отвечает HTTP 200 (index.html), загружается кабинет заявки № 853933 без ошибок в консоли."
+          "expected": "Все три варианта маршрута возвращают HTTP 200 HTML и отображают заявку № 853933 с итогом 131 786 ₽."
         }
       ],
       "source": [
@@ -431,7 +431,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -467,7 +467,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -500,7 +500,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -533,7 +533,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -567,7 +567,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -601,7 +601,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -635,7 +635,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -667,7 +667,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -699,7 +699,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -737,7 +737,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -769,7 +769,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -807,7 +807,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -844,7 +844,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -877,7 +877,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -910,7 +910,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -942,7 +942,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -985,7 +985,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1023,7 +1023,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1061,7 +1061,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1094,7 +1094,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1127,7 +1127,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1160,7 +1160,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1191,7 +1191,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1222,7 +1222,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1253,7 +1253,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1284,7 +1284,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1318,7 +1318,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1351,7 +1351,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1384,7 +1384,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1416,7 +1416,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1448,7 +1448,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1483,7 +1483,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1516,7 +1516,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1548,7 +1548,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1581,7 +1581,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1614,7 +1614,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1646,7 +1646,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1678,7 +1678,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1710,7 +1710,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1742,7 +1742,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1774,7 +1774,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1806,7 +1806,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1838,7 +1838,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1875,7 +1875,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1912,7 +1912,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1947,7 +1947,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -1989,7 +1989,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2021,7 +2021,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2053,7 +2053,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2088,7 +2088,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2122,7 +2122,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2155,7 +2155,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2189,7 +2189,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2222,7 +2222,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2256,7 +2256,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2288,7 +2288,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2326,7 +2326,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2365,7 +2365,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2398,7 +2398,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2431,7 +2431,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2462,7 +2462,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2493,7 +2493,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2530,7 +2530,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2561,7 +2561,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2595,7 +2595,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2632,7 +2632,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2671,7 +2671,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2703,7 +2703,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2735,7 +2735,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2767,7 +2767,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2799,7 +2799,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2831,7 +2831,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2864,7 +2864,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2896,7 +2896,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2928,7 +2928,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2964,7 +2964,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -2995,7 +2995,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3026,7 +3026,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3057,7 +3057,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3088,7 +3088,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3119,12 +3119,12 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
       "id": "BC-AP-06",
-      "title": "PATCH /api/orders/853933/demo-state с невалидным stage возвращает 400",
+      "title": "PATCH /demo-state с невалидным stage или конфликтом scenario+stage возвращает 400",
       "suite": "REST API и бэкенд",
       "type": "functional",
       "priority": "medium",
@@ -3137,9 +3137,9 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Отправить PATCH с телом {\"stage\":\"hacked\"}.",
+          "action": "Отправить PATCH /api/orders/853933/demo-state с {stage: 'hacked'}, затем с {scenario: 'shipped', stage: 'received'}.",
           "data": "{\"stage\":\"hacked\"}",
-          "expected": "HTTP 400, состояние в БД не изменяется."
+          "expected": "Оба запроса возвращают HTTP 400; второй содержит formErrors «Нельзя одновременно передавать scenario вместе со stage или paymentStatus»."
         }
       ],
       "source": [
@@ -3150,7 +3150,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3181,7 +3181,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3217,7 +3217,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3253,7 +3253,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3284,7 +3284,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3316,7 +3316,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3347,7 +3347,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3378,7 +3378,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3410,7 +3410,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3446,7 +3446,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3478,7 +3478,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3511,7 +3511,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3544,7 +3544,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3577,7 +3577,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3610,7 +3610,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3643,7 +3643,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3675,7 +3675,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3712,7 +3712,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3744,7 +3744,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3776,7 +3776,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3809,7 +3809,7 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     },
     {
@@ -3847,7 +3847,68 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 25/25 + Playwright E2E 17/17"
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-13",
+      "title": "Клиентская валидация формы «Вопрос менеджеру» при превышении лимита 1000 символов (1001 символ)",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "negative",
+      "automation": "automated",
+      "status": "actual",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "steps": [
+        {
+          "action": "Ввести в поле «Вопрос менеджеру» строку длиной 1001 символ и нажать «Отправить вопрос менеджеру».",
+          "data": "«я».repeat(1001)",
+          "expected": "Показывается ошибка «Максимум 1000 символов (сейчас 1001).», POST-запрос на /api/orders/853933/comments не отправляется."
+        }
+      ],
+      "source": "src/components/SummarySidebar.tsx; src/api.ts; server/app.ts",
+      "autotest": "tests/e2e/cabinet.spec.ts › BC-CM-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-17",
+      "title": "Неизвестный маршрут /api/* возвращает 404 JSON даже без собранного фронтенда dist/",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "major",
+      "layer": "api",
+      "behavior": "negative",
+      "automation": "automated",
+      "status": "actual",
+      "preconditions": [
+        "Приложение запущено через createApp с несуществующим distDir и :memory: SQLite."
+      ],
+      "steps": [
+        {
+          "action": "Выполнить GET /api/missing.",
+          "data": "",
+          "expected": "HTTP 404, JSON {\"error\": \"Эндпоинт API не найден\"}."
+        }
+      ],
+      "source": "server/app.ts; tests/api.test.ts",
+      "autotest": "tests/api.test.ts › BC-AP-17",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 26/26 + Playwright E2E 17/17"
       }
     }
   ]
