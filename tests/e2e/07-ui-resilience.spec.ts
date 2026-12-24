@@ -108,6 +108,7 @@ test.describe('Сьют 7: Адаптивность, вёрстка и отка�
     await page.route('**/api/orders/853933/demo-state', (route) =>
       route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ error: 'Ошибка PATCH' }) }),
     );
+    await cab.openDemoMenu();
     await page.locator('.demo-bar').getByRole('button', { name: 'Сборка', exact: true }).click();
     await expect(page.locator('.error-banner')).toContainText('Ошибка PATCH');
     await expect(page.locator('.summary-amount__value')).toHaveText('131\u00A0786\u00A0₽');

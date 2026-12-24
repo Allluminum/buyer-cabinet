@@ -183,12 +183,30 @@ export function App() {
             <span className="brand__area">Кабинет покупателя</span>
           </div>
 
-          <nav className="topbar-nav" aria-label="Навигация по заявке">
-            <a href="#positions">Позиции</a>
-            <a href="#invoice">Счёт</a>
-            <a href="#payer">Реквизиты</a>
-            <a href="#manager">Менеджер</a>
-          </nav>
+          <div className="topbar-right">
+            <nav className="topbar-nav" aria-label="Навигация по заявке">
+              <a href="#positions">Позиции</a>
+              <a href="#invoice">Счёт</a>
+              <a href="#payer">Реквизиты</a>
+              <a href="#manager">Менеджер</a>
+            </nav>
+
+            {order && (
+              <DemoBar
+                currentStage={order.stage}
+                paymentStatus={order.paymentStatus}
+                allowedPaymentStatuses={order.allowedPaymentStatuses}
+                canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
+                busy={busy}
+                pendingStage={pendingAction?.kind === 'stage' ? pendingAction.id : null}
+                pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
+                pendingReset={pendingAction?.kind === 'reset'}
+                onSelectStage={handleSelectStage}
+                onChangePayment={handleChangePayment}
+                onReset={handleReset}
+              />
+            )}
+          </div>
         </div>
 
         <div
@@ -198,23 +216,6 @@ export function App() {
           <span className="top-progress__bar" />
         </div>
       </header>
-
-      {/* Единая встроенная демо-панель: ровно 2 оси — Этап × Оплата */}
-      {order && (
-        <DemoBar
-          currentStage={order.stage}
-          paymentStatus={order.paymentStatus}
-          allowedPaymentStatuses={order.allowedPaymentStatuses}
-          canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
-          busy={busy}
-          pendingStage={pendingAction?.kind === 'stage' ? pendingAction.id : null}
-          pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
-          pendingReset={pendingAction?.kind === 'reset'}
-          onSelectStage={handleSelectStage}
-          onChangePayment={handleChangePayment}
-          onReset={handleReset}
-        />
-      )}
 
       <main className="main-content">
         <div className="container">

@@ -53,7 +53,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
+    await cab.selectPayment('Частично');
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Подбираем товары');
     await expect(axes.nth(1)).toContainText('Оплачено частично');
@@ -108,7 +108,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await expect(page.locator('.status-axis').nth(1)).toContainText('Оплачено полностью');
   });
 
-  test('BC-ST-10 — Повторный клик по уже активному этапу в демо-панели не шлёт лишний запрос', async ({ page }) => {
+  test('BC-ST-10 — Повторный клик по уже активному этапу в демо-меню не шлёт лишний запрос', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
@@ -117,6 +117,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
       if (req.method() === 'PATCH' && req.url().includes('/demo-state')) patchCount += 1;
     });
 
+    await cab.openDemoMenu();
     await cab.demoBar.getByRole('button', { name: 'Подбор 9/10', exact: true }).click();
     await page.waitForTimeout(150);
     expect(patchCount).toBe(0);
@@ -126,9 +127,9 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
+    await cab.selectPayment('Частично');
     await expect(page.locator('.status-axis').nth(1)).toContainText('Оплачено частично');
-    await page.locator('.payment-switch').getByRole('button', { name: 'Ожидает оплаты' }).click();
+    await cab.selectPayment('Ожидает оплаты');
     await expect(page.locator('.status-axis').nth(1)).toContainText('Ожидает оплаты');
   });
 
@@ -137,9 +138,11 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.open();
 
     await cab.selectScenario('Готово 10/10');
+    await cab.openDemoMenu();
     const btns = page.locator('.payment-switch button');
     await expect(btns).toHaveCount(3);
     await page.locator('.payment-switch').getByRole('button', { name: 'Оплачено' }).click();
+    await cab.closeDemoMenu();
     await expect(page.locator('.order-summary-line')).toContainText('передаём заявку в комплектацию');
     await expect(page.locator('.order-summary-line--action')).toHaveCount(0);
   });
@@ -149,7 +152,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.open();
 
     await cab.selectScenario('Готово 10/10');
-    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
+    await cab.selectPayment('Частично');
     await expect(page.locator('.order-summary-line--action')).toContainText('доплатите остаток');
   });
 
@@ -159,7 +162,9 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
 
     for (const sc of ['Принята', 'Сборка', 'Отгрузка']) {
       await cab.selectScenario(sc);
+      await cab.openDemoMenu();
       await expect(page.locator('.payment-switch')).toHaveCount(0);
+      await cab.closeDemoMenu();
     }
   });
 
@@ -172,6 +177,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
       if (req.method() === 'PATCH' && req.url().includes('/demo-state')) patchCount += 1;
     });
 
+    await cab.openDemoMenu();
     await page.locator('.payment-switch').getByRole('button', { name: 'Ожидает оплаты' }).click();
     await page.waitForTimeout(150);
     expect(patchCount).toBe(0);
@@ -181,11 +187,18 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const cab = new CabinetPage(page);
     await cab.open();
 
+    await cab.openDemoMenu();
     const resetBtn = cab.demoBar.getByRole('button', { name: 'Сброс' });
     await expect(resetBtn).toHaveCount(0);
+    await cab.closeDemoMenu();
+
     await cab.selectScenario('Сборка');
+    await cab.openDemoMenu();
     await expect(resetBtn).toBeVisible();
+    await cab.closeDemoMenu();
+
     await cab.resetScenario();
+    await cab.openDemoMenu();
     await expect(resetBtn).toHaveCount(0);
   });
 
@@ -239,9 +252,10 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.open();
 
     await cab.selectScenario('Отгрузка');
-    await expect(cab.demoBar.getByRole('button', { name: 'Отгрузка', exact: true })).toHaveClass(/demo-chip--active/);
     await expect(page.locator('.stepper__item--current')).toContainText('Готово к отгрузке');
-    await expect(page.locator('.demo-payment-fixed')).toHaveText('Оплачено');
+    await cab.openDemoMenu();
+    await expect(cab.demoBar.getByRole('button', { name: 'Отгрузка', exact: true })).toHaveClass(/demo-chip--active/);
+    await expect(page.locator('.demo-payment-fixed')).toContainText('Оплачено');
   });
 
   test('BC-ST-21 — Статус оплаты обновляется для всех 4 статусов', async ({ page }) => {
@@ -255,7 +269,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await expect(payAxis).toContainText('Счёт не выставлен');
 
     await cab.selectScenario('Подбор 9/10');
-    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
+    await cab.selectPayment('Частично');
     await expect(payAxis).toContainText('Оплачено частично');
 
     await cab.selectScenario('Сборка');

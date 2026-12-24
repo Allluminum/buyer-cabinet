@@ -6,6 +6,7 @@ const SHOTS_DIR = path.join(process.cwd(), 'cases', 'BC', 'shots');
 export class CabinetPage {
   readonly page: Page;
   readonly title: Locator;
+  readonly demoTrigger: Locator;
   readonly demoBar: Locator;
   readonly positionsTableRows: Locator;
   readonly mobileItems: Locator;
@@ -18,6 +19,7 @@ export class CabinetPage {
   constructor(page: Page) {
     this.page = page;
     this.title = page.locator('#order-title');
+    this.demoTrigger = page.locator('.demo-trigger');
     this.demoBar = page.locator('.demo-bar');
     this.positionsTableRows = page.locator('table.positions-table tbody tr.pos-row');
     this.mobileItems = page.locator('.mobile-items .mobile-item');
@@ -36,20 +38,48 @@ export class CabinetPage {
     });
   }
 
+  async openDemoMenu(): Promise<void> {
+    if (!(await this.demoBar.isVisible())) {
+      await this.demoTrigger.click();
+      await expect(this.demoBar).toBeVisible();
+    }
+  }
+
+  async closeDemoMenu(): Promise<void> {
+    if (await this.demoBar.isVisible()) {
+      await this.page.keyboard.press('Escape');
+      await expect(this.demoBar).toBeHidden();
+    }
+  }
+
   async selectScenario(shortLabel: string): Promise<void> {
-    await test.step(`Выбрать демо-сценарий «${shortLabel}»`, async () => {
+    await test.step(`Выбрать демо-этап «${shortLabel}»`, async () => {
+      await this.openDemoMenu();
       const btn = this.demoBar.getByRole('button', { name: shortLabel, exact: true });
       await btn.click();
       await expect(btn).toHaveClass(/demo-chip--active/);
+      await this.closeDemoMenu();
+    });
+  }
+
+  async selectPayment(label: string): Promise<void> {
+    await test.step(`Выбрать статус оплаты «${label}»`, async () => {
+      await this.openDemoMenu();
+      const btn = this.demoBar.locator('.payment-switch').getByRole('button', { name: label });
+      await btn.click();
+      await expect(btn).toHaveClass(/payment-switch__btn--active/);
+      await this.closeDemoMenu();
     });
   }
 
   async resetScenario(): Promise<void> {
     await test.step('Сбросить сценарий к исходным данным', async () => {
+      await this.openDemoMenu();
       await this.demoBar.getByRole('button', { name: 'Сброс' }).click();
       await expect(this.demoBar.getByRole('button', { name: 'Подбор 9/10', exact: true })).toHaveClass(
         /demo-chip--active/,
       );
+      await this.closeDemoMenu();
     });
   }
 

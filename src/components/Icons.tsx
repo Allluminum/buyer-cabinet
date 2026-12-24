@@ -104,3 +104,21 @@ export function IconClose({ size = 12, className }: IconProps) {
     </svg>
   );
 }
+
+export function IconSliders({ size = 14, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path d="M2.5 4.5h11M2.5 11.5h11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="5.5" cy="4.5" r="1.75" fill="currentColor" />
+      <circle cx="10.5" cy="11.5" r="1.75" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconChevronDown({ size = 12, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
