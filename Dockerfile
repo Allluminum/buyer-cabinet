@@ -2,7 +2,7 @@ FROM node:24-slim AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY index.html tsconfig.json tsconfig.server.json vite.config.ts ./
 COPY shared ./shared
@@ -20,7 +20,7 @@ ENV HOST=0.0.0.0
 ENV DB_PATH=/app/state/cabinet.sqlite
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && mkdir -p /app/state
+RUN npm ci --omit=dev --ignore-scripts && mkdir -p /app/state
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/dist-server ./dist-server
