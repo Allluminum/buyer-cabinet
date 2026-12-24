@@ -30,7 +30,7 @@
         "data/order.json",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-01",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -65,7 +65,7 @@
         "data/order.json",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-02",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -99,7 +99,7 @@
         "data/order.json",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-03",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -132,7 +132,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-04",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -167,7 +167,7 @@
         "src/components/PositionsTable.tsx",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-05",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -201,7 +201,7 @@
         "materials/brief.md «Счёт»",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-06",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -236,7 +236,7 @@
         "src/components/OrderHeader.tsx",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-07",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -269,7 +269,7 @@
       "source": [
         "index.html"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-08",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -303,7 +303,7 @@
         "materials/brief.md:45",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-09",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -336,7 +336,7 @@
       "source": [
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-10",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -370,7 +370,7 @@
         "src/components/OrderHeader.tsx",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-11",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -404,7 +404,7 @@
         "materials/brief.md «Технические границы»",
         "server/app.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-12",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-12",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -438,7 +438,7 @@
         "server/app.ts",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-13",
+      "automation": "tests/e2e/01-header.spec.ts › BC-HD-13",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -475,7 +475,7 @@
         "src/components/OrderHeader.tsx",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-01",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -509,7 +509,7 @@
         "materials/brief.md «Отличайте процесс обработки заявки от оплаты»",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-02",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -543,7 +543,7 @@
         "materials/brief.md «Статусы глазами покупателя»",
         "src/components/StageStepper.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-03",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -578,7 +578,7 @@
         "server/statusMachine.ts",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-04",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -589,7 +589,7 @@
     },
     {
       "id": "BC-ST-05",
-      "title": "Переключение в сценарий «Частично оплачена» (matching / partially_paid)",
+      "title": "Переключение в состояние «Частично оплачено» на этапе «Подбор 9/10» (matching / partially_paid)",
       "suite": "Статусы обработки и оплаты",
       "type": "acceptance",
       "priority": "high",
@@ -603,9 +603,9 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Нажать «Частично оплачена» в панели демо-сценариев.",
+          "action": "Открыть поповер «Демо: Подбор 9/10» в шапке и выбрать статус оплаты «Частично».",
           "data": "",
-          "expected": "Обработка остаётся «Подбираем товары» («9 из 10 поз.»), оплата меняется на «Оплачено частично», описание этапа: «Предварительный счёт за 9 позиций оплачен. По 10-й позиции («Тройник DN160/110 45°», 4 шт.) менеджер завершает подбор у поставщиков.», блок действия: «Оплаченные 9 позиций уже зарезервированы; после оценки 10-й позиции выставим доплату.».",
+          "expected": "Обработка остаётся «Подбираем товары» («9 из 10 · 1 позиция в подборе»), оплата меняется на «Оплачено частично», описание этапа: «Предварительный счёт за 9 позиций оплачен. По 10-й позиции («Тройник DN160/110 45°», 4 шт.) менеджер завершает подбор у поставщиков.».",
           "screenshot": "shots/BC-ST-05-1.png"
         }
       ],
@@ -613,7 +613,7 @@
         "materials/brief.md «Отличайте процесс обработки заявки от оплаты»",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-05",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -648,7 +648,7 @@
         "server/statusMachine.ts",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-06",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -681,7 +681,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-07",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -714,7 +714,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-08",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -725,7 +725,7 @@
     },
     {
       "id": "BC-ST-09",
-      "title": "Переключение этапа кликом по элементу дорожки этапов (StageStepper)",
+      "title": "Трекер этапов (StageStepper) отображает ход заявки без кликабельных псевдо-табов",
       "suite": "Статусы обработки и оплаты",
       "type": "functional",
       "priority": "high",
@@ -739,21 +739,16 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Нажать на шаг 3 «Предложение готово» в блоке «Этапы обработки».",
+          "action": "Проверить, что в трекере этапов (.stepper) нет кликабельных кнопок, затем открыть поповер «Демо» и выбрать этап «Сборка».",
           "data": "",
-          "expected": "Заявка переходит в этап «Предложение готово» (10/10), сумма пересчитывается на «136 746 ₽»."
-        },
-        {
-          "action": "Нажать на шаг 4 «Комплектуем заказ».",
-          "data": "",
-          "expected": "Заявка переходит в этап «Комплектуем заказ», статус оплаты автоматически нормализуется в «Оплачено полностью»."
+          "expected": "В .stepper нет элементов button; заявка переходит в этап «Комплектуем заказ», активный узел трекера обновляется, статус оплаты автоматически нормализуется в «Оплачено полностью»."
         }
       ],
       "source": [
         "src/components/StageStepper.tsx",
         "server/app.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-09",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -764,7 +759,7 @@
     },
     {
       "id": "BC-ST-10",
-      "title": "Повторный клик по уже активному этапу в степпере не шлёт лишний запрос",
+      "title": "Повторный клик по уже активному этапу в демо-меню не шлёт лишний запрос",
       "suite": "Статусы обработки и оплаты",
       "type": "regression",
       "priority": "low",
@@ -778,7 +773,7 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Нажать на текущий активный этап 2 «Подбираем товары» в степпере.",
+          "action": "Открыть поповер «Демо: Подбор 9/10» и повторно нажать на активный этап «Подбор 9/10».",
           "data": "",
           "expected": "Лишний PATCH /demo-state не отправляется, состояние страницы не меняется."
         }
@@ -786,7 +781,7 @@
       "source": [
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-10",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -825,7 +820,7 @@
         "src/components/OrderHeader.tsx",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-11",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -863,7 +858,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-12",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-12",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -897,7 +892,7 @@
         "server/statusMachine.ts",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-13",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-13",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -931,7 +926,7 @@
         "src/components/OrderHeader.tsx",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-14",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-14",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -964,7 +959,7 @@
       "source": [
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-15",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-15",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -975,7 +970,7 @@
     },
     {
       "id": "BC-ST-16",
-      "title": "Кнопка «Исходные 9/10» появляется только при отличии от исходного состояния",
+      "title": "Кнопка «Сброс» появляется в демо-меню только при отличии от исходного состояния",
       "suite": "Статусы обработки и оплаты",
       "type": "functional",
       "priority": "medium",
@@ -989,26 +984,26 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Проверить панель демо-сценариев в исходном состоянии.",
+          "action": "Открыть поповер «Демо» в исходном состоянии.",
           "data": "",
-          "expected": "Кнопка «Исходные 9/10» скрыта."
+          "expected": "Кнопка «Сброс» скрыта."
         },
         {
-          "action": "Нажать «Отгрузка».",
+          "action": "Выбрать этап «Сборка» и снова открыть поповер «Демо».",
           "data": "",
-          "expected": "В панели появляется кнопка «Исходные 9/10»."
+          "expected": "В шапке поповера отображается кнопка «Сброс»."
         },
         {
-          "action": "Нажать «Исходные 9/10».",
+          "action": "Нажать «Сброс».",
           "data": "",
-          "expected": "Заявка возвращается в «Подбираем товары» (9/10, 131 786 ₽, «Ожидает оплаты»), кнопка «Исходные 9/10» скрывается."
+          "expected": "Заявка возвращается в «Подбираем товары» (9/10, 131 786 ₽, «Ожидает оплаты»), кнопка «Сброс» скрывается."
         }
       ],
       "source": [
         "src/components/DemoBar.tsx",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-16",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-16",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1047,7 +1042,7 @@
         "src/api.ts",
         "server/db.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-17",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-17",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1086,7 +1081,7 @@
         "server/db.ts",
         "server/app.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-18",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-18",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1120,7 +1115,7 @@
         "materials/brief.md «Статусы глазами покупателя»",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-19",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-19",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1131,7 +1126,7 @@
     },
     {
       "id": "BC-ST-20",
-      "title": "Отображение активного чипа demo-chip--active в DemoBar при клике по степперу",
+      "title": "Синхронизация трекера и фиксированного бейджа оплаты на этапе «Отгрузка»",
       "suite": "Статусы обработки и оплаты",
       "type": "functional",
       "priority": "medium",
@@ -1145,16 +1140,16 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Кликнуть в степпере на «Готово к отгрузке».",
+          "action": "Открыть поповер «Демо» и выбрать этап «Отгрузка», затем снова открыть поповер.",
           "data": "",
-          "expected": "В верхней панели DemoBar кнопка «Отгрузка» получает класс demo-chip--active и aria-pressed=true."
+          "expected": "Трекер показывает текущий этап «Готово к отгрузке», в поповере пункт «Отгрузка» имеет класс demo-chip--active, а вместо переключателя оплаты показан фиксированный бейдж «Оплачено — фиксирован для этого этапа»."
         }
       ],
       "source": [
         "src/components/DemoBar.tsx",
         "src/components/StageStepper.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-20",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-20",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1165,7 +1160,7 @@
     },
     {
       "id": "BC-ST-21",
-      "title": "Пояснение статуса оплаты (paymentInfo.description) обновляется для всех 4 статусов",
+      "title": "Статус оплаты обновляется для всех 4 статусов",
       "suite": "Статусы обработки и оплаты",
       "type": "functional",
       "priority": "medium",
@@ -1179,16 +1174,16 @@
       "postconditions": [],
       "steps": [
         {
-          "action": "Проверить .status-axis__desc на состояниях Принята (not_invoiced), Подбор 9/10 (unpaid), Частично оплачена (partially_paid), Сборка (paid).",
+          "action": "Последовательно переключить состояния через поповер «Демо»: исходное (unpaid) → «Принята» (not_invoiced) → «Подбор 9/10» + оплата «Частично» (partially_paid) → «Сборка» (paid).",
           "data": "",
-          "expected": "На каждом состоянии выводится соответствующий текст из PAYMENT_DEFINITIONS[status].description."
+          "expected": "В строке «Оплата» отображаются соответственно: «Ожидает оплаты», «Счёт не выставлен», «Оплачено частично», «Оплачено полностью»."
         }
       ],
       "source": [
         "server/statusMachine.ts",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-21",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-21",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1220,7 +1215,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-ST-22",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-22 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1252,7 +1247,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-ST-23",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-23 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1284,7 +1279,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-ST-24",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-24 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1316,7 +1311,7 @@
       "source": [
         "server/statusMachine.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-ST-25",
+      "automation": "tests/e2e/02-statuses.spec.ts › BC-ST-25 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1351,7 +1346,7 @@
         "data/order.json",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-01",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1385,7 +1380,7 @@
         "materials/brief.md «Товарные позиции»",
         "data/order.json"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-02",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1419,7 +1414,7 @@
         "materials/brief.md «Визуальное оформление»",
         "data/order.json"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-03",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1452,7 +1447,7 @@
       "source": [
         "data/order.json"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-04",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1485,7 +1480,7 @@
       "source": [
         "data/order.json"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-05",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1521,7 +1516,7 @@
         "data/order.json",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-06",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1555,7 +1550,7 @@
         "materials/brief.md «Необработанные позиции и итог»",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-07",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1588,7 +1583,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-08",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1622,7 +1617,7 @@
         "server/statusMachine.ts",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-09",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1656,7 +1651,7 @@
         "server/statusMachine.ts",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-10",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1689,7 +1684,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-11",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1722,7 +1717,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-12",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-12",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1755,7 +1750,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-13",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-13",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1788,7 +1783,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-14",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-14",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1821,7 +1816,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-15",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-15",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1854,7 +1849,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-16",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-16",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1887,7 +1882,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-17",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-17",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1925,7 +1920,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-18",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-18",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1963,7 +1958,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-19",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-19",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -1999,7 +1994,7 @@
         "src/components/PositionsTable.tsx",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-20",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-20",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2042,7 +2037,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-21",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-21",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2075,7 +2070,7 @@
         "materials/brief.md «Необработанные позиции и итог»",
         "server/statusMachine.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-IT-22",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-22 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2108,7 +2103,7 @@
         "data/order.json",
         "data/positions.csv"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-IT-23",
+      "automation": "tests/e2e/03-positions.spec.ts › BC-IT-23 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2144,7 +2139,7 @@
         "src/components/PositionsTable.tsx",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-01",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2179,7 +2174,7 @@
         "server/app.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-02",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2213,7 +2208,7 @@
         "server/app.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-03",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2248,7 +2243,7 @@
         "server/statusMachine.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-04",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2282,7 +2277,7 @@
         "server/statusMachine.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-05",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2317,7 +2312,7 @@
         "server/app.ts",
         "src/components/OrderHeader.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-06",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2350,7 +2345,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-07",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2389,7 +2384,7 @@
         "server/db.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-08",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2429,7 +2424,7 @@
         "src/components/OrderHeader.tsx",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-09",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2463,7 +2458,7 @@
         "server/app.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-10",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2497,7 +2492,7 @@
         "data/order.json",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-11",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2529,7 +2524,7 @@
       "source": [
         "shared/types.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-IN-12",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-12 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2561,7 +2556,7 @@
       "source": [
         "shared/types.ts"
       ],
-      "automation": "tests/statusMachine.test.ts › BC-IN-13",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-13 (+ tests/statusMachine.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2599,7 +2594,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-14",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-14",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2631,7 +2626,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-IN-15",
+      "automation": "tests/e2e/04-invoice.spec.ts › BC-IN-15 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2666,7 +2661,7 @@
         "server/app.ts",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-01",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2704,7 +2699,7 @@
       "source": [
         "server/db.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-02",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2744,7 +2739,7 @@
         "src/components/PositionsTable.tsx",
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-03",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2777,7 +2772,7 @@
       "source": [
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-04",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2810,7 +2805,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-05",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2843,7 +2838,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-06",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2876,7 +2871,7 @@
       "source": [
         "server/db.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-07",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2909,7 +2904,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-08",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2943,7 +2938,7 @@
         "server/db.ts",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-09",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -2976,7 +2971,7 @@
       "source": [
         "server/db.ts"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-10",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3009,7 +3004,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-11",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3046,7 +3041,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-CM-12",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-12 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3078,7 +3073,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-01",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-01 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3110,7 +3105,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-02",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-02 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3142,7 +3137,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-03",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-03 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3174,7 +3169,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-04",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-04 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3206,7 +3201,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-05",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-05 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3238,7 +3233,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-06",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-06 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3270,7 +3265,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-07",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-07 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3307,7 +3302,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-08",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-08 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3344,7 +3339,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-09",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-09 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3376,7 +3371,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-10",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-10 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3409,7 +3404,7 @@
         "server/app.ts",
         "server/db.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-11",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-11 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3441,7 +3436,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-12",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-12 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3473,7 +3468,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-13",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-13 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3506,7 +3501,7 @@
         "server/app.ts",
         "server/db.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-14",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-14 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3543,7 +3538,7 @@
       "source": [
         "server/app.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-15",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-15 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3576,7 +3571,7 @@
         "server/app.ts",
         "server/db.ts"
       ],
-      "automation": "tests/api.test.ts › BC-AP-16",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-16 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3610,7 +3605,7 @@
         "materials/brief.md «Визуальное оформление»",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-01",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-01",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3644,7 +3639,7 @@
         "src/main.tsx",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-02",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-02",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3678,7 +3673,7 @@
         "src/main.tsx",
         "index.html"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-03",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-03",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3712,7 +3707,7 @@
         "materials/brief.md «Срок и проверка»",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-04",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-04",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3746,7 +3741,7 @@
         "materials/brief.md «Визуальное оформление»",
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-05",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-05",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3779,7 +3774,7 @@
       "source": [
         "src/styles/main.css"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-06",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-06",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3817,7 +3812,7 @@
       "source": [
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-07",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-07",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3850,7 +3845,7 @@
       "source": [
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-08",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-08",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3883,7 +3878,7 @@
       "source": [
         "src/components/SummarySidebar.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-09",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-09",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3917,7 +3912,7 @@
         "src/styles/main.css",
         "src/App.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-10",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-10",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3956,7 +3951,7 @@
         "src/styles/main.css",
         "src/components/PositionsTable.tsx"
       ],
-      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-11",
+      "automation": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-11",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
@@ -3974,7 +3969,7 @@
       "severity": "normal",
       "layer": "e2e",
       "behavior": "negative",
-      "automation": "automated",
+      "automation": "tests/e2e/05-comments.spec.ts › BC-CM-13",
       "status": "actual",
       "preconditions": [
         "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
@@ -4005,7 +4000,7 @@
       "severity": "major",
       "layer": "api",
       "behavior": "negative",
-      "automation": "automated",
+      "automation": "tests/e2e/06-api.spec.ts › BC-AP-17 (+ tests/api.test.ts)",
       "status": "actual",
       "preconditions": [
         "Приложение запущено через createApp с несуществующим distDir и :memory: SQLite."
