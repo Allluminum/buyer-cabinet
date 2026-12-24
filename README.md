@@ -2,7 +2,7 @@
 
 Fullstack-прототип кабинета клиента торговой компании для отслеживания обработки входящей заявки, подбора позиций поставщиков, статуса оплаты и скачивания PDF-счёта.
 
-- **Работающее приложение:** https://cabinet.sites.porcospinus.ru/
+- **Работающее приложение:** https://cabinet.porcospinus.ru/
 - **Репозиторий:** https://github.com/Allluminum/buyer-cabinet
 - **Тест-кейсы (115 кейсов, 7 сьютов):** [`cases/BC/cases.md`](cases/BC/cases.md) (экспорт в Qase: [`cases/BC/qase.csv`](cases/BC/qase.csv), [`cases/BC/qase-api.json`](cases/BC/qase-api.json))
 
