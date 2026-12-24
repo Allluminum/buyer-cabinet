@@ -2,22 +2,59 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DemoScenarioId, OrderItem, OrderStage, OrderViewResponse, PaymentStatus } from '../shared/types';
 import { fetchOrder, resetDemoOrder, submitOrderComment, updateDemoState } from './api';
 import { DemoBar } from './components/DemoBar';
+import { IconCheck, IconSpinner } from './components/Icons';
 import { OrderHeader } from './components/OrderHeader';
+import { OrderSkeleton } from './components/OrderSkeleton';
 import { PositionsTable } from './components/PositionsTable';
 import { StageStepper } from './components/StageStepper';
 import { SummarySidebar } from './components/SummarySidebar';
 
 const DEFAULT_ORDER_NUMBER = '853933';
 
+type PendingAction =
+  | { kind: 'scenario'; id: DemoScenarioId }
+  | { kind: 'stage'; id: OrderStage }
+  | { kind: 'payment'; id: PaymentStatus }
+  | { kind: 'reset' }
+  | null;
+
+interface ToastState {
+  id: number;
+  text: string;
+}
+
 export function App() {
   const [order, setOrder] = useState<OrderViewResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
+  const [retrying, setRetrying] = useState(false);
+  const [pendingAction, setPendingAction] = useState<PendingAction>(null);
+  const [submittingComment, setSubmittingComment] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<OrderItem | null>(null);
-  const downloadRefreshTimerRef = useRef<number | null>(null);
+  const [toast, setToast] = useState<ToastState | null>(null);
 
-  const load = useCallback(async () => {
+  const downloadRefreshTimerRef = useRef<number | null>(null);
+  const downloadSpinnerTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const busy = pendingAction !== null;
+  const topProgressActive = loading || retrying || busy || submittingComment || downloadingPdf;
+
+  const showToast = useCallback((text: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ id: Date.now(), text });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+    }, 2400);
+  }, []);
+
+  const load = useCallback(async (isRetry = false) => {
+    if (isRetry) {
+      setRetrying(true);
+    }
     try {
       setError(null);
       const data = await fetchOrder(DEFAULT_ORDER_NUMBER);
@@ -26,25 +63,33 @@ export function App() {
       setError(err instanceof Error ? err.message : 'Не удалось загрузить заявку');
     } finally {
       setLoading(false);
+      setRetrying(false);
     }
   }, []);
 
   useEffect(() => {
-    void load();
+    void load(false);
     return () => {
       if (downloadRefreshTimerRef.current !== null) {
         window.clearTimeout(downloadRefreshTimerRef.current);
+      }
+      if (downloadSpinnerTimerRef.current !== null) {
+        window.clearTimeout(downloadSpinnerTimerRef.current);
+      }
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
       }
     };
   }, [load]);
 
   const runMutation = async (
+    pending: Exclude<PendingAction, null>,
     action: (orderNumber: string) => Promise<OrderViewResponse>,
     fallbackError: string,
     onSuccess?: () => void,
   ) => {
     if (!order) return;
-    setBusy(true);
+    setPendingAction(pending);
     setError(null);
     try {
       const updated = await action(order.number);
@@ -53,27 +98,58 @@ export function App() {
     } catch (err) {
       setError(err instanceof Error ? err.message : fallbackError);
     } finally {
-      setBusy(false);
+      setPendingAction(null);
     }
   };
 
-  const handleSelectScenario = (scenario: DemoScenarioId) =>
-    runMutation((num) => updateDemoState(num, { scenario }), 'Не удалось переключить состояние');
+  const handleSelectScenario = (scenario: DemoScenarioId) => {
+    if (!order || scenario === order.activeScenario) return;
+    void runMutation(
+      { kind: 'scenario', id: scenario },
+      (num) => updateDemoState(num, { scenario }),
+      'Не удалось переключить состояние',
+    );
+  };
 
   const handleSelectStage = (stage: OrderStage) => {
     if (!order || stage === order.stage) return;
-    void runMutation((num) => updateDemoState(num, { stage }), 'Не удалось переключить этап');
+    void runMutation(
+      { kind: 'stage', id: stage },
+      (num) => updateDemoState(num, { stage }),
+      'Не удалось переключить этап',
+    );
   };
 
   const handleChangePayment = (paymentStatus: PaymentStatus) => {
     if (!order || paymentStatus === order.paymentStatus) return;
-    void runMutation((num) => updateDemoState(num, { paymentStatus }), 'Не удалось изменить статус оплаты');
+    void runMutation(
+      { kind: 'payment', id: paymentStatus },
+      (num) => updateDemoState(num, { paymentStatus }),
+      'Не удалось изменить статус оплаты',
+    );
   };
 
   const handleReset = () =>
-    runMutation((num) => resetDemoOrder(num), 'Не удалось сбросить состояние', () => setSelectedItem(null));
+    runMutation(
+      { kind: 'reset' },
+      (num) => resetDemoOrder(num),
+      'Не удалось сбросить состояние',
+      () => {
+        setSelectedItem(null);
+        showToast('Исходные данные заявки восстановлены');
+      },
+    );
 
   const handleDownloadInvoice = () => {
+    setDownloadingPdf(true);
+    showToast('Счёт PDF загружается');
+    if (downloadSpinnerTimerRef.current !== null) {
+      window.clearTimeout(downloadSpinnerTimerRef.current);
+    }
+    downloadSpinnerTimerRef.current = window.setTimeout(() => {
+      setDownloadingPdf(false);
+    }, 1050);
+
     if (downloadRefreshTimerRef.current !== null) {
       window.clearTimeout(downloadRefreshTimerRef.current);
     }
@@ -96,9 +172,15 @@ export function App() {
 
   const handleSubmitComment = async (message: string, itemId: number | null) => {
     if (!order) return;
-    await submitOrderComment(order.number, { itemId, message });
-    const updated = await fetchOrder(order.number);
-    setOrder(updated);
+    setSubmittingComment(true);
+    try {
+      await submitOrderComment(order.number, { itemId, message });
+      const updated = await fetchOrder(order.number);
+      setOrder(updated);
+      showToast('Вопрос отправлен менеджеру');
+    } finally {
+      setSubmittingComment(false);
+    }
   };
 
   return (
@@ -118,6 +200,13 @@ export function App() {
             <a href="#manager">Менеджер</a>
           </nav>
         </div>
+
+        <div
+          className={`top-progress${topProgressActive ? ' top-progress--active' : ''}`}
+          aria-hidden="true"
+        >
+          <span className="top-progress__bar" />
+        </div>
       </header>
 
       <main className="main-content">
@@ -125,20 +214,28 @@ export function App() {
           {error && (
             <div className="error-banner" role="alert">
               <span>{error}</span>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => void load()}>
-                Повторить
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                disabled={retrying}
+                onClick={() => void load(true)}
+              >
+                {retrying && <IconSpinner size={12} />}
+                <span>Повторить</span>
               </button>
             </div>
           )}
 
           {loading && !order ? (
-            <div className="loading-box">Загрузка заявки № {DEFAULT_ORDER_NUMBER}…</div>
+            <OrderSkeleton />
           ) : order ? (
-            <div className="workspace-grid">
+            <div className={`workspace-grid${busy ? ' workspace-grid--syncing' : ''}`}>
               <div className="workspace-main">
                 <OrderHeader
                   order={order}
                   busy={busy}
+                  pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
+                  downloadingPdf={downloadingPdf}
                   onDownloadInvoice={handleDownloadInvoice}
                   onChangePayment={handleChangePayment}
                 />
@@ -146,6 +243,7 @@ export function App() {
                 <StageStepper
                   stages={order.stages}
                   busy={busy}
+                  pendingStage={pendingAction?.kind === 'stage' ? pendingAction.id : null}
                   onSelectStage={handleSelectStage}
                 />
 
@@ -155,16 +253,20 @@ export function App() {
                   pendingCount={order.pendingCount}
                   totalKopecks={order.totalKopecks}
                   isTotalFinal={order.isTotalFinal}
+                  syncing={busy}
                   onAskAboutItem={handleAskAboutItem}
                 />
               </div>
 
               <SummarySidebar
                 order={order}
+                syncing={busy}
+                downloadingPdf={downloadingPdf}
                 selectedItemForQuestion={selectedItem}
                 onClearSelectedItem={() => setSelectedItem(null)}
                 onDownloadInvoice={handleDownloadInvoice}
                 onSubmitComment={handleSubmitComment}
+                onNotify={showToast}
               />
             </div>
           ) : null}
@@ -184,9 +286,18 @@ export function App() {
           activeScenario={order.activeScenario}
           canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
           busy={busy}
+          pendingScenario={pendingAction?.kind === 'scenario' ? pendingAction.id : null}
+          pendingReset={pendingAction?.kind === 'reset'}
           onSelectScenario={handleSelectScenario}
           onReset={handleReset}
         />
+      )}
+
+      {toast && (
+        <div key={toast.id} className="toast" role="status" aria-live="polite">
+          <IconCheck size={13} className="toast__icon" />
+          <span>{toast.text}</span>
+        </div>
       )}
     </div>
   );

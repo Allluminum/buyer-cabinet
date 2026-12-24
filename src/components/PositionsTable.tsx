@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { OrderItem } from '../../shared/types';
 import { formatRub, pluralPositions } from '../../shared/types';
-import { IconMessage, IconSearch } from './Icons';
+import { IconClose, IconMessage, IconSearch } from './Icons';
 
 type FilterMode = 'all' | 'matched' | 'pending';
 
@@ -11,6 +11,7 @@ interface PositionsTableProps {
   pendingCount: number;
   totalKopecks: number;
   isTotalFinal: boolean;
+  syncing: boolean;
   onAskAboutItem: (item: OrderItem) => void;
 }
 
@@ -20,6 +21,7 @@ export function PositionsTable({
   pendingCount,
   totalKopecks,
   isTotalFinal,
+  syncing,
   onAskAboutItem,
 }: PositionsTableProps) {
   const [filter, setFilter] = useState<FilterMode>('all');
@@ -41,7 +43,11 @@ export function PositionsTable({
   }, [items, filter, query]);
 
   return (
-    <section className="positions-section" id="positions" aria-labelledby="positions-heading">
+    <section
+      className={`positions-section reveal reveal--3${syncing ? ' is-syncing' : ''}`}
+      id="positions"
+      aria-labelledby="positions-heading"
+    >
       <div className="positions-section__header">
         <div className="filter-tabs" role="tablist" aria-label="Фильтр позиций">
           <h2 id="positions-heading" className="sr-only">
@@ -85,6 +91,16 @@ export function PositionsTable({
             placeholder="Название или артикул"
             aria-label="Поиск по товарным позициям"
           />
+          {query.length > 0 && (
+            <button
+              type="button"
+              className="search-field__clear"
+              onClick={() => setQuery('')}
+              aria-label="Очистить поиск"
+            >
+              <IconClose size={11} />
+            </button>
+          )}
         </label>
       </div>
 
@@ -200,7 +216,10 @@ export function PositionsTable({
                         ? `Итого по ${processedCount} позициям`
                         : `Предварительно по ${processedCount} позициям · ещё ${pluralPositions(pendingCount)} в подборе`}
                   </td>
-                  <td className="col-total num table-summary-row__value">
+                  <td
+                    key={`${totalKopecks}-${processedCount}`}
+                    className="col-total num table-summary-row__value data-flash"
+                  >
                     {processedCount > 0 ? formatRub(totalKopecks) : 'Оценивается'}
                   </td>
                   <td colSpan={2} />

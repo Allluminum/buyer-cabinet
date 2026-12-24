@@ -19,14 +19,16 @@ export function getDemoSessionId(): string {
   }
 }
 
-async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
-  const headers = new Headers(init?.headers);
-  headers.set('X-Demo-Session', getDemoSessionId());
-  if (init?.body && !headers.has('Content-Type')) {
-    headers.set('Content-Type', 'application/json');
+declare global {
+  interface Window {
+    __INITIAL_ORDER_FETCH__?: {
+      orderNumber: string;
+      promise: Promise<Response>;
+    };
   }
+}
 
-  const res = await fetch(url, { ...init, headers });
+async function parseJsonResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let errText = `Ошибка сервера (${res.status})`;
     try {
@@ -55,7 +57,28 @@ async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
-export function fetchOrder(orderNumber = '853933'): Promise<OrderViewResponse> {
+async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
+  const headers = new Headers(init?.headers);
+  headers.set('X-Demo-Session', getDemoSessionId());
+  if (init?.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const res = await fetch(url, { ...init, headers });
+  return parseJsonResponse<T>(res);
+}
+
+export async function fetchOrder(orderNumber = '853933'): Promise<OrderViewResponse> {
+  if (
+    typeof window !== 'undefined' &&
+    window.__INITIAL_ORDER_FETCH__ &&
+    window.__INITIAL_ORDER_FETCH__.orderNumber === orderNumber
+  ) {
+    const prefetched = window.__INITIAL_ORDER_FETCH__.promise;
+    window.__INITIAL_ORDER_FETCH__ = undefined;
+    const res = await prefetched;
+    return parseJsonResponse<OrderViewResponse>(res);
+  }
   return apiRequest<OrderViewResponse>(`/api/orders/${encodeURIComponent(orderNumber)}`);
 }
 

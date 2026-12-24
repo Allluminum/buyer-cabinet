@@ -119,8 +119,176 @@ textarea {
 /* ── 1. Лёгкая верхняя строка (без тяжести и лишних декораций) ──────────── */
 
 .site-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.top-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.top-progress--active {
+  opacity: 1;
+}
+
+.top-progress__bar {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--ink) 45%, var(--blue) 80%, transparent 100%);
+  transform: translateX(-100%);
+  animation: topProgressSlide 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes topProgressSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.icon-spinner {
+  flex-shrink: 0;
+  animation: spin 0.72s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Каскадное появление и мягкая вспышка обновлённых данных */
+.reveal {
+  animation: revealUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal--1 {
+  animation-delay: 0ms;
+}
+
+.reveal--2 {
+  animation-delay: 35ms;
+}
+
+.reveal--3 {
+  animation-delay: 70ms;
+}
+
+.reveal--4 {
+  animation-delay: 95ms;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.data-flash {
+  animation: dataFlash 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dataFlash {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.is-syncing {
+  opacity: 0.68;
+  transition: opacity 0.16s ease;
+}
+
+/* Структурный shimmer-скелетон первой загрузки */
+.sk {
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f0f0ee 25%, #e5e5e1 50%, #f0f0ee 75%);
+  background-size: 220% 100%;
+  animation: skShimmer 1.35s ease-in-out infinite;
+}
+
+.sk--title {
+  border-radius: 7px;
+}
+
+.sk--btn {
+  border-radius: 7px;
+}
+
+.sk--step {
+  height: 30px;
+  border-radius: 5px;
+}
+
+.sk-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stepper-skeleton {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.table-skeleton {
+  border-top: 1px solid var(--line);
+}
+
+.table-skeleton__row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 64px 80px 92px;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-skeleton__name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@keyframes skShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
 }
 
 .site-topbar__inner {
@@ -330,6 +498,9 @@ textarea {
 }
 
 .payment-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 3px 8px;
   font-size: 12px;
   font-weight: 500;
@@ -338,17 +509,28 @@ textarea {
   border: 0;
   border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
 }
 
 .payment-switch__btn:hover:not(:disabled) {
   color: var(--ink);
 }
 
+.payment-switch__btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
 .payment-switch__btn--active {
   background: var(--bg);
   color: var(--ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.payment-switch__btn--pending {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  opacity: 1 !important;
 }
 
 .order-summary-line {
@@ -381,29 +563,45 @@ textarea {
 }
 
 .stepper__btn {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 2px 8px 0;
+  padding: 8px 2px 9px 0;
   background: transparent;
   border: 0;
   border-bottom: 2px solid var(--line);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.12s ease, color 0.12s ease;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.stepper__btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stepper__btn:hover:not(:disabled) {
   border-bottom-color: var(--ink-secondary);
 }
 
-.stepper__item--completed .stepper__btn {
-  border-bottom-color: var(--ink);
+.stepper__item--completed .stepper__btn::after,
+.stepper__item--current .stepper__btn::after {
+  transform: scaleX(1);
 }
 
-.stepper__item--current .stepper__btn {
-  border-bottom-color: var(--ink);
+.stepper__item--pending .stepper__btn::after {
+  background: var(--blue);
+  transform: scaleX(1);
 }
 
 .stepper__dot {
@@ -416,6 +614,7 @@ textarea {
   flex-shrink: 0;
   border: 1.5px solid var(--line-strong);
   color: #ffffff;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .stepper__item--completed .stepper__dot {
@@ -426,6 +625,16 @@ textarea {
 .stepper__item--current .stepper__dot {
   border-color: var(--ink);
   background: radial-gradient(circle, var(--ink) 40%, transparent 45%);
+}
+
+.stepper__item--pending .stepper__dot {
+  border-color: transparent;
+  background: transparent;
+  color: var(--blue);
+}
+
+.stepper__item--pending .stepper__title {
+  color: var(--ink);
 }
 
 .stepper__title {
@@ -507,18 +716,41 @@ textarea {
 .search-field input {
   width: 240px;
   height: 34px;
-  padding: 0 10px 0 30px;
+  padding: 0 28px 0 30px;
   font-size: 13px;
   background: var(--rail-bg);
   border: 1px solid var(--line);
   border-radius: 6px;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .search-field input:focus {
   outline: none;
   border-color: var(--ink);
   background: var(--bg);
+  box-shadow: 0 0 0 3px rgba(17, 17, 16, 0.06);
+}
+
+.search-field__clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.search-field__clear:hover {
+  color: var(--ink);
+  background: var(--hover-bg);
 }
 
 .empty-state {
@@ -691,6 +923,19 @@ textarea {
   border-radius: 50%;
   background: var(--amber);
   flex-shrink: 0;
+  animation: pendingPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pendingPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.35);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(180, 83, 9, 0);
+    opacity: 0.7;
+  }
 }
 
 .pending-val {
@@ -827,7 +1072,11 @@ textarea {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .btn--primary {
@@ -837,6 +1086,11 @@ textarea {
 
 .btn--primary:hover {
   background: #2b2b28;
+  box-shadow: 0 4px 12px rgba(17, 17, 16, 0.14);
+}
+
+.btn--loading {
+  opacity: 0.88;
 }
 
 .btn--ghost {
@@ -963,11 +1217,22 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 5px;
   cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
 }
 
 .copy-btn:hover {
   color: var(--ink);
   border-color: var(--line-strong);
+}
+
+.copy-btn:active {
+  transform: scale(0.96);
+}
+
+.copy-btn--copied {
+  color: var(--green);
+  border-color: rgba(21, 128, 61, 0.35);
+  background: #f0fdf4;
 }
 
 .inline-link {
@@ -1005,6 +1270,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--ink-secondary);
+  animation: commentIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .comment-context__clear {
@@ -1052,6 +1318,18 @@ textarea {
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 6px;
+  animation: commentIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes commentIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .comment-item__meta {
@@ -1098,6 +1376,18 @@ textarea {
   transform: translateX(-50%);
   z-index: 40;
   max-width: calc(100vw - 24px);
+  animation: demoBarIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes demoBarIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 .demo-bar__pill {
@@ -1106,6 +1396,7 @@ textarea {
   gap: 6px;
   padding: 5px 8px 5px 12px;
   background: rgba(20, 20, 19, 0.94);
+  backdrop-filter: blur(10px);
   color: #f4f4f2;
   border-radius: 999px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.08);
@@ -1135,6 +1426,9 @@ textarea {
 }
 
 .demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   height: 26px;
   padding: 0 10px;
   font-size: 12px;
@@ -1145,12 +1439,16 @@ textarea {
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.12s ease, color 0.12s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
 .demo-chip:hover:not(:disabled) {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
+}
+
+.demo-chip:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .demo-chip--active {
@@ -1163,8 +1461,14 @@ textarea {
   color: #111110;
 }
 
+.demo-chip--pending {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  opacity: 1 !important;
+}
+
 .demo-chip:disabled {
-  opacity: 0.55;
+  opacity: 0.52;
   cursor: progress;
 }
 
@@ -1182,10 +1486,53 @@ textarea {
   border-radius: 999px;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.14s ease, transform 0.1s ease;
 }
 
 .demo-reset:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.14);
+}
+
+.demo-reset--pending {
+  background: rgba(252, 165, 165, 0.2);
+  opacity: 1 !important;
+}
+
+/* Деликатный toast-уведомитель */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 62px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(17, 17, 16, 0.94);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast__icon {
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* ── 9. Адаптивность (360–1920px) ───────────────────────────────────────── */
@@ -1452,6 +1799,24 @@ textarea {
   .demo-bar {
     bottom: 8px;
     max-width: calc(100vw - 16px);
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 54px;
+  }
+
+  .stepper-skeleton {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-skeleton__row {
+    grid-template-columns: 20px minmax(0, 1fr) 64px;
+  }
+
+  .table-skeleton__row > :nth-child(4),
+  .table-skeleton__row > :nth-child(5) {
+    display: none;
   }
 }
 

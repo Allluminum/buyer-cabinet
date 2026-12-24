@@ -1,22 +1,28 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { OrderItem, OrderViewResponse } from '../../shared/types';
 import { formatRub, pluralPositions } from '../../shared/types';
-import { IconCheck, IconCopy, IconDownload, IconExternal } from './Icons';
+import { IconCheck, IconCopy, IconDownload, IconExternal, IconSpinner } from './Icons';
 
 interface SummarySidebarProps {
   order: OrderViewResponse;
+  syncing: boolean;
+  downloadingPdf: boolean;
   selectedItemForQuestion: OrderItem | null;
   onClearSelectedItem: () => void;
   onDownloadInvoice: () => void;
   onSubmitComment: (message: string, itemId: number | null) => Promise<void>;
+  onNotify: (message: string) => void;
 }
 
 export function SummarySidebar({
   order,
+  syncing,
+  downloadingPdf,
   selectedItemForQuestion,
   onClearSelectedItem,
   onDownloadInvoice,
   onSubmitComment,
+  onNotify,
 }: SummarySidebarProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [commentText, setCommentText] = useState('');
@@ -36,6 +42,7 @@ export function SummarySidebar({
     try {
       await navigator.clipboard.writeText(value);
       setCopiedKey(key);
+      onNotify('ИНН и КПП скопированы');
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
@@ -70,9 +77,9 @@ export function SummarySidebar({
   };
 
   return (
-    <aside className="sidebar" aria-label="Счёт, сроки и реквизиты">
+    <aside className="sidebar reveal reveal--4" aria-label="Счёт, сроки и реквизиты">
       {/* Итог и счёт — единственный блок PDF на странице */}
-      <section className="rail-section" id="invoice" aria-labelledby="summary-heading">
+      <section className={`rail-section${syncing ? ' is-syncing' : ''}`} id="invoice" aria-labelledby="summary-heading">
         <div className="rail-section__head">
           <h2 id="summary-heading" className="rail-label">
             {order.processedCount === 0
@@ -85,7 +92,10 @@ export function SummarySidebar({
         </div>
 
         <div className="summary-amount">
-          <span className="num summary-amount__value">
+          <span
+            key={`${order.totalKopecks}-${order.processedCount}`}
+            className="num summary-amount__value data-flash"
+          >
             {order.processedCount > 0 ? formatRub(order.totalKopecks) : 'Оценивается'}
           </span>
           <p className="summary-amount__note">
@@ -104,9 +114,9 @@ export function SummarySidebar({
                 href={order.invoice.downloadUrl}
                 download={`invoice-${order.invoice.number}.pdf`}
                 onClick={onDownloadInvoice}
-                className="btn btn--primary btn--full"
+                className={`btn btn--primary btn--full${downloadingPdf ? ' btn--loading' : ''}`}
               >
-                <IconDownload size={15} />
+                {downloadingPdf ? <IconSpinner size={15} /> : <IconDownload size={15} />}
                 <span>
                   {order.invoice.isPreliminary ? 'Скачать предварительный счёт' : 'Скачать счёт PDF'}
                 </span>
@@ -141,7 +151,7 @@ export function SummarySidebar({
       </section>
 
       {/* Сроки отгрузки */}
-      <section className="rail-section" aria-label="Сроки отгрузки">
+      <section className={`rail-section${syncing ? ' is-syncing' : ''}`} aria-label="Сроки отгрузки">
         <h3 className="rail-label">Отгрузка после оплаты</h3>
         <ul className="shipping-list">
           {order.shippingBuckets.map((bucket) => (
@@ -175,7 +185,7 @@ export function SummarySidebar({
               </span>
               <button
                 type="button"
-                className="copy-btn"
+                className={`copy-btn${copiedKey === 'inn' ? ' copy-btn--copied' : ''}`}
                 onClick={() => handleCopy('inn', `${order.payer.inn} / ${order.payer.kpp}`)}
                 title="Скопировать ИНН и КПП"
               >
@@ -232,7 +242,8 @@ export function SummarySidebar({
           {commentError && <p className="form-error">{commentError}</p>}
 
           <button type="submit" className="btn btn--ghost btn--full" disabled={sending}>
-            {sending ? 'Сохраняю…' : 'Отправить вопрос'}
+            {sending && <IconSpinner size={14} />}
+            <span>{sending ? 'Сохраняю…' : 'Отправить вопрос'}</span>
           </button>
         </form>
 

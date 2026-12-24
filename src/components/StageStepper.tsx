@@ -1,23 +1,25 @@
 import type { OrderStage, StageStepInfo } from '../../shared/types';
-import { IconCheck } from './Icons';
+import { IconCheck, IconSpinner } from './Icons';
 
 interface StageStepperProps {
   stages: StageStepInfo[];
   busy: boolean;
+  pendingStage: OrderStage | null;
   onSelectStage: (stage: OrderStage) => void;
 }
 
-export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps) {
+export function StageStepper({ stages, busy, pendingStage, onSelectStage }: StageStepperProps) {
   return (
-    <nav className="stepper-section" aria-label="Этапы обработки заявки">
+    <nav className="stepper-section reveal reveal--2" aria-label="Этапы обработки заявки">
       <ol className="stepper">
         {stages.map((step) => {
           const isCurrent = step.state === 'current';
           const isDone = step.state === 'completed';
+          const isPending = step.id === pendingStage;
           return (
             <li
               key={step.id}
-              className={`stepper__item stepper__item--${step.state}`}
+              className={`stepper__item stepper__item--${step.state}${isPending ? ' stepper__item--pending' : ''}`}
               aria-current={isCurrent ? 'step' : undefined}
             >
               <button
@@ -27,7 +29,7 @@ export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps)
                 onClick={() => onSelectStage(step.id)}
               >
                 <span className="stepper__dot" aria-hidden="true">
-                  {isDone ? <IconCheck size={10} /> : null}
+                  {isPending ? <IconSpinner size={10} /> : isDone ? <IconCheck size={10} /> : null}
                 </span>
                 <span className="stepper__title">{step.title}</span>
               </button>
