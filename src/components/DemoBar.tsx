@@ -19,12 +19,9 @@ export function DemoBar({
   onReset,
 }: DemoBarProps) {
   return (
-    <aside className="demo-bar" aria-label="Переключатель демонстрационных состояний заявки">
-      <div className="container demo-bar__inner">
-        <div className="demo-bar__meta">
-          <span className="demo-bar__label">Сценарий для проверки</span>
-          <span className="demo-bar__hint">сохраняется в SQLite для вашей сессии</span>
-        </div>
+    <aside className="demo-bar" aria-label="Демо-сценарии заявки">
+      <div className="demo-bar__pill">
+        <span className="demo-bar__tag">Демо</span>
 
         <div className="demo-bar__controls" role="group" aria-label="Состояния заявки">
           {scenarios.map((sc) => {
@@ -43,20 +40,20 @@ export function DemoBar({
               </button>
             );
           })}
-
-          {canReset && (
-            <button
-              type="button"
-              className="demo-reset"
-              disabled={busy}
-              onClick={onReset}
-              title="Вернуть исходные данные из order.json (9/10 позиций, 131 786 ₽)"
-            >
-              <IconReset size={13} />
-              <span>Исходные 9/10</span>
-            </button>
-          )}
         </div>
+
+        {canReset && (
+          <button
+            type="button"
+            className="demo-reset"
+            disabled={busy}
+            onClick={onReset}
+            title="Вернуть исходные данные (9/10 позиций, 131 786 ₽)"
+          >
+            <IconReset size={12} />
+            <span>Сброс</span>
+          </button>
+        )}
       </div>
     </aside>
   );

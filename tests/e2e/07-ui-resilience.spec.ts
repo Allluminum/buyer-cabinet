@@ -147,27 +147,23 @@ test.describe('Сьют 7: Адаптивность, вёрстка и отка�
     expect(styles.btnTransition).toBe('0s');
   });
 
-  test('BC-UI-11 — В строке 10-й позиции текст «Не в итоге» не слипается, а иконка IconClock не сжимается', async ({ page }) => {
+  test('BC-UI-11 — В строке 10-й позиции текст «не в итоге» не слипается, а индикатор подбора не искажается', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
     const desktopMetrics = await page.evaluate(() => {
-      const svg = document.querySelector('.pos-row--pending .item-pair__pending svg');
-      const total = document.querySelector('.pos-row--pending .pending-total');
+      const total = document.querySelector('.pos-row--pending .col-total .pending-val');
+      const label = document.querySelector('.pos-row--pending .item-cell__pending');
       return {
-        svgW: svg ? svg.getBoundingClientRect().width : 0,
-        svgH: svg ? svg.getBoundingClientRect().height : 0,
         wordSpacing: total ? getComputedStyle(total).wordSpacing : '',
+        labelHeight: label ? label.getBoundingClientRect().height : 0,
       };
     });
-    expect(Math.round(desktopMetrics.svgW)).toBe(14);
-    expect(Math.round(desktopMetrics.svgH)).toBe(14);
     expect(desktopMetrics.wordSpacing).toBe('0px');
+    expect(desktopMetrics.labelHeight).toBeGreaterThan(12);
+    expect(desktopMetrics.labelHeight).toBeLessThan(32);
 
     await page.setViewportSize({ width: 390, height: 844 });
-    const mobSvgW = await page.evaluate(
-      () => document.querySelector('.mobile-item--pending .item-pair__pending svg')!.getBoundingClientRect().width,
-    );
-    expect(Math.round(mobSvgW)).toBe(14);
+    await expect(page.locator('.mobile-item--pending .mobile-item__pending-note')).toBeVisible();
   });
 });

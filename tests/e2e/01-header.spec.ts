@@ -27,7 +27,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     await expect(payer).toContainText('0000000000 / 000000000');
     await expect(payer).toContainText('Учебный адрес, дом 0');
     await expect(payer).toContainText('buyer@example.com');
-    await expect(payer).toContainText('Учебные');
+    await expect(payer).toContainText('учебные');
     await expect(payer).toContainText('Вымышленные учебные реквизиты. Не для реальных платежей.');
   });
 
@@ -57,9 +57,9 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
 
     for (const [label, id] of [
       ['Позиции', '#positions'],
-      ['Счёт и итог', '#invoice'],
+      ['Счёт', '#invoice'],
       ['Реквизиты', '#payer'],
-      ['Вопрос менеджеру', '#manager'],
+      ['Менеджер', '#manager'],
     ]) {
       const link = page.locator('.topbar-nav').getByRole('link', { name: label });
       await expect(link).toHaveAttribute('href', id);
@@ -71,7 +71,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     const cab = new CabinetPage(page);
     await cab.open();
 
-    const dlLink = page.locator('.order-header__actions').getByRole('link', { name: /Скачать предварительный счёт/ });
+    const dlLink = page.locator('#invoice').getByRole('link', { name: /Скачать предварительный счёт/ });
     await expect(dlLink).toBeVisible();
     const box = await dlLink.boundingBox();
     expect(box).not.toBeNull();
@@ -83,7 +83,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     const cab = new CabinetPage(page);
     await cab.open();
 
-    const dlLink = page.locator('.order-header__actions').getByRole('link', { name: /Скачать предварительный счёт/ });
+    const dlLink = page.locator('.mobile-pay-cta').getByRole('link', { name: /Скачать предварительный счёт/ });
     await expect(dlLink).toBeVisible();
     const box = await dlLink.boundingBox();
     expect(box).not.toBeNull();
@@ -105,7 +105,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
 
     const footer = page.locator('.site-footer');
     await expect(footer).toContainText('Заявка № 853933');
-    await expect(footer).toContainText('не предназначены для оплаты');
+    await expect(footer).toContainText('не предназначены для реальных платежей');
   });
 
   test('BC-HD-10 — Бренд и название раздела в верхней полосе', async ({ page }) => {

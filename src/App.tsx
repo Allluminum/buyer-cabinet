@@ -74,7 +74,6 @@ export function App() {
     runMutation((num) => resetDemoOrder(num), 'Не удалось сбросить состояние', () => setSelectedItem(null));
 
   const handleDownloadInvoice = () => {
-    // После старта скачивания обновляем статистику из SQLite
     if (downloadRefreshTimerRef.current !== null) {
       window.clearTimeout(downloadRefreshTimerRef.current);
     }
@@ -114,12 +113,70 @@ export function App() {
 
           <nav className="topbar-nav" aria-label="Навигация по заявке">
             <a href="#positions">Позиции</a>
-            <a href="#invoice">Счёт и итог</a>
+            <a href="#invoice">Счёт</a>
             <a href="#payer">Реквизиты</a>
-            <a href="#manager">Вопрос менеджеру</a>
+            <a href="#manager">Менеджер</a>
           </nav>
         </div>
       </header>
+
+      <main className="main-content">
+        <div className="container">
+          {error && (
+            <div className="error-banner" role="alert">
+              <span>{error}</span>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => void load()}>
+                Повторить
+              </button>
+            </div>
+          )}
+
+          {loading && !order ? (
+            <div className="loading-box">Загрузка заявки № {DEFAULT_ORDER_NUMBER}…</div>
+          ) : order ? (
+            <div className="workspace-grid">
+              <div className="workspace-main">
+                <OrderHeader
+                  order={order}
+                  busy={busy}
+                  onDownloadInvoice={handleDownloadInvoice}
+                  onChangePayment={handleChangePayment}
+                />
+
+                <StageStepper
+                  stages={order.stages}
+                  busy={busy}
+                  onSelectStage={handleSelectStage}
+                />
+
+                <PositionsTable
+                  items={order.items}
+                  processedCount={order.processedCount}
+                  pendingCount={order.pendingCount}
+                  totalKopecks={order.totalKopecks}
+                  isTotalFinal={order.isTotalFinal}
+                  onAskAboutItem={handleAskAboutItem}
+                />
+              </div>
+
+              <SummarySidebar
+                order={order}
+                selectedItemForQuestion={selectedItem}
+                onClearSelectedItem={() => setSelectedItem(null)}
+                onDownloadInvoice={handleDownloadInvoice}
+                onSubmitComment={handleSubmitComment}
+              />
+            </div>
+          ) : null}
+        </div>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container site-footer__inner">
+          <span>Заявка № {order?.number ?? DEFAULT_ORDER_NUMBER}</span>
+          <span>Учебные данные и счёт, не предназначены для реальных платежей</span>
+        </div>
+      </footer>
 
       {order && (
         <DemoBar
@@ -131,62 +188,6 @@ export function App() {
           onReset={handleReset}
         />
       )}
-
-      <main className="container main-content">
-        {error && (
-          <div className="error-banner" role="alert">
-            <span>{error}</span>
-            <button type="button" className="btn btn--ghost btn--sm" onClick={() => void load()}>
-              Повторить
-            </button>
-          </div>
-        )}
-
-        {loading && !order ? (
-          <div className="sheet loading-box">Загрузка заявки № {DEFAULT_ORDER_NUMBER}…</div>
-        ) : order ? (
-          <>
-            <OrderHeader
-              order={order}
-              busy={busy}
-              onDownloadInvoice={handleDownloadInvoice}
-              onChangePayment={handleChangePayment}
-            />
-
-            <StageStepper
-              stages={order.stages}
-              busy={busy}
-              onSelectStage={handleSelectStage}
-            />
-
-            <div className="workspace-grid">
-              <PositionsTable
-                items={order.items}
-                processedCount={order.processedCount}
-                pendingCount={order.pendingCount}
-                totalKopecks={order.totalKopecks}
-                isTotalFinal={order.isTotalFinal}
-                onAskAboutItem={handleAskAboutItem}
-              />
-
-              <SummarySidebar
-                order={order}
-                selectedItemForQuestion={selectedItem}
-                onClearSelectedItem={() => setSelectedItem(null)}
-                onDownloadInvoice={handleDownloadInvoice}
-                onSubmitComment={handleSubmitComment}
-              />
-            </div>
-          </>
-        ) : null}
-      </main>
-
-      <footer className="site-footer">
-        <div className="container site-footer__inner">
-          <span>Прототип кабинета покупателя · Заявка № {order?.number ?? DEFAULT_ORDER_NUMBER}</span>
-          <span>Все реквизиты, цены и PDF-счёт учебные, не предназначены для оплаты.</span>
-        </div>
-      </footer>
     </div>
   );
 }

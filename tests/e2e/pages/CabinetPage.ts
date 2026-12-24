@@ -24,7 +24,7 @@ export class CabinetPage {
     this.searchInput = page.getByLabel('Поиск по товарным позициям');
     this.summaryAmount = page.locator('.summary-amount__value');
     this.commentInput = page.locator('#manager-question-input');
-    this.commentSubmit = page.getByRole('button', { name: 'Отправить вопрос менеджеру' });
+    this.commentSubmit = page.locator('.comment-form button[type="submit"]');
     this.commentItems = page.locator('.comments-list .comment-item');
   }
 
@@ -45,8 +45,8 @@ export class CabinetPage {
   }
 
   async resetScenario(): Promise<void> {
-    await test.step('Сбросить сценарий к «Исходные 9/10»', async () => {
-      await this.demoBar.getByRole('button', { name: 'Исходные 9/10' }).click();
+    await test.step('Сбросить сценарий к исходным данным', async () => {
+      await this.demoBar.getByRole('button', { name: 'Сброс' }).click();
       await expect(this.demoBar.getByRole('button', { name: 'Подбор 9/10', exact: true })).toHaveClass(
         /demo-chip--active/,
       );

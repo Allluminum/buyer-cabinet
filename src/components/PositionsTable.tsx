@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { OrderItem } from '../../shared/types';
 import { formatRub, pluralPositions } from '../../shared/types';
-import { IconArrowCorner, IconClock, IconMessage, IconSearch } from './Icons';
+import { IconMessage, IconSearch } from './Icons';
 
 type FilterMode = 'all' | 'matched' | 'pending';
 
@@ -41,71 +41,52 @@ export function PositionsTable({
   }, [items, filter, query]);
 
   return (
-    <section className="sheet positions-section" id="positions" aria-labelledby="positions-heading">
+    <section className="positions-section" id="positions" aria-labelledby="positions-heading">
       <div className="positions-section__header">
-        <div>
-          <h2 id="positions-heading" className="section-title">
+        <div className="filter-tabs" role="tablist" aria-label="Фильтр позиций">
+          <h2 id="positions-heading" className="sr-only">
             Товарные позиции
           </h2>
-          <p className="positions-section__subtitle">
-            Показано соответствие строк вашей заявки и подобранных товаров поставщика
-          </p>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'all'}
+            className={`filter-tab${filter === 'all' ? ' filter-tab--active' : ''}`}
+            onClick={() => setFilter('all')}
+          >
+            Все <span>{items.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'matched'}
+            className={`filter-tab${filter === 'matched' ? ' filter-tab--active' : ''}`}
+            onClick={() => setFilter('matched')}
+          >
+            Подобраны <span>{processedCount}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filter === 'pending'}
+            className={`filter-tab${filter === 'pending' ? ' filter-tab--active' : ''}`}
+            onClick={() => setFilter('pending')}
+          >
+            В подборе <span>{pendingCount}</span>
+          </button>
         </div>
 
-        <div className="positions-toolbar">
-          <div className="filter-tabs" role="tablist" aria-label="Фильтр позиций">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'all'}
-              className={`filter-tab${filter === 'all' ? ' filter-tab--active' : ''}`}
-              onClick={() => setFilter('all')}
-            >
-              Все <span className="mono">{items.length}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'matched'}
-              className={`filter-tab${filter === 'matched' ? ' filter-tab--active' : ''}`}
-              onClick={() => setFilter('matched')}
-            >
-              Подобраны <span className="mono">{processedCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'pending'}
-              className={`filter-tab${filter === 'pending' ? ' filter-tab--active' : ''}`}
-              onClick={() => setFilter('pending')}
-            >
-              Ожидают <span className="mono">{pendingCount}</span>
-            </button>
-          </div>
-
-          <label className="search-field">
-            <IconSearch size={15} className="search-field__icon" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Название или артикул"
-              aria-label="Поиск по товарным позициям"
-            />
-          </label>
-        </div>
+        <label className="search-field">
+          <IconSearch size={14} className="search-field__icon" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Название или артикул"
+            aria-label="Поиск по товарным позициям"
+          />
+        </label>
       </div>
-
-      {pendingCount > 0 && processedCount > 0 && (
-        <div className="pending-callout" role="status">
-          <IconClock size={16} className="pending-callout__icon" />
-          <p>
-            <strong>{pluralPositions(pendingCount)} ещё в подборе.</strong> Отсутствие цены означает, что менеджер
-            запрашивает предложение у поставщиков — это не ошибка и не бесплатный товар. После оценки итоговая сумма
-            будет пересчитана.
-          </p>
-        </div>
-      )}
 
       {filtered.length === 0 ? (
         <div className="empty-state">
@@ -123,19 +104,18 @@ export function PositionsTable({
         </div>
       ) : (
         <>
-          {/* Десктопная ведомость */}
           <div className="table-wrap">
             <table className="positions-table">
               <thead>
                 <tr>
-                  <th className="col-num">№</th>
-                  <th className="col-name">Заявка клиента и предложение поставщика</th>
+                  <th className="col-num">#</th>
+                  <th className="col-name">Товар</th>
                   <th className="col-qty">Кол-во</th>
                   <th className="col-price">Цена</th>
                   <th className="col-total">Сумма</th>
                   <th className="col-eta">Отгрузка</th>
                   <th className="col-act">
-                    <span className="sr-only">Действия</span>
+                    <span className="sr-only">Вопрос</span>
                   </th>
                 </tr>
               </thead>
@@ -147,49 +127,42 @@ export function PositionsTable({
                       key={item.id}
                       className={isPending ? 'pos-row pos-row--pending' : 'pos-row'}
                     >
-                      <td className="col-num mono">{item.id}</td>
+                      <td className="col-num num">{item.id}</td>
                       <td className="col-name">
-                        <div className="item-pair">
-                          <div className="item-pair__client">
-                            <span className="item-pair__tag">Заявка</span>
-                            <span className="item-pair__client-text">{item.clientName}</span>
+                        {isPending ? (
+                          <div className="item-cell">
+                            <div className="item-cell__primary">{item.clientName}</div>
+                            <div className="item-cell__pending">Подбираем у поставщиков</div>
                           </div>
-
-                          {isPending ? (
-                            <div className="item-pair__pending">
-                              <IconClock size={14} />
-                              <span>Ожидает подбора у поставщиков — цена и срок уточняются</span>
+                        ) : (
+                          <div className="item-cell">
+                            <div className="item-cell__primary">{item.supplierName}</div>
+                            <div className="item-cell__secondary">
+                              <span>Из заявки: {item.clientName}</span>
+                              {item.supplierSku && (
+                                <span className="item-cell__sku mono">{item.supplierSku}</span>
+                              )}
+                              {item.isSimulated && <span className="item-cell__sim">демо</span>}
                             </div>
-                          ) : (
-                            <div className="item-pair__supplier">
-                              <IconArrowCorner size={14} className="item-pair__arrow" />
-                              <div className="item-pair__supplier-body">
-                                <span className="item-pair__supplier-name">{item.supplierName}</span>
-                                <span className="item-pair__meta">
-                                  {item.supplierSku && <span className="mono sku-chip">{item.supplierSku}</span>}
-                                  {item.isSimulated && <span className="sim-chip">демо-подбор</span>}
-                                </span>
-                              </div>
-                            </div>
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </td>
 
-                      <td className="col-qty mono">
+                      <td className="col-qty num">
                         {item.quantity} {item.unit}
                       </td>
 
-                      <td className="col-price mono">
+                      <td className="col-price num">
                         {isPending || item.unitPriceKopecks === null ? (
-                          <span className="pending-price">Уточняется</span>
+                          <span className="pending-val">уточняется</span>
                         ) : (
                           formatRub(item.unitPriceKopecks)
                         )}
                       </td>
 
-                      <td className="col-total mono">
+                      <td className="col-total num">
                         {isPending || item.lineTotalKopecks === null ? (
-                          <span className="pending-total">Не в итоге</span>
+                          <span className="pending-val">не в итоге</span>
                         ) : (
                           <strong>{formatRub(item.lineTotalKopecks)}</strong>
                         )}
@@ -197,9 +170,9 @@ export function PositionsTable({
 
                       <td className="col-eta">
                         {isPending || !item.shippingEta ? (
-                          <span className="eta-pending">После подбора</span>
+                          <span className="pending-val">—</span>
                         ) : (
-                          <span className="eta-text">{item.shippingEta}</span>
+                          <span>{item.shippingEta.replace(' после оплаты', '')}</span>
                         )}
                       </td>
 
@@ -208,7 +181,7 @@ export function PositionsTable({
                           type="button"
                           className="row-ask-btn"
                           onClick={() => onAskAboutItem(item)}
-                          title={`Задать вопрос менеджеру по позиции №${item.id}`}
+                          title={`Задать вопрос по позиции №${item.id}`}
                           aria-label={`Вопрос по позиции №${item.id}`}
                         >
                           <IconMessage size={14} />
@@ -224,10 +197,10 @@ export function PositionsTable({
                     {processedCount === 0
                       ? 'Позиции ожидают оценки'
                       : isTotalFinal
-                        ? `Итого по всем ${processedCount} позициям`
-                        : `Предварительный итог по ${processedCount} оценённым позициям (+ ${pluralPositions(pendingCount)} на подборе)`}
+                        ? `Итого по ${processedCount} позициям`
+                        : `Предварительно по ${processedCount} позициям · ещё ${pluralPositions(pendingCount)} в подборе`}
                   </td>
-                  <td className="col-total mono table-summary-row__value">
+                  <td className="col-total num table-summary-row__value">
                     {processedCount > 0 ? formatRub(totalKopecks) : 'Оценивается'}
                   </td>
                   <td colSpan={2} />
@@ -236,7 +209,7 @@ export function PositionsTable({
             </table>
           </div>
 
-          {/* Мобильный список позиций (без горизонтального скролла) */}
+          {/* Мобильный список позиций */}
           <div className="mobile-items">
             {filtered.map((item) => {
               const isPending = item.status === 'pending';
@@ -246,11 +219,9 @@ export function PositionsTable({
                   className={isPending ? 'mobile-item mobile-item--pending' : 'mobile-item'}
                 >
                   <div className="mobile-item__top">
-                    <span className="mono mobile-item__num">№ {item.id}</span>
+                    <span className="num mobile-item__num">№ {item.id}</span>
                     {isPending ? (
-                      <span className="mobile-item__status mobile-item__status--pending">
-                        Ожидает подбора
-                      </span>
+                      <span className="mobile-item__pending-tag">В подборе</span>
                     ) : (
                       <span className="mono mobile-item__sku">
                         {item.supplierSku}
@@ -259,60 +230,51 @@ export function PositionsTable({
                     )}
                   </div>
 
-                  <div className="mobile-item__client">
-                    <span className="item-pair__tag">Заявка</span>
-                    <p>{item.clientName}</p>
-                  </div>
-
                   {isPending ? (
-                    <div className="item-pair__pending">
-                      <IconClock size={14} />
-                      <span>Менеджер подбирает товар у поставщиков; в текущий итог не входит.</span>
-                    </div>
+                    <>
+                      <p className="mobile-item__primary">{item.clientName}</p>
+                      <p className="mobile-item__pending-note">Подбираем у поставщиков — в текущий итог не входит</p>
+                    </>
                   ) : (
-                    <div className="mobile-item__supplier">
-                      <span className="item-pair__tag item-pair__tag--matched">Подобрано</span>
-                      <p>{item.supplierName}</p>
-                    </div>
+                    <>
+                      <p className="mobile-item__primary">{item.supplierName}</p>
+                      <p className="mobile-item__client">Из заявки: {item.clientName}</p>
+                    </>
                   )}
 
-                  <dl className="mobile-item__grid">
+                  <div className="mobile-item__nums">
                     <div>
-                      <dt>Количество</dt>
-                      <dd className="mono">
-                        {item.quantity} {item.unit}
-                      </dd>
+                      <span className="mobile-item__k">Кол-во</span>
+                      <span className="num">{item.quantity} {item.unit}</span>
                     </div>
                     <div>
-                      <dt>Цена</dt>
-                      <dd className="mono">
-                        {isPending || item.unitPriceKopecks === null ? 'Уточняется' : formatRub(item.unitPriceKopecks)}
-                      </dd>
+                      <span className="mobile-item__k">Цена</span>
+                      <span className="num">
+                        {isPending || item.unitPriceKopecks === null ? 'уточняется' : formatRub(item.unitPriceKopecks)}
+                      </span>
                     </div>
                     <div>
-                      <dt>Сумма</dt>
-                      <dd className="mono">
+                      <span className="mobile-item__k">Сумма</span>
+                      <span className="num">
                         {isPending || item.lineTotalKopecks === null ? (
-                          <span className="pending-total">Не в итоге</span>
+                          <span className="pending-val">не в итоге</span>
                         ) : (
                           <strong>{formatRub(item.lineTotalKopecks)}</strong>
                         )}
-                      </dd>
+                      </span>
                     </div>
-                    <div>
-                      <dt>Отгрузка</dt>
-                      <dd>{isPending || !item.shippingEta ? 'После подбора' : item.shippingEta}</dd>
-                    </div>
-                  </dl>
+                  </div>
 
-                  <div className="mobile-item__footer">
+                  <div className="mobile-item__bottom">
+                    <span className="mobile-item__eta">
+                      {isPending || !item.shippingEta ? 'Срок после подбора' : item.shippingEta}
+                    </span>
                     <button
                       type="button"
                       className="btn-link"
                       onClick={() => onAskAboutItem(item)}
                     >
-                      <IconMessage size={14} />
-                      <span>Уточнить по позиции</span>
+                      Уточнить
                     </button>
                   </div>
                 </article>
@@ -328,13 +290,13 @@ export function PositionsTable({
                       ? `Итого (${processedCount} поз.)`
                       : `Предварительно (${processedCount} из ${items.length})`}
                 </span>
-                <strong className="mono">
+                <strong className="num">
                   {processedCount > 0 ? formatRub(totalKopecks) : 'Оценивается'}
                 </strong>
               </div>
               {pendingCount > 0 && processedCount > 0 && (
                 <p className="mobile-summary__note">
-                  Ещё {pluralPositions(pendingCount)} на подборе — итог обновится после оценки.
+                  Ещё {pluralPositions(pendingCount)} на подборе — сумма обновится после оценки.
                 </p>
               )}
             </div>

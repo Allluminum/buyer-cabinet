@@ -8,10 +8,10 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
 
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Подбираем товары');
-    await expect(axes.nth(0)).toContainText('9 из 10 поз.');
+    await expect(axes.nth(0)).toContainText('9 из 10');
     await expect(axes.nth(0)).toContainText('1 позиция в подборе');
     await expect(axes.nth(1)).toContainText('Ожидает оплаты');
-    await expect(axes.nth(1)).toContainText('131\u00A0786\u00A0₽');
+    await expect(cab.summaryAmount).toHaveText('131\u00A0786\u00A0₽');
     await cab.shot('BC-ST-01-1');
   });
 
@@ -21,8 +21,8 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
 
     const axes = page.locator('.status-axis');
     await expect(axes).toHaveCount(2);
-    await expect(axes.nth(0)).toContainText('Обработка заявки');
-    await expect(axes.nth(1)).toContainText('Оплата (отдельно от обработки)');
+    await expect(axes.nth(0)).toContainText('Обработка');
+    await expect(axes.nth(1)).toContainText('Оплата');
   });
 
   test('BC-ST-03 — Дорожка из 5 этапов показывает пройденные, текущий и будущие этапы', async ({ page }) => {
@@ -43,9 +43,9 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.selectScenario('Принята');
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Заявка принята');
-    await expect(axes.nth(0)).toContainText('0 из 10 поз.');
+    await expect(axes.nth(0)).toContainText('0 из 10');
     await expect(axes.nth(1)).toContainText('Счёт не выставлен');
-    await expect(page.locator('.invoice-unavailable')).toContainText('Счёт появится после подбора позиций');
+    await expect(page.locator('.invoice-wait')).toContainText('Счёт сформируется после оценки первых позиций');
     await cab.shot('BC-ST-04-1');
   });
 
@@ -57,7 +57,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Подбираем товары');
     await expect(axes.nth(1)).toContainText('Оплачено частично');
-    await expect(page.locator('.guidance-box')).toContainText('Предварительный счёт за 9 позиций оплачен');
+    await expect(page.locator('.order-summary-line')).toContainText('Предварительный счёт за 9 позиций оплачен');
     await cab.shot('BC-ST-05-1');
   });
 
@@ -68,9 +68,8 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.selectScenario('Готово 10/10');
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Предложение готово');
-    await expect(axes.nth(0)).toContainText('10 из 10 поз.');
-    await expect(page.locator('.guidance-box__action-label')).toHaveText('Требуется ваше действие');
-    await expect(page.locator('.guidance-box__action p')).toHaveText(
+    await expect(axes.nth(0)).toContainText('10 из 10');
+    await expect(page.locator('.order-summary-line--action strong')).toHaveText(
       'Проверьте подобранные товары, сроки отгрузки и оплатите счёт.',
     );
     await cab.shot('BC-ST-06-1');
@@ -84,7 +83,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Комплектуем заказ');
     await expect(axes.nth(1)).toContainText('Оплачено полностью');
-    await expect(page.locator('.guidance-box__action')).toHaveCount(0);
+    await expect(page.locator('.order-summary-line--action')).toHaveCount(0);
   });
 
   test('BC-ST-08 — Переключение в сценарий «Отгрузка» (shipped / paid)', async ({ page }) => {
@@ -95,7 +94,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Готово к отгрузке');
     await expect(axes.nth(1)).toContainText('Оплачено полностью');
-    await expect(page.locator('.guidance-box__action')).toContainText('Согласуйте с менеджером дату получения');
+    await expect(page.locator('.order-summary-line--action')).toContainText('Согласуйте с менеджером дату получения');
   });
 
   test('BC-ST-09 — Переключение этапа кликом по элементу дорожки этапов (StageStepper)', async ({ page }) => {
@@ -139,8 +138,8 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     const btns = page.locator('.payment-switch button');
     await expect(btns).toHaveCount(3);
     await page.locator('.payment-switch').getByRole('button', { name: 'Оплачено' }).click();
-    await expect(page.locator('.guidance-box')).toContainText('передаём заявку в комплектацию');
-    await expect(page.locator('.guidance-box__action')).toHaveCount(0);
+    await expect(page.locator('.order-summary-line')).toContainText('передаём заявку в комплектацию');
+    await expect(page.locator('.order-summary-line--action')).toHaveCount(0);
   });
 
   test('BC-ST-13 — Состояние «Предложение готово» + «Оплачено частично» показывает требование доплаты', async ({ page }) => {
@@ -149,8 +148,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
 
     await cab.selectScenario('Готово 10/10');
     await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
-    await expect(page.locator('.guidance-box')).toContainText('доплатите остаток');
-    await expect(page.locator('.guidance-box__action-label')).toHaveText('Требуется ваше действие');
+    await expect(page.locator('.order-summary-line--action')).toContainText('доплатите остаток');
   });
 
   test('BC-ST-14 — На этапах received, in_fulfillment, shipped переключатель оплаты скрыт', async ({ page }) => {
@@ -177,11 +175,11 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     expect(patchCount).toBe(0);
   });
 
-  test('BC-ST-16 — Кнопка «Исходные 9/10» появляется только при отличии от исходного состояния', async ({ page }) => {
+  test('BC-ST-16 — Кнопка «Сброс» появляется только при отличии от исходного состояния', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    const resetBtn = cab.demoBar.getByRole('button', { name: 'Исходные 9/10' });
+    const resetBtn = cab.demoBar.getByRole('button', { name: 'Сброс' });
     await expect(resetBtn).toHaveCount(0);
     await cab.selectScenario('Сборка');
     await expect(resetBtn).toBeVisible();
@@ -230,8 +228,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
 
     for (const [sc, expectedText] of expectations) {
       await cab.selectScenario(sc);
-      await expect(page.locator('.guidance-box')).toContainText(expectedText);
-      await expect(page.locator('.guidance-box')).toContainText('Дальше:');
+      await expect(page.locator('.order-summary-line')).toContainText(expectedText);
     }
   });
 
@@ -243,21 +240,21 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await expect(cab.demoBar.getByRole('button', { name: 'Отгрузка', exact: true })).toHaveClass(/demo-chip--active/);
   });
 
-  test('BC-ST-21 — Пояснение статуса оплаты (paymentInfo.description) обновляется для всех 4 статусов', async ({ page }) => {
+  test('BC-ST-21 — Статус оплаты обновляется для всех 4 статусов', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
     const payAxis = page.locator('.status-axis').nth(1);
-    await expect(payAxis).toContainText('Счёт сформирован. После зачисления оплаты');
+    await expect(payAxis).toContainText('Ожидает оплаты');
 
     await cab.selectScenario('Принята');
-    await expect(payAxis).toContainText('Счёт сформируется после оценки позиций');
+    await expect(payAxis).toContainText('Счёт не выставлен');
 
     await cab.selectScenario('Частично оплачена');
-    await expect(payAxis).toContainText('Поступила оплата по предварительному счёту за 9 позиций');
+    await expect(payAxis).toContainText('Оплачено частично');
 
     await cab.selectScenario('Сборка');
-    await expect(payAxis).toContainText('Оплата по счёту подтверждена');
+    await expect(payAxis).toContainText('Оплачено полностью');
   });
 
   test('BC-ST-22 — E2E проверка порядка 5 этапов через UI и API на каждом этапе', async ({ page }) => {

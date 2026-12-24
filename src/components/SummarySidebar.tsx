@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { OrderItem, OrderViewResponse } from '../../shared/types';
 import { formatRub, pluralPositions } from '../../shared/types';
-import { IconCheck, IconCopy, IconDownload, IconExternal, IconMessage } from './Icons';
+import { IconCheck, IconCopy, IconDownload, IconExternal } from './Icons';
 
 interface SummarySidebarProps {
   order: OrderViewResponse;
@@ -70,103 +70,96 @@ export function SummarySidebar({
   };
 
   return (
-    <aside className="sidebar" aria-label="Сводка, счёт и реквизиты">
-      {/* Финансовая сводка и счёт */}
-      <section className="sheet summary-card" id="invoice" aria-labelledby="summary-heading">
-        <div className="summary-card__head">
-          <h2 id="summary-heading" className="section-title">
-            {order.isTotalFinal ? 'Итог и счёт' : 'Предварительный итог'}
-          </h2>
-          <span className={`mini-status mini-status--${order.isTotalFinal ? 'final' : 'prelim'}`}>
+    <aside className="sidebar" aria-label="Счёт, сроки и реквизиты">
+      {/* Итог и счёт — единственный блок PDF на странице */}
+      <section className="rail-section" id="invoice" aria-labelledby="summary-heading">
+        <div className="rail-section__head">
+          <h2 id="summary-heading" className="rail-label">
             {order.processedCount === 0
-              ? 'Оценка не готова'
+              ? 'Сумма заявки'
               : order.isTotalFinal
-                ? 'Финальная сумма'
-                : `${order.processedCount} из ${order.totalCount} поз.`}
-          </span>
+                ? `Итого · ${order.totalCount} позиций`
+                : `Предварительно · ${order.processedCount} из ${order.totalCount}`}
+          </h2>
+          <span className="mono rail-invoice-num">{order.invoice.number}</span>
         </div>
 
         <div className="summary-amount">
-          <span className="mono summary-amount__value">
+          <span className="num summary-amount__value">
             {order.processedCount > 0 ? formatRub(order.totalKopecks) : 'Оценивается'}
           </span>
-          <p className="summary-amount__note">{order.totalNote}</p>
+          <p className="summary-amount__note">
+            {order.processedCount === 0
+              ? 'Итог появится после оценки позиций у поставщиков.'
+              : order.pendingCount > 0
+                ? '1 позиция ещё в подборе — после оценки сумма увеличится.'
+                : 'Все 10 позиций оценены, отдельного НДС нет.'}
+          </p>
         </div>
 
-        {/* Сводка по срокам отгрузки */}
-        <div className="shipping-summary">
-          <h3 className="subhead">Ориентир по отгрузке</h3>
-          <ul className="shipping-list">
-            {order.shippingBuckets.map((bucket) => (
-              <li key={bucket.eta} className="shipping-list__item">
-                <span>{bucket.eta}</span>
-                <strong className="mono">{pluralPositions(bucket.count)}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Блок счёта */}
-        <div className="invoice-box">
-          <div className="invoice-box__row">
-            <span className="invoice-box__label">Счёт</span>
-            <span className="mono invoice-box__num">{order.invoice.number}</span>
-          </div>
-          <div className="invoice-box__row">
-            <span className="invoice-box__label">Оплата</span>
-            <span className={`invoice-box__pay invoice-box__pay--${order.paymentInfo.tone}`}>
-              {order.paymentInfo.title}
-            </span>
-          </div>
-
+        <div className="invoice-actions">
           {order.invoice.available ? (
-            <div className="invoice-box__actions">
+            <>
               <a
                 href={order.invoice.downloadUrl}
                 download={`invoice-${order.invoice.number}.pdf`}
                 onClick={onDownloadInvoice}
                 className="btn btn--primary btn--full"
               >
-                <IconDownload size={16} />
-                <span>Скачать PDF ({order.invoice.number})</span>
+                <IconDownload size={15} />
+                <span>
+                  {order.invoice.isPreliminary ? 'Скачать предварительный счёт' : 'Скачать счёт PDF'}
+                </span>
               </a>
               <a
                 href={order.invoice.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onDownloadInvoice}
-                className="btn btn--ghost btn--full"
+                className="invoice-preview-link"
               >
-                <IconExternal size={15} />
-                <span>Открыть в новой вкладке</span>
+                <IconExternal size={13} />
+                <span>Открыть PDF в новой вкладке</span>
               </a>
-            </div>
+            </>
           ) : (
-            <p className="invoice-box__wait">
-              На этапе «Заявка принята» счёт ещё не сформирован. Переключите сценарий на «Подбор 9/10» или «Готово
-              10/10», чтобы проверить скачивание PDF.
+            <p className="invoice-wait">
+              Счёт сформируется после оценки первых позиций.
             </p>
           )}
 
-          <p className="invoice-box__footnote">
+          <p className="invoice-footnote">
             {order.invoice.note}
             {order.invoice.downloadCount > 0 && (
               <>
                 {' '}
-                · Скачиваний/просмотров в сессии: <span className="mono">{order.invoice.downloadCount}</span>.
+                · Скачиваний: <span className="num">{order.invoice.downloadCount}</span>
               </>
             )}
           </p>
         </div>
       </section>
 
-      {/* Реквизиты покупателя */}
-      <section className="sheet payer-card" id="payer" aria-labelledby="payer-heading">
-        <div className="payer-card__head">
-          <h2 id="payer-heading" className="section-title">
-            Реквизиты плательщика
+      {/* Сроки отгрузки */}
+      <section className="rail-section" aria-label="Сроки отгрузки">
+        <h3 className="rail-label">Отгрузка после оплаты</h3>
+        <ul className="shipping-list">
+          {order.shippingBuckets.map((bucket) => (
+            <li key={bucket.eta} className="shipping-list__item">
+              <span>{bucket.eta.replace(' после оплаты', '')}</span>
+              <span className="num shipping-list__count">{pluralPositions(bucket.count)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Реквизиты плательщика */}
+      <section className="rail-section" id="payer" aria-labelledby="payer-heading">
+        <div className="rail-section__head">
+          <h2 id="payer-heading" className="rail-label">
+            Плательщик
           </h2>
-          {order.payer.isFictional && <span className="fictional-tag">Учебные</span>}
+          {order.payer.isFictional && <span className="fictional-tag">учебные</span>}
         </div>
 
         <dl className="details-list">
@@ -186,7 +179,7 @@ export function SummarySidebar({
                 onClick={() => handleCopy('inn', `${order.payer.inn} / ${order.payer.kpp}`)}
                 title="Скопировать ИНН и КПП"
               >
-                {copiedKey === 'inn' ? <IconCheck size={13} /> : <IconCopy size={13} />}
+                {copiedKey === 'inn' ? <IconCheck size={12} /> : <IconCopy size={12} />}
                 <span>{copiedKey === 'inn' ? 'Скопировано' : 'Копировать'}</span>
               </button>
             </dd>
@@ -196,7 +189,7 @@ export function SummarySidebar({
             <dd>{order.payer.address}</dd>
           </div>
           <div className="details-list__row">
-            <dt>Электронная почта</dt>
+            <dt>Почта</dt>
             <dd>
               <a href={`mailto:${order.payer.email}`} className="inline-link">
                 {order.payer.email}
@@ -204,24 +197,20 @@ export function SummarySidebar({
             </dd>
           </div>
         </dl>
-        <p className="payer-card__note">{order.payer.note}</p>
+        <p className="payer-note">{order.payer.note}</p>
       </section>
 
-      {/* Вопрос менеджеру (живой бэкенд SQLite) */}
-      <section className="sheet comments-card" id="manager" aria-labelledby="manager-heading">
-        <div className="comments-card__head">
-          <h2 id="manager-heading" className="section-title">
-            Вопрос менеджеру
-          </h2>
-          <IconMessage size={16} className="comments-card__icon" />
-        </div>
+      {/* Вопрос менеджеру */}
+      <section className="rail-section rail-section--last" id="manager" aria-labelledby="manager-heading">
+        <h2 id="manager-heading" className="rail-label">
+          Вопрос менеджеру
+        </h2>
 
         <form className="comment-form" onSubmit={handleSubmit}>
           {selectedItemForQuestion && (
             <div className="comment-context">
               <span>
-                По позиции <strong className="mono">№{selectedItemForQuestion.id}</strong>:{' '}
-                {selectedItemForQuestion.clientName}
+                Позиция №{selectedItemForQuestion.id}: {selectedItemForQuestion.clientName}
               </span>
               <button type="button" className="comment-context__clear" onClick={onClearSelectedItem}>
                 Убрать
@@ -234,16 +223,16 @@ export function SummarySidebar({
           </label>
           <textarea
             id="manager-question-input"
-            rows={3}
+            rows={2}
             value={commentText}
             onChange={(e) => setCommentText(e.target.value)}
-            placeholder="Например: уточните срок по тройнику DN160/110 или возможность доставки в пятницу"
+            placeholder="Уточнить сроки, замену или доставку…"
             disabled={sending}
           />
           {commentError && <p className="form-error">{commentError}</p>}
 
-          <button type="submit" className="btn btn--secondary btn--full" disabled={sending}>
-            {sending ? 'Сохраняю…' : 'Отправить вопрос менеджеру'}
+          <button type="submit" className="btn btn--ghost btn--full" disabled={sending}>
+            {sending ? 'Сохраняю…' : 'Отправить вопрос'}
           </button>
         </form>
 
@@ -252,8 +241,8 @@ export function SummarySidebar({
             {order.comments.map((c) => (
               <li key={c.id} className="comment-item">
                 <div className="comment-item__meta">
-                  <span>{c.itemId ? `Позиция №${c.itemId}` : 'По всей заявке'}</span>
-                  <time className="mono" dateTime={c.createdAt}>
+                  <span>{c.itemId ? `Позиция №${c.itemId}` : 'По заявке'}</span>
+                  <time className="num" dateTime={c.createdAt}>
                     {new Date(c.createdAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
                   </time>
                 </div>

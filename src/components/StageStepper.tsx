@@ -9,12 +9,7 @@ interface StageStepperProps {
 
 export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps) {
   return (
-    <section className="stepper-section" aria-label="Этапы обработки заявки">
-      <div className="stepper-section__head">
-        <h2 className="eyebrow-title">Этапы обработки</h2>
-        <span className="stepper-section__hint">Выберите этап для просмотра состояния</span>
-      </div>
-
+    <nav className="stepper-section" aria-label="Этапы обработки заявки">
       <ol className="stepper">
         {stages.map((step) => {
           const isCurrent = step.state === 'current';
@@ -31,13 +26,8 @@ export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps)
                 disabled={busy}
                 onClick={() => onSelectStage(step.id)}
               >
-                <span className="stepper__top">
-                  <span className="stepper__marker" aria-hidden="true">
-                    {isDone ? <IconCheck size={12} /> : <span className="mono">0{step.index + 1}</span>}
-                  </span>
-                  <span className="stepper__sub">
-                    {isDone ? 'Пройден' : isCurrent ? 'Сейчас' : 'Далее'}
-                  </span>
+                <span className="stepper__dot" aria-hidden="true">
+                  {isDone ? <IconCheck size={10} /> : null}
                 </span>
                 <span className="stepper__title">{step.title}</span>
               </button>
@@ -45,6 +35,6 @@ export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps)
           );
         })}
       </ol>
-    </section>
+    </nav>
   );
 }

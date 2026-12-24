@@ -22,7 +22,7 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     await expect(row1).toContainText('8');
     await expect(row1).toContainText('2\u00A0038\u00A0₽');
     await expect(row1).toContainText('16\u00A0304\u00A0₽');
-    await expect(row1).toContainText('2-3 рабочих дня после оплаты');
+    await expect(row1).toContainText('2-3 рабочих дня');
   });
 
   test('BC-IT-03 — Позиция 2: длинное название поставщика читается целиком без обрезания', async ({ page }) => {
@@ -55,7 +55,7 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
       await expect(row).toContainText(expected[i][0]);
       await expect(row).toContainText(expected[i][1]);
       await expect(row).toContainText(expected[i][2]);
-      await expect(row).toContainText('2-3 рабочих дня после оплаты');
+      await expect(row).toContainText('2-3 рабочих дня');
     }
   });
 
@@ -66,9 +66,9 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     const row8 = cab.positionsTableRows.nth(7);
     const row9 = cab.positionsTableRows.nth(8);
     await expect(row8).toContainText('48\u00A0700\u00A0₽');
-    await expect(row8).toContainText('5-7 рабочих дней после оплаты');
+    await expect(row8).toContainText('5-7 рабочих дней');
     await expect(row9).toContainText('17\u00A0242\u00A0₽');
-    await expect(row9).toContainText('5-7 рабочих дней после оплаты');
+    await expect(row9).toContainText('5-7 рабочих дней');
   });
 
   test('BC-IT-06 — Позиция 10 (ожидает подбора): не выглядит как 0 ₽ или ошибка', async ({ page }) => {
@@ -78,28 +78,29 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     const row10 = cab.positionsTableRows.nth(9);
     await expect(row10).toHaveClass(/pos-row--pending/);
     await expect(row10).toContainText('Тройник DN160/110 45°');
-    await expect(row10).toContainText('Ожидает подбора у поставщиков — цена и срок уточняются');
-    await expect(row10).toContainText('Уточняется');
-    await expect(row10).toContainText('Не в итоге');
-    await expect(row10).toContainText('После подбора');
+    await expect(row10).toContainText('Подбираем у поставщиков');
+    await expect(row10).toContainText('уточняется');
+    await expect(row10).toContainText('не в итоге');
     await expect(row10).not.toContainText('0\u00A0₽');
     await cab.shot('BC-IT-06-1');
   });
 
-  test('BC-IT-07 — Поясняющий баннер над таблицей при наличии неоценённых позиций', async ({ page }) => {
+  test('BC-IT-07 — Индикация неоценённой позиции в статусе, табе и сводке без дублирующих баннеров', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await expect(page.locator('.pending-callout')).toBeVisible();
-    await expect(page.locator('.pending-callout')).toContainText('1 позиция ещё в подборе');
+    await expect(page.locator('.status-axis').nth(0)).toContainText('1 позиция в подборе');
+    await expect(page.getByRole('tab', { name: 'В подборе 1' })).toBeVisible();
+    await expect(page.locator('#invoice')).toContainText('1 позиция ещё в подборе');
   });
 
-  test('BC-IT-08 — Баннер неоценённых позиций скрывается, когда все 10 позиций подобраны', async ({ page }) => {
+  test('BC-IT-08 — Счётчик неоценённых позиций обнуляется, когда все 10 позиций подобраны', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
     await cab.selectScenario('Готово 10/10');
-    await expect(page.locator('.pending-callout')).toHaveCount(0);
+    await expect(page.getByRole('tab', { name: 'В подборе 0' })).toBeVisible();
+    await expect(page.locator('tbody tr.pos-row--pending')).toHaveCount(0);
   });
 
   test('BC-IT-09 — Позиция 10 в сценарии «Готово 10/10» получает демо-подбор с прозрачной меткой', async ({ page }) => {
@@ -110,16 +111,15 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     const row10 = cab.positionsTableRows.nth(9);
     await expect(row10).not.toHaveClass(/pos-row--pending/);
     await expect(row10).toContainText('DEMO-010');
-    await expect(row10).toContainText('демо-подбор');
+    await expect(row10).toContainText('демо');
     await expect(row10).toContainText('4\u00A0960\u00A0₽');
   });
 
-  test('BC-IT-10 — На этапе «Принята» все 10 позиций показаны как «Ожидает подбора» без 0 ₽ и без баннера', async ({ page }) => {
+  test('BC-IT-10 — На этапе «Принята» все 10 позиций показаны как «Подбираем у поставщиков» без 0 ₽', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
     await cab.selectScenario('Принята');
-    await expect(page.locator('.pending-callout')).toHaveCount(0);
     await expect(page.locator('tbody tr.pos-row--pending')).toHaveCount(10);
     await expect(page.locator('tbody')).not.toContainText('0\u00A0₽');
   });
@@ -133,11 +133,11 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     await expect(page.locator('tbody tr.pos-row--pending')).toHaveCount(0);
   });
 
-  test('BC-IT-12 — Фильтр «Ожидают» оставляет только 1 необработанную позицию', async ({ page }) => {
+  test('BC-IT-12 — Фильтр «В подборе» оставляет только 1 необработанную позицию', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await cab.selectFilter('Ожидают 1');
+    await cab.selectFilter('В подборе 1');
     await expect(cab.positionsTableRows).toHaveCount(1);
     await expect(cab.positionsTableRows.first()).toContainText('Тройник DN160/110 45°');
   });
@@ -146,7 +146,7 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await cab.selectFilter('Ожидают 1');
+    await cab.selectFilter('В подборе 1');
     await expect(cab.positionsTableRows).toHaveCount(1);
     await cab.selectFilter('Все 10');
     await expect(cab.positionsTableRows).toHaveCount(10);
@@ -199,11 +199,11 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     await expect(cab.positionsTableRows).toHaveCount(10);
   });
 
-  test('BC-IT-19 — Совместная работа фильтра «Ожидают» и поиска', async ({ page }) => {
+  test('BC-IT-19 — Совместная работа фильтра «В подборе» и поиска', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await cab.selectFilter('Ожидают 1');
+    await cab.selectFilter('В подборе 1');
     await cab.searchInput.fill('Sinikon');
     await expect(page.locator('.empty-state')).toContainText('По текущему фильтру позиций нет.');
     await cab.searchInput.fill('Тройник');
@@ -218,8 +218,8 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
 
     await expect(page.locator('.table-wrap')).toBeHidden();
     await expect(cab.mobileItems).toHaveCount(10);
-    await expect(cab.mobileItems.nth(9)).toContainText('Ожидает подбора');
-    await expect(cab.mobileItems.nth(9)).toContainText('Менеджер подбирает товар у поставщиков');
+    await expect(cab.mobileItems.nth(9)).toContainText('В подборе');
+    await expect(cab.mobileItems.nth(9)).toContainText('Подбираем у поставщиков');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBe(0);
     await cab.shot('BC-IT-20-1', true);
@@ -229,10 +229,10 @@ test.describe('Сьют 3: Товарные позиции и фильтраци
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await expect(page.locator('tfoot')).toContainText('Предварительный итог по 9 оценённым позициям');
+    await expect(page.locator('tfoot')).toContainText('Предварительно по 9 позициям');
 
     await cab.selectScenario('Готово 10/10');
-    await expect(page.locator('tfoot')).toContainText('Итого по всем 10 позициям');
+    await expect(page.locator('tfoot')).toContainText('Итого по 10 позициям');
 
     await cab.selectScenario('Принята');
     await expect(page.locator('tfoot')).toContainText('Позиции ожидают оценки');

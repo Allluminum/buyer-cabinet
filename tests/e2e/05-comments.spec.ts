@@ -9,7 +9,7 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
     await cab.commentInput.fill('Подскажите возможную дату доставки');
     await cab.commentSubmit.click();
     await expect(cab.commentItems).toHaveCount(1);
-    await expect(cab.commentItems.first()).toContainText('По всей заявке');
+    await expect(cab.commentItems.first()).toContainText('По заявке');
     await expect(cab.commentItems.first()).toContainText('Подскажите возможную дату доставки');
     await expect(cab.commentInput).toHaveValue('');
     await cab.shot('BC-CM-01-1');
@@ -33,7 +33,7 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
     await cab.open();
 
     await cab.positionsTableRows.nth(9).locator('.row-ask-btn').click();
-    await expect(page.locator('.comment-context')).toContainText('По позиции №10');
+    await expect(page.locator('.comment-context')).toContainText('Позиция №10');
     await cab.commentInput.fill('Уточните срок по тройнику');
     await cab.commentSubmit.click();
     await expect(cab.commentItems).toHaveCount(1);
@@ -47,7 +47,7 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
     await cab.open();
 
     await cab.mobileItems.nth(9).getByRole('button', { name: /Уточнить|Вопрос/ }).click();
-    await expect(page.locator('.comment-context')).toContainText('По позиции №10');
+    await expect(page.locator('.comment-context')).toContainText('Позиция №10');
     await cab.commentInput.fill('Мобильный вопрос по 10-й позиции');
     await cab.commentSubmit.click();
     await expect(cab.commentItems).toHaveCount(1);
@@ -59,7 +59,7 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
     await cab.open();
 
     await cab.positionsTableRows.nth(9).locator('.row-ask-btn').click();
-    await expect(page.locator('.comment-context')).toContainText('По позиции №10');
+    await expect(page.locator('.comment-context')).toContainText('Позиция №10');
     await page.locator('.comment-context__clear').click();
     await expect(page.locator('.comment-context')).toHaveCount(0);
   });
@@ -129,9 +129,9 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
 
     await Promise.all([
       page.waitForEvent('download'),
-      page.locator('.order-header__actions').getByRole('link', { name: /Скачать предварительный счёт/ }).click(),
+      page.locator('#invoice').getByRole('link', { name: /Скачать предварительный счёт/ }).click(),
     ]);
-    await expect(page.locator('.invoice-box__footnote')).toContainText('Скачиваний/просмотров в сессии: 1');
+    await expect(page.locator('.invoice-footnote')).toContainText('Скачиваний: 1');
 
     await cab.positionsTableRows.nth(9).locator('.row-ask-btn').click();
     await cab.selectScenario('Сборка');
@@ -139,7 +139,7 @@ test.describe('Сьют 5: Вопросы менеджеру (BC-CM-01..BC-CM-13
 
     await expect(cab.commentItems).toHaveCount(0);
     await expect(page.locator('.comment-context')).toHaveCount(0);
-    await expect(page.locator('.invoice-box__footnote')).not.toContainText('Скачиваний/просмотров в сессии');
+    await expect(page.locator('.invoice-footnote')).not.toContainText('Скачиваний:');
   });
 
   test('BC-CM-10 — Комментарии изолированы между разными сессиями', async ({ browser }) => {
