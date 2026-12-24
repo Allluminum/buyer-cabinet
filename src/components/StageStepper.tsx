@@ -1,49 +1,40 @@
-import type { OrderStage, StageStepInfo } from '../../shared/types';
-import { IconCheck, IconSpinner } from './Icons';
+import type { StageStepInfo } from '../../shared/types';
+import { IconCheck } from './Icons';
 
 interface StageStepperProps {
   stages: StageStepInfo[];
-  busy: boolean;
-  pendingStage: OrderStage | null;
-  onSelectStage: (stage: OrderStage) => void;
 }
 
-export function StageStepper({ stages, busy, pendingStage, onSelectStage }: StageStepperProps) {
+export function StageStepper({ stages }: StageStepperProps) {
   return (
-    <nav className="stepper-section reveal reveal--2" aria-label="Этапы обработки заявки">
+    <section className="stepper-section reveal reveal--2" aria-label="Ход обработки заявки">
       <ol className="stepper">
         {stages.map((step, index) => {
           const isCurrent = step.state === 'current';
           const isDone = step.state === 'completed';
-          const isPending = step.id === pendingStage;
+          const isLast = index === stages.length - 1;
           return (
             <li
               key={step.id}
-              className={`stepper__item stepper__item--${step.state}${isPending ? ' stepper__item--pending' : ''}`}
+              className={`stepper__item stepper__item--${step.state}`}
               aria-current={isCurrent ? 'step' : undefined}
             >
-              <button
-                type="button"
-                className="stepper__btn"
-                disabled={busy}
-                onClick={() => onSelectStage(step.id)}
-                title={`Переключить этап на «${step.title}»`}
-              >
+              <div className="stepper__track">
                 <span className="stepper__dot" aria-hidden="true">
-                  {isPending ? (
-                    <IconSpinner size={11} />
-                  ) : isDone ? (
-                    <IconCheck size={10} />
-                  ) : (
-                    <span className="stepper__num">{index + 1}</span>
-                  )}
+                  {isDone ? <IconCheck size={10} /> : null}
                 </span>
-                <span className="stepper__title">{step.title}</span>
-              </button>
+                {!isLast && (
+                  <span
+                    className={`stepper__line${isDone ? ' stepper__line--filled' : ''}`}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+              <span className="stepper__title">{step.title}</span>
             </li>
           );
         })}
       </ol>
-    </nav>
+    </section>
   );
 }

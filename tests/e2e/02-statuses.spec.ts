@@ -49,11 +49,11 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.shot('BC-ST-04-1');
   });
 
-  test('BC-ST-05 — Переключение в сценарий «Частично оплачена» (matching / partially_paid)', async ({ page }) => {
+  test('BC-ST-05 — Переключение в состояние «Частично оплачено» на этапе «Подбор 9/10» (matching / partially_paid)', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await cab.selectScenario('Частично оплачена');
+    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
     const axes = page.locator('.status-axis');
     await expect(axes.nth(0)).toContainText('Подбираем товары');
     await expect(axes.nth(1)).toContainText('Оплачено частично');
@@ -97,16 +97,18 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await expect(page.locator('.order-summary-line--action')).toContainText('Согласуйте с менеджером дату получения');
   });
 
-  test('BC-ST-09 — Переключение этапа кликом по элементу дорожки этапов (StageStepper)', async ({ page }) => {
+  test('BC-ST-09 — Трекер этапов (StageStepper) отображает ход заявки без кликабельных псевдо-табов', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await page.locator('.stepper').getByRole('button', { name: /Комплектуем заказ/ }).click();
+    await expect(page.locator('.stepper button')).toHaveCount(0);
+    await cab.selectScenario('Сборка');
+    await expect(page.locator('.stepper__item--current')).toContainText('Комплектуем заказ');
     await expect(page.locator('.status-axis').nth(0)).toContainText('Комплектуем заказ');
     await expect(page.locator('.status-axis').nth(1)).toContainText('Оплачено полностью');
   });
 
-  test('BC-ST-10 — Повторный клик по уже активному этапу в степпере не шлёт лишний запрос', async ({ page }) => {
+  test('BC-ST-10 — Повторный клик по уже активному этапу в демо-панели не шлёт лишний запрос', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
@@ -115,7 +117,7 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
       if (req.method() === 'PATCH' && req.url().includes('/demo-state')) patchCount += 1;
     });
 
-    await page.locator('.stepper').getByRole('button', { name: /Подбираем товары/ }).click();
+    await cab.demoBar.getByRole('button', { name: 'Подбор 9/10', exact: true }).click();
     await page.waitForTimeout(150);
     expect(patchCount).toBe(0);
   });
@@ -232,12 +234,14 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     }
   });
 
-  test('BC-ST-20 — Отображение активного чипа demo-chip--active в DemoBar при клике по степперу', async ({ page }) => {
+  test('BC-ST-20 — Синхронизация трекера и фиксированного бейджа оплаты на этапе «Отгрузка»', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
-    await page.locator('.stepper').getByRole('button', { name: /Готово к отгрузке/ }).click();
+    await cab.selectScenario('Отгрузка');
     await expect(cab.demoBar.getByRole('button', { name: 'Отгрузка', exact: true })).toHaveClass(/demo-chip--active/);
+    await expect(page.locator('.stepper__item--current')).toContainText('Готово к отгрузке');
+    await expect(page.locator('.demo-payment-fixed')).toHaveText('Оплачено');
   });
 
   test('BC-ST-21 — Статус оплаты обновляется для всех 4 статусов', async ({ page }) => {
@@ -250,7 +254,8 @@ test.describe('Сьют 2: Статусы обработки и оплаты (BC
     await cab.selectScenario('Принята');
     await expect(payAxis).toContainText('Счёт не выставлен');
 
-    await cab.selectScenario('Частично оплачена');
+    await cab.selectScenario('Подбор 9/10');
+    await page.locator('.payment-switch').getByRole('button', { name: 'Частично' }).click();
     await expect(payAxis).toContainText('Оплачено частично');
 
     await cab.selectScenario('Сборка');

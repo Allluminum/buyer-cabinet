@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { DemoScenarioId, OrderItem, OrderStage, OrderViewResponse, PaymentStatus } from '../shared/types';
+import type { OrderItem, OrderStage, OrderViewResponse, PaymentStatus } from '../shared/types';
 import { fetchOrder, resetDemoOrder, submitOrderComment, updateDemoState } from './api';
 import { DemoBar } from './components/DemoBar';
 import { IconCheck, IconSpinner } from './components/Icons';
@@ -12,7 +12,6 @@ import { SummarySidebar } from './components/SummarySidebar';
 const DEFAULT_ORDER_NUMBER = '853933';
 
 type PendingAction =
-  | { kind: 'scenario'; id: DemoScenarioId }
   | { kind: 'stage'; id: OrderStage }
   | { kind: 'payment'; id: PaymentStatus }
   | { kind: 'reset' }
@@ -100,15 +99,6 @@ export function App() {
     } finally {
       setPendingAction(null);
     }
-  };
-
-  const handleSelectScenario = (scenario: DemoScenarioId) => {
-    if (!order || scenario === order.activeScenario) return;
-    void runMutation(
-      { kind: 'scenario', id: scenario },
-      (num) => updateDemoState(num, { scenario }),
-      'Не удалось переключить состояние',
-    );
   };
 
   const handleSelectStage = (stage: OrderStage) => {
@@ -209,19 +199,18 @@ export function App() {
         </div>
       </header>
 
-      {/* Единая встроенная панель симуляции состояний — не перекрывает таблицу и не дублируется в шапке */}
+      {/* Единая встроенная демо-панель: ровно 2 оси — Этап × Оплата */}
       {order && (
         <DemoBar
-          scenarios={order.scenarios}
-          activeScenario={order.activeScenario}
+          currentStage={order.stage}
           paymentStatus={order.paymentStatus}
           allowedPaymentStatuses={order.allowedPaymentStatuses}
           canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
           busy={busy}
-          pendingScenario={pendingAction?.kind === 'scenario' ? pendingAction.id : null}
+          pendingStage={pendingAction?.kind === 'stage' ? pendingAction.id : null}
           pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
           pendingReset={pendingAction?.kind === 'reset'}
-          onSelectScenario={handleSelectScenario}
+          onSelectStage={handleSelectStage}
           onChangePayment={handleChangePayment}
           onReset={handleReset}
         />
@@ -255,12 +244,7 @@ export function App() {
                   onDownloadInvoice={handleDownloadInvoice}
                 />
 
-                <StageStepper
-                  stages={order.stages}
-                  busy={busy}
-                  pendingStage={pendingAction?.kind === 'stage' ? pendingAction.id : null}
-                  onSelectStage={handleSelectStage}
-                />
+                <StageStepper stages={order.stages} />
 
                 <PositionsTable
                   items={order.items}

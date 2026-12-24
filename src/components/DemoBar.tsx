@@ -1,20 +1,27 @@
-import type { DemoScenarioId, DemoScenarioOption, PaymentStatus } from '../../shared/types';
+import type { OrderStage, PaymentStatus } from '../../shared/types';
 import { IconReset, IconSpinner } from './Icons';
 
 interface DemoBarProps {
-  scenarios: DemoScenarioOption[];
-  activeScenario: DemoScenarioId;
+  currentStage: OrderStage;
   paymentStatus: PaymentStatus;
   allowedPaymentStatuses: PaymentStatus[];
   canReset: boolean;
   busy: boolean;
-  pendingScenario: DemoScenarioId | null;
+  pendingStage: OrderStage | null;
   pendingPayment: PaymentStatus | null;
   pendingReset: boolean;
-  onSelectScenario: (id: DemoScenarioId) => void;
+  onSelectStage: (stage: OrderStage) => void;
   onChangePayment: (status: PaymentStatus) => void;
   onReset: () => void;
 }
+
+const DEMO_STAGES: { id: OrderStage; label: string; title: string }[] = [
+  { id: 'received', label: 'Принята', title: 'Заявка принята (0/10, счёт не выставлен)' },
+  { id: 'matching', label: 'Подбор 9/10', title: 'Подбираем товары (9/10 позиций оценены)' },
+  { id: 'offer_ready', label: 'Готово 10/10', title: 'Предложение готово (все 10/10 позиций оценены)' },
+  { id: 'in_fulfillment', label: 'Сборка', title: 'Комплектуем заказ (оплачено полностью)' },
+  { id: 'shipped', label: 'Отгрузка', title: 'Готово к отгрузке (оплачено полностью)' },
+];
 
 const PAYMENT_SHORT_LABELS: Record<PaymentStatus, string> = {
   not_invoiced: 'Не выставлен',
@@ -24,16 +31,15 @@ const PAYMENT_SHORT_LABELS: Record<PaymentStatus, string> = {
 };
 
 export function DemoBar({
-  scenarios,
-  activeScenario,
+  currentStage,
   paymentStatus,
   allowedPaymentStatuses,
   canReset,
   busy,
-  pendingScenario,
+  pendingStage,
   pendingPayment,
   pendingReset,
-  onSelectScenario,
+  onSelectStage,
   onChangePayment,
   onReset,
 }: DemoBarProps) {
@@ -44,23 +50,23 @@ export function DemoBar({
       <div className="container demo-bar__inner">
         <div className="demo-bar__group">
           <span className="demo-bar__badge">Демо</span>
-          <span className="demo-bar__label">Сценарий:</span>
-          <div className="demo-bar__controls" role="group" aria-label="Состояния заявки">
-            {scenarios.map((sc) => {
-              const active = sc.id === activeScenario;
-              const isPending = sc.id === pendingScenario;
+          <span className="demo-bar__label">Этап:</span>
+          <div className="demo-bar__controls" role="group" aria-label="Этап заявки">
+            {DEMO_STAGES.map((st) => {
+              const active = st.id === currentStage;
+              const isPending = st.id === pendingStage;
               return (
                 <button
-                  key={sc.id}
+                  key={st.id}
                   type="button"
                   className={`demo-chip${active ? ' demo-chip--active' : ''}${isPending ? ' demo-chip--pending' : ''}`}
                   aria-pressed={active}
                   disabled={busy}
-                  onClick={() => onSelectScenario(sc.id)}
-                  title={sc.label}
+                  onClick={() => onSelectStage(st.id)}
+                  title={st.title}
                 >
                   {isPending && <IconSpinner size={11} />}
-                  <span>{sc.shortLabel}</span>
+                  <span>{st.label}</span>
                 </button>
               );
             })}
@@ -68,9 +74,9 @@ export function DemoBar({
         </div>
 
         <div className="demo-bar__right">
-          {canTogglePayment && (
-            <div className="demo-bar__payment">
-              <span className="demo-bar__label">Оплата:</span>
+          <div className="demo-bar__payment">
+            <span className="demo-bar__label">Оплата:</span>
+            {canTogglePayment ? (
               <div className="payment-switch" role="group" aria-label="Статус оплаты">
                 {allowedPaymentStatuses.map((st) => {
                   const isActive = st === paymentStatus;
@@ -90,8 +96,12 @@ export function DemoBar({
                   );
                 })}
               </div>
-            </div>
-          )}
+            ) : (
+              <span className="demo-payment-fixed" title="На этом этапе статус оплаты фиксирован">
+                {PAYMENT_SHORT_LABELS[paymentStatus]}
+              </span>
+            )}
+          </div>
 
           {canReset && (
             <button
@@ -99,7 +109,7 @@ export function DemoBar({
               className={`demo-reset${pendingReset ? ' demo-reset--pending' : ''}`}
               disabled={busy}
               onClick={onReset}
-              title="Вернуть исходные данные (9/10 позиций, 131 786 ₽)"
+              title="Вернуть исходные данные (Подбор 9/10, 131 786 ₽)"
             >
               {pendingReset ? <IconSpinner size={12} /> : <IconReset size={12} />}
               <span>Сброс</span>

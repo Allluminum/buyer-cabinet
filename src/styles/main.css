@@ -549,119 +549,94 @@ textarea {
   font-weight: 600;
 }
 
-/* ── 4. Тонкая 1-строчная шкала 5 этапов ────────────────────────────────── */
+/* ── 4. Read-only трекер хода заявки (горизонтальная линия с узлами) ───── */
 
 .stepper-section {
-  padding-bottom: 22px;
+  padding: 6px 0 26px;
 }
 
 .stepper {
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
 }
 
 .stepper__item {
-  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
 
-.stepper__btn {
-  position: relative;
-  width: 100%;
+.stepper__track {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 2px 9px 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid var(--line);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease;
-}
-
-.stepper__btn::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stepper__btn:hover:not(:disabled) {
-  border-bottom-color: var(--ink-secondary);
-}
-
-.stepper__item--completed .stepper__btn::after,
-.stepper__item--current .stepper__btn::after {
-  transform: scaleX(1);
-}
-
-.stepper__item--pending .stepper__btn::after {
-  background: var(--blue);
-  transform: scaleX(1);
+  height: 18px;
 }
 
 .stepper__dot {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   border: 1.5px solid var(--line-strong);
-  color: var(--ink-muted);
+  color: #ffffff;
   background: var(--bg);
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.stepper__num {
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .stepper__item--completed .stepper__dot {
   background: var(--ink);
   border-color: var(--ink);
-  color: #ffffff;
 }
 
 .stepper__item--current .stepper__dot {
   border-color: var(--ink);
   background: var(--ink);
-  color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(17, 17, 16, 0.12);
+  box-shadow: 0 0 0 4px rgba(17, 17, 16, 0.12);
 }
 
-.stepper__item--pending .stepper__dot {
-  border-color: transparent;
-  background: transparent;
-  color: var(--blue);
-  box-shadow: none;
+.stepper__item--current .stepper__dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
 }
 
-.stepper__btn:hover:not(:disabled) .stepper__title {
-  color: var(--ink);
+.stepper__line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-inline: 6px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
 }
 
-.stepper__item--pending .stepper__title {
-  color: var(--ink);
+.stepper__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepper__line--filled::after {
+  transform: scaleX(1);
 }
 
 .stepper__title {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-muted);
-  line-height: 1.25;
-  white-space: nowrap;
+  line-height: 1.3;
+  padding-right: 10px;
 }
 
 .stepper__item--completed .stepper__title {
@@ -1459,6 +1434,19 @@ textarea {
   gap: 8px;
 }
 
+.demo-payment-fixed {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: #ecece8;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
 .demo-chip {
   display: inline-flex;
   align-items: center;
@@ -1645,15 +1633,6 @@ textarea {
 }
 
 @media (max-width: 860px) {
-  .stepper {
-    flex-wrap: wrap;
-    gap: 6px 14px;
-  }
-
-  .stepper__item {
-    flex: 0 0 auto;
-  }
-
   .table-wrap {
     display: none;
   }
@@ -1806,22 +1785,32 @@ textarea {
   }
 
   .stepper {
+    display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 10px;
   }
 
   .stepper__item {
-    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stepper__track {
+    height: auto;
+  }
+
+  .stepper__line {
+    display: none;
+  }
+
+  .stepper__title {
+    padding-right: 0;
   }
 
   .status-axis {
     grid-template-columns: 74px minmax(0, 1fr);
     align-items: start;
-  }
-
-  .stepper__btn {
-    padding: 6px 0;
-    border-bottom-width: 1px;
   }
 
   .search-field {
