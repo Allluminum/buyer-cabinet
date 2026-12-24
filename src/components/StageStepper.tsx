@@ -9,10 +9,10 @@ interface StageStepperProps {
 
 export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps) {
   return (
-    <section className="sheet stepper-section" aria-label="Этапы обработки заявки">
+    <section className="stepper-section" aria-label="Этапы обработки заявки">
       <div className="stepper-section__head">
-        <h2 className="section-title">Этапы обработки</h2>
-        <span className="stepper-section__hint">Нажмите на этап, чтобы посмотреть состояние кабинета</span>
+        <h2 className="eyebrow-title">Этапы обработки</h2>
+        <span className="stepper-section__hint">Выберите этап для просмотра состояния</span>
       </div>
 
       <ol className="stepper">
@@ -31,15 +31,15 @@ export function StageStepper({ stages, busy, onSelectStage }: StageStepperProps)
                 disabled={busy}
                 onClick={() => onSelectStage(step.id)}
               >
-                <span className="stepper__marker" aria-hidden="true">
-                  {isDone ? <IconCheck size={13} /> : <span className="mono">{step.index + 1}</span>}
-                </span>
-                <span className="stepper__text">
-                  <span className="stepper__title">{step.title}</span>
+                <span className="stepper__top">
+                  <span className="stepper__marker" aria-hidden="true">
+                    {isDone ? <IconCheck size={12} /> : <span className="mono">0{step.index + 1}</span>}
+                  </span>
                   <span className="stepper__sub">
-                    {isDone ? 'Пройден' : isCurrent ? 'Текущий этап' : 'Далее'}
+                    {isDone ? 'Пройден' : isCurrent ? 'Сейчас' : 'Далее'}
                   </span>
                 </span>
+                <span className="stepper__title">{step.title}</span>
               </button>
             </li>
           );

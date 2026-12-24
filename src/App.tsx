@@ -107,7 +107,6 @@ export function App() {
       <header className="site-topbar">
         <div className="container site-topbar__inner">
           <div className="brand">
-            <span className="brand__mark" aria-hidden="true">Г</span>
             <span className="brand__name">Гектор</span>
             <span className="brand__divider" aria-hidden="true">/</span>
             <span className="brand__area">Кабинет покупателя</span>
