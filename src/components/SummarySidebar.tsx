@@ -169,7 +169,7 @@ export function SummarySidebar({
           <h2 id="payer-heading" className="rail-label">
             Плательщик
           </h2>
-          {order.payer.isFictional && <span className="fictional-tag">учебные</span>}
+          {order.payer.isFictional && <span className="fictional-tag">демо</span>}
         </div>
 
         <dl className="details-list">

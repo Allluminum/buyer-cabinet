@@ -12,7 +12,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
 
     await expect(cab.title).toContainText('Заявка №');
     await expect(cab.title).toContainText('853933');
-    await expect(page.locator('.order-header')).toContainText('ООО Учебный покупатель');
+    await expect(page.locator('.order-header')).toContainText('ООО Демо-покупатель');
     await expect(page.locator('.order-header')).toContainText('ИНН 0000000000');
     expect(errors).toEqual([]);
     await cab.shot('BC-HD-01-1');
@@ -23,12 +23,12 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     await cab.open();
 
     const payer = page.locator('#payer');
-    await expect(payer).toContainText('ООО Учебный покупатель');
+    await expect(payer).toContainText('ООО Демо-покупатель');
     await expect(payer).toContainText('0000000000 / 000000000');
-    await expect(payer).toContainText('Учебный адрес, дом 0');
+    await expect(payer).toContainText('Демо-адрес, дом 0');
     await expect(payer).toContainText('buyer@example.com');
-    await expect(payer).toContainText('учебные');
-    await expect(payer).toContainText('Вымышленные учебные реквизиты. Не для реальных платежей.');
+    await expect(payer).toContainText('демо');
+    await expect(payer).toContainText('Демонстрационные реквизиты. Не для реальных платежей.');
   });
 
   test('BC-HD-03 — Кликабельная ссылка электронной почты плательщика (mailto)', async ({ page }) => {
@@ -99,7 +99,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/svg\+xml/);
   });
 
-  test('BC-HD-09 — Дисклеймер об учебных данных в подвале страницы', async ({ page }) => {
+  test('BC-HD-09 — Дисклеймер о демо-данных в подвале страницы', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
@@ -123,7 +123,7 @@ test.describe('Сьют 1: Шапка заявки и реквизиты (BC-HD-
     await cab.open();
 
     await expect(page.locator('.order-header__sep')).toBeHidden();
-    await expect(page.locator('.order-header')).toContainText('ООО Учебный покупатель');
+    await expect(page.locator('.order-header')).toContainText('ООО Демо-покупатель');
     await expect(page.locator('.order-header')).toContainText('ИНН 0000000000');
   });
 

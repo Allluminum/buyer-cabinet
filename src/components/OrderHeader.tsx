@@ -1,33 +1,15 @@
-import type { OrderViewResponse, PaymentStatus } from '../../shared/types';
+import type { OrderViewResponse } from '../../shared/types';
 import { formatRub, pluralPositions } from '../../shared/types';
 import { IconDownload, IconSpinner } from './Icons';
 
 interface OrderHeaderProps {
   order: OrderViewResponse;
-  busy: boolean;
-  pendingPayment: PaymentStatus | null;
   downloadingPdf: boolean;
   onDownloadInvoice: () => void;
-  onChangePayment: (status: PaymentStatus) => void;
 }
 
-const PAYMENT_SHORT_LABELS: Record<PaymentStatus, string> = {
-  not_invoiced: 'Не выставлен',
-  unpaid: 'Ожидает оплаты',
-  partially_paid: 'Частично',
-  paid: 'Оплачено',
-};
-
-export function OrderHeader({
-  order,
-  busy,
-  pendingPayment,
-  downloadingPdf,
-  onDownloadInvoice,
-  onChangePayment,
-}: OrderHeaderProps) {
-  const { currentStageInfo, paymentInfo, allowedPaymentStatuses, invoice } = order;
-  const canTogglePayment = allowedPaymentStatuses.length > 1;
+export function OrderHeader({ order, downloadingPdf, onDownloadInvoice }: OrderHeaderProps) {
+  const { currentStageInfo, paymentInfo, invoice } = order;
 
   return (
     <section className="order-header reveal reveal--1" aria-labelledby="order-title">
@@ -41,7 +23,7 @@ export function OrderHeader({
         Заявка №&nbsp;{order.number}
       </h1>
 
-      {/* Две независимые оси: аккуратная табличная пара строк */}
+      {/* Две независимые оси — чистый статус заявки глазами покупателя, без дублирующих контролов */}
       <div className="status-strip">
         <div className="status-axis">
           <span className="status-axis__label">Обработка</span>
@@ -70,28 +52,6 @@ export function OrderHeader({
             >
               {paymentInfo.title}
             </span>
-
-            {canTogglePayment && (
-              <div className="payment-switch" role="group" aria-label="Статус оплаты">
-                {allowedPaymentStatuses.map((st) => {
-                  const isActive = st === order.paymentStatus;
-                  const isPending = st === pendingPayment;
-                  return (
-                    <button
-                      key={st}
-                      type="button"
-                      disabled={busy}
-                      className={`payment-switch__btn${isActive ? ' payment-switch__btn--active' : ''}${isPending ? ' payment-switch__btn--pending' : ''}`}
-                      aria-pressed={isActive}
-                      onClick={() => onChangePayment(st)}
-                    >
-                      {isPending && <IconSpinner size={10} />}
-                      <span>{PAYMENT_SHORT_LABELS[st]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
         </div>
       </div>

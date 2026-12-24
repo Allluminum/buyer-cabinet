@@ -38,7 +38,7 @@ function parseCsvLine(line: string): string[] {
   return out;
 }
 
-describe('Unit: статусы, суммы и учебные данные', () => {
+describe('Unit: статусы, суммы и демо-данные', () => {
   it('BC-ST-22 — buildStagesList строит 5 этапов в строгом порядке для каждого (stage, paymentStatus)', () => {
     for (const [idx, stage] of STAGE_ORDER.entries()) {
       const stages = buildStagesList(stage, normalizePaymentForStage(stage));

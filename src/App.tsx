@@ -209,6 +209,24 @@ export function App() {
         </div>
       </header>
 
+      {/* Единая встроенная панель симуляции состояний — не перекрывает таблицу и не дублируется в шапке */}
+      {order && (
+        <DemoBar
+          scenarios={order.scenarios}
+          activeScenario={order.activeScenario}
+          paymentStatus={order.paymentStatus}
+          allowedPaymentStatuses={order.allowedPaymentStatuses}
+          canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
+          busy={busy}
+          pendingScenario={pendingAction?.kind === 'scenario' ? pendingAction.id : null}
+          pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
+          pendingReset={pendingAction?.kind === 'reset'}
+          onSelectScenario={handleSelectScenario}
+          onChangePayment={handleChangePayment}
+          onReset={handleReset}
+        />
+      )}
+
       <main className="main-content">
         <div className="container">
           {error && (
@@ -233,11 +251,8 @@ export function App() {
               <div className="workspace-main">
                 <OrderHeader
                   order={order}
-                  busy={busy}
-                  pendingPayment={pendingAction?.kind === 'payment' ? pendingAction.id : null}
                   downloadingPdf={downloadingPdf}
                   onDownloadInvoice={handleDownloadInvoice}
-                  onChangePayment={handleChangePayment}
                 />
 
                 <StageStepper
@@ -276,22 +291,9 @@ export function App() {
       <footer className="site-footer">
         <div className="container site-footer__inner">
           <span>Заявка № {order?.number ?? DEFAULT_ORDER_NUMBER}</span>
-          <span>Учебные данные и счёт, не предназначены для реальных платежей</span>
+          <span>Демо-данные и счёт, не предназначены для реальных платежей</span>
         </div>
       </footer>
-
-      {order && (
-        <DemoBar
-          scenarios={order.scenarios}
-          activeScenario={order.activeScenario}
-          canReset={!order.isDefaultState || order.comments.length > 0 || order.invoice.downloadCount > 0}
-          busy={busy}
-          pendingScenario={pendingAction?.kind === 'scenario' ? pendingAction.id : null}
-          pendingReset={pendingAction?.kind === 'reset'}
-          onSelectScenario={handleSelectScenario}
-          onReset={handleReset}
-        />
-      )}
 
       {toast && (
         <div key={toast.id} className="toast" role="status" aria-live="polite">

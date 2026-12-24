@@ -127,7 +127,12 @@ export class CabinetDatabase {
   private seedIfNeeded(seedJsonPath: string): void {
     const raw = JSON.parse(fs.readFileSync(seedJsonPath, 'utf-8')) as SeedOrderJson;
     const exists = this.db.prepare('SELECT 1 FROM orders WHERE number = ?').get(raw.number);
-    if (exists) return;
+    if (exists) {
+      this.db
+        .prepare('UPDATE orders SET payer_json = ?, invoice_note = ?, processing_note = ? WHERE number = ?')
+        .run(JSON.stringify(raw.payer), raw.invoice.note, raw.processingNote, raw.number);
+      return;
+    }
 
     const defaultStage: OrderStage =
       raw.processedCount === 0

@@ -82,7 +82,7 @@ function buildOrderResponse(db: CabinetDatabase, orderNumber: string, sessionId:
   } else if (totals.pendingCount > 0) {
     totalNote = `Предварительный итог по ${totals.processedCount} из ${totals.totalCount} позиций. Оставшаяся позиция ещё на подборе — после её оценки итоговая сумма увеличится.`;
   } else {
-    totalNote = `Итоговая сумма по всем ${totals.totalCount} подобранным позициям. Отдельное начисление НДС не предусмотрено (учебные данные).`;
+    totalNote = `Итоговая сумма по всем ${totals.totalCount} подобранным позициям. Отдельное начисление НДС не предусмотрено (демо-данные).`;
   }
 
   return {

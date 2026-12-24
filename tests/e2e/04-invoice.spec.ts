@@ -124,12 +124,12 @@ test.describe('Сьют 4: Итог, сроки отгрузки и счёт PDF
     await expect(page.locator('.invoice-wait')).toContainText('Счёт сформируется после оценки первых позиций');
   });
 
-  test('BC-IN-11 — Номер счёта DEMO-853933 и предупреждение об учебном счёте видны', async ({ page }) => {
+  test('BC-IN-11 — Номер счёта DEMO-853933 и предупреждение о демо-счёте видны', async ({ page }) => {
     const cab = new CabinetPage(page);
     await cab.open();
 
     await expect(page.locator('.rail-invoice-num')).toHaveText('DEMO-853933');
-    await expect(page.locator('.invoice-footnote')).toContainText('Учебный счёт. Не для реальных платежей.');
+    await expect(page.locator('.invoice-footnote')).toContainText('Демо-счёт. Не для реальных платежей.');
   });
 
   test('BC-IN-12 — E2E проверка форматирования сумм через неразрывные пробелы \\u00A0 в интерфейсе', async ({ page }) => {
