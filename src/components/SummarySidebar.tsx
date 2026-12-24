@@ -219,7 +219,7 @@ export function SummarySidebar({
         <form className="comment-form" onSubmit={handleSubmit}>
           {selectedItemForQuestion && (
             <div className="comment-context">
-              <span>
+              <span className="comment-context__text">
                 Позиция №{selectedItemForQuestion.id}: {selectedItemForQuestion.clientName}
               </span>
               <button type="button" className="comment-context__clear" onClick={onClearSelectedItem}>

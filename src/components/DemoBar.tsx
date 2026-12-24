@@ -80,7 +80,9 @@ export function DemoBar({
         onClick={() => setOpen((v) => !v)}
       >
         {busy ? <IconSpinner size={13} /> : <IconSliders size={13} />}
-        <span className="demo-trigger__text">Демо: {activeStageMeta.label}</span>
+        <span className="demo-trigger__text">
+          Демо<span className="demo-trigger__stage">: {activeStageMeta.label}</span>
+        </span>
         <IconChevronDown size={12} className={`demo-trigger__chev${open ? ' demo-trigger__chev--up' : ''}`} />
       </button>
 
