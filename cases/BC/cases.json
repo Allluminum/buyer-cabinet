@@ -1,0 +1,3854 @@
+{
+  "task": "BUYER-CABINET",
+  "project": "BC",
+  "suite": "Кабинет покупателя (Заявка № 853933)",
+  "cases": [
+    {
+      "id": "BC-HD-01",
+      "title": "Отображение номера заявки и организации на первом экране (десктоп)",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу кабинета покупателя (1440×900).",
+          "data": "",
+          "expected": "В шапке заявки отображается заголовок «Заявка № 853933», над ним «ООО Учебный покупатель» и «ИНН 0000000000». В консоли браузера нет ошибок.",
+          "screenshot": "shots/BC-HD-01-1.png"
+        }
+      ],
+      "source": [
+        "materials/brief.md «Заявка и реквизиты»",
+        "data/order.json",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-02",
+      "title": "Отображение всех реквизитов плательщика в блоке «Реквизиты плательщика»",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Перейти к секции «Реквизиты плательщика».",
+          "data": "",
+          "expected": "Выведены: «ООО Учебный покупатель», «0000000000 / 000000000», «Учебный адрес, дом 0», ссылка «buyer@example.com», метка «Учебные» и примечание «Вымышленные учебные реквизиты. Не для реальных платежей.»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Заявка и реквизиты»",
+        "data/order.json",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-03",
+      "title": "Кликабельная ссылка электронной почты плательщика (mailto)",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить ссылку «buyer@example.com» в блоке реквизитов.",
+          "data": "",
+          "expected": "Атрибут href равен «mailto:buyer@example.com»."
+        }
+      ],
+      "source": [
+        "data/order.json",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-04",
+      "title": "Копирование ИНН и КПП по кнопке «Копировать»",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать кнопку «Копировать» рядом с ИНН / КПП.",
+          "data": "",
+          "expected": "В буфер обмена копируется строка «0000000000 / 000000000», подпись кнопки меняется на «Скопировано» и через ~1.8 с возвращается к «Копировать»."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-05",
+      "title": "Навигация в верхней панели ведёт к существующим секциям (десктоп > 680px)",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "По очереди проверить ссылки «Позиции», «Счёт и итог», «Реквизиты», «Вопрос менеджеру» в верхней панели.",
+          "data": "",
+          "expected": "Якоря #positions, #invoice, #payer, #manager указывают на существующие секции на странице."
+        }
+      ],
+      "source": [
+        "src/App.tsx",
+        "src/components/PositionsTable.tsx",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-06",
+      "title": "Ссылка скачивания счёта доступна на первом экране в 1 клик (1440×900)",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть страницу на ширине 1440×900 без прокрутки.",
+          "data": "",
+          "expected": "В пределах первого экрана видны ссылки «Скачать предварительный счёт» и «Открыть PDF»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Счёт»",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-07",
+      "title": "Ссылка скачивания счёта доступна на первом экране в 1 клик (390×844)",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть страницу на ширине 390×844 без прокрутки.",
+          "data": "",
+          "expected": "В пределах первого экрана видны заголовок «Заявка № 853933», ссылки «Скачать предварительный счёт» и «Открыть PDF» без обрезания."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Визуальное оформление»",
+        "src/components/OrderHeader.tsx",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-08",
+      "title": "Корректные title, meta description и inline SVG favicon",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу и проверить метаданные документа.",
+          "data": "",
+          "expected": "document.title равен «Заявка № 853933 — Кабинет покупателя», meta[name=description] не пустой, link[rel=icon] использует inline data:image/svg+xml."
+        }
+      ],
+      "source": [
+        "index.html"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-09",
+      "title": "Дисклеймер об учебных данных в подвале страницы",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Прокрутить страницу до подвала.",
+          "data": "",
+          "expected": "Отображаются текст «Прототип кабинета покупателя · Заявка № 853933» и «Все реквизиты, цены и PDF-счёт учебные, не предназначены для оплаты.»."
+        }
+      ],
+      "source": [
+        "materials/brief.md:45",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-10",
+      "title": "Бренд и название раздела в верхней полосе",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "smoke",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить верхнюю шапку сайта.",
+          "data": "",
+          "expected": "Отображаются логотип «Г», название «Гектор» и подпись «Кабинет покупателя»."
+        }
+      ],
+      "source": [
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-11",
+      "title": "На мобильном (360px) реквизит ИНН переносится чисто без висячей точки",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "usability",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен.",
+        "Ширина экрана 360×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу на ширине 360×844 и проверить строку над заголовком.",
+          "data": "",
+          "expected": "«ООО Учебный покупатель» и «ИНН 0000000000» располагаются в две строки, разделитель «·» скрыт (display: none)."
+        }
+      ],
+      "source": [
+        "src/components/OrderHeader.tsx",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-12",
+      "title": "Отсутствие авторизации при открытии демо-страницы",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть корневой URL «/» без кук и токенов авторизации.",
+          "data": "",
+          "expected": "Кабинет заявки № 853933 загружается напрямую с HTTP 200 без редиректа на страницу входа."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Технические границы»",
+        "server/app.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-HD-13",
+      "title": "Второй валидный веб-маршрут GET /order/853933 открывает кабинет заявки",
+      "suite": "Шапка заявки и реквизиты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть напрямую URL «/order/853933».",
+          "data": "",
+          "expected": "Сервер отвечает HTTP 200 (index.html), загружается кабинет заявки № 853933 без ошибок в консоли."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-HD-13",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-01",
+      "title": "Исходное состояние при первом открытии: «Подбираем товары» + «Ожидает оплаты»",
+      "suite": "Статусы обработки и оплаты",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу.",
+          "data": "",
+          "expected": "В оси «Обработка заявки» отображаются «Подбираем товары», «9 из 10 поз.» и подпись «1 позиция в подборе»; в оси «Оплата (отдельно от обработки)» — «Ожидает оплаты», «131 786 ₽ (предварительно)» и пояснение «Счёт сформирован. После зачисления оплаты начнём комплектацию заказа.».",
+          "screenshot": "shots/BC-ST-01-1.png"
+        }
+      ],
+      "source": [
+        "materials/brief.md «Статусы глазами покупателя»",
+        "data/order.json",
+        "src/components/OrderHeader.tsx",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-02",
+      "title": "Раздельное отображение осей обработки и оплаты",
+      "suite": "Статусы обработки и оплаты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить блок статусов в шапке заявки.",
+          "data": "",
+          "expected": "Присутствуют два независимых блока .status-axis: «Обработка заявки» и «Оплата (отдельно от обработки)» с разными статусами и пояснениями."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Отличайте процесс обработки заявки от оплаты»",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-03",
+      "title": "Дорожка из 5 этапов показывает пройденные, текущий и будущие этапы",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить блок «Этапы обработки» в исходном состоянии (matching).",
+          "data": "",
+          "expected": "Этап 1 «Заявка принята» — «Пройден», этап 2 «Подбираем товары» — «Текущий этап» (aria-current=step), этапы 3–5 («Предложение готово», «Комплектуем заказ», «Готово к отгрузке») — «Далее»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Статусы глазами покупателя»",
+        "src/components/StageStepper.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-04",
+      "title": "Переключение в сценарий «Принята» (received / not_invoiced)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать кнопку «Принята» в панели демо-сценариев.",
+          "data": "",
+          "expected": "Статус обработки: «Заявка принята» («0 из 10 поз.»), оплата: «Счёт не выставлен», сумма: «Сумма формируется» / «Оценивается», ссылки скачивания PDF скрыты, вместо них «Счёт появится после подбора позиций».",
+          "screenshot": "shots/BC-ST-04-1.png"
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-05",
+      "title": "Переключение в сценарий «Частично оплачена» (matching / partially_paid)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Частично оплачена» в панели демо-сценариев.",
+          "data": "",
+          "expected": "Обработка остаётся «Подбираем товары» («9 из 10 поз.»), оплата меняется на «Оплачено частично», описание этапа: «Предварительный счёт за 9 позиций оплачен. По 10-й позиции («Тройник DN160/110 45°», 4 шт.) менеджер завершает подбор у поставщиков.», блок действия: «Оплаченные 9 позиций уже зарезервированы; после оценки 10-й позиции выставим доплату.».",
+          "screenshot": "shots/BC-ST-05-1.png"
+        }
+      ],
+      "source": [
+        "materials/brief.md «Отличайте процесс обработки заявки от оплаты»",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-06",
+      "title": "Переключение в сценарий «Готово 10/10» (offer_ready / unpaid)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Готово 10/10» в панели демо-сценариев.",
+          "data": "",
+          "expected": "Этап: «Предложение готово» («10 из 10 поз.»), оплата: «Ожидает оплаты», блок действий подсвечен заголовком «Требуется ваше действие» и текстом «Проверьте подобранные товары, сроки отгрузки и оплатите счёт.», ссылка в шапке меняется на «Скачать счёт PDF».",
+          "screenshot": "shots/BC-ST-06-1.png"
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-07",
+      "title": "Переключение в сценарий «Сборка» (in_fulfillment / paid)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Сборка» в панели демо-сценариев.",
+          "data": "",
+          "expected": "Этап: «Комплектуем заказ» («10 из 10 поз.»), оплата: «Оплачено полностью», этапы 1–3 — «Пройден», этап 4 — «Текущий этап», блок действия покупателя скрыт."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-08",
+      "title": "Переключение в сценарий «Отгрузка» (shipped / paid)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Отгрузка» в панели демо-сценариев.",
+          "data": "",
+          "expected": "Этап: «Готово к отгрузке», оплата: «Оплачено полностью», этапы 1–4 — «Пройден», этап 5 — «Текущий этап», в блоке действий указано «Согласуйте с менеджером дату получения или доверенность на водителя.»."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-09",
+      "title": "Переключение этапа кликом по элементу дорожки этапов (StageStepper)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать на шаг 3 «Предложение готово» в блоке «Этапы обработки».",
+          "data": "",
+          "expected": "Заявка переходит в этап «Предложение готово» (10/10), сумма пересчитывается на «136 746 ₽»."
+        },
+        {
+          "action": "Нажать на шаг 4 «Комплектуем заказ».",
+          "data": "",
+          "expected": "Заявка переходит в этап «Комплектуем заказ», статус оплаты автоматически нормализуется в «Оплачено полностью»."
+        }
+      ],
+      "source": [
+        "src/components/StageStepper.tsx",
+        "server/app.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-10",
+      "title": "Повторный клик по уже активному этапу в степпере не шлёт лишний запрос",
+      "suite": "Статусы обработки и оплаты",
+      "type": "regression",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать на текущий активный этап 2 «Подбираем товары» в степпере.",
+          "data": "",
+          "expected": "Лишний PATCH /demo-state не отправляется, состояние страницы не меняется."
+        }
+      ],
+      "source": [
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-11",
+      "title": "Переключение статуса оплаты внутри этапа «Подбор 9/10»",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В блоке «Оплата (отдельно от обработки)» нажать кнопку «Частично».",
+          "data": "",
+          "expected": "Статус оплаты меняется на «Оплачено частично», этап обработки остаётся «Подбираем товары»."
+        },
+        {
+          "action": "Нажать обратно «Ожидает оплаты».",
+          "data": "",
+          "expected": "Статус оплаты возвращается в «Ожидает оплаты»."
+        }
+      ],
+      "source": [
+        "src/components/OrderHeader.tsx",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-12",
+      "title": "Переключение статуса оплаты внутри этапа «Предложение готово» (3 варианта)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключиться в «Готово 10/10».",
+          "data": "",
+          "expected": "В переключателе оплаты доступны 3 кнопки: «Ожидает оплаты», «Частично», «Оплачено»."
+        },
+        {
+          "action": "Нажать «Оплачено».",
+          "data": "",
+          "expected": "Статус оплаты меняется на «Оплачено полностью», блок «Требуется ваше действие» исчезает, описание обновляется на «Все 10 позиций подобраны, счёт оплачен — передаём заявку в комплектацию.»."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-13",
+      "title": "Состояние «Предложение готово» + «Оплачено частично» показывает требование доплаты",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключиться в «Готово 10/10», затем в блоке оплаты нажать «Частично».",
+          "data": "",
+          "expected": "Описание этапа: «Все 10 позиций подобраны, предварительная часть по 9 позициям уже оплачена.», блок «Требуется ваше действие»: «Проверьте 10-ю позицию и доплатите остаток по обновлённому счёту.»."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-13",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-14",
+      "title": "На этапах received, in_fulfillment, shipped переключатель оплаты скрыт",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключиться на «Принята», затем «Сборка», затем «Отгрузка».",
+          "data": "",
+          "expected": "Блок .payment-switch отсутствует, так как для этих этапов допустим ровно 1 статус оплаты."
+        }
+      ],
+      "source": [
+        "src/components/OrderHeader.tsx",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-14",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-15",
+      "title": "Повторный клик по уже активному статусу оплаты не шлёт лишний PATCH-запрос",
+      "suite": "Статусы обработки и оплаты",
+      "type": "regression",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В исходном состоянии нажать уже активную кнопку «Ожидает оплаты» в .payment-switch.",
+          "data": "",
+          "expected": "Запрос PATCH /demo-state не отправляется."
+        }
+      ],
+      "source": [
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-15",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-16",
+      "title": "Кнопка «Исходные 9/10» появляется только при отличии от исходного состояния",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить панель демо-сценариев в исходном состоянии.",
+          "data": "",
+          "expected": "Кнопка «Исходные 9/10» скрыта."
+        },
+        {
+          "action": "Нажать «Отгрузка».",
+          "data": "",
+          "expected": "В панели появляется кнопка «Исходные 9/10»."
+        },
+        {
+          "action": "Нажать «Исходные 9/10».",
+          "data": "",
+          "expected": "Заявка возвращается в «Подбираем товары» (9/10, 131 786 ₽, «Ожидает оплаты»), кнопка «Исходные 9/10» скрывается."
+        }
+      ],
+      "source": [
+        "src/components/DemoBar.tsx",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-16",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-17",
+      "title": "Сохранение выбранного демо-состояния в SQLite после перезагрузки страницы",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить заявку в сценарий «Сборка».",
+          "data": "",
+          "expected": "Отображаются «Комплектуем заказ» и «Оплачено полностью»."
+        },
+        {
+          "action": "Перезагрузить страницу (reload).",
+          "data": "",
+          "expected": "После перезагрузки состояние «Комплектуем заказ» и «Оплачено полностью» сохраняется из SQLite."
+        }
+      ],
+      "source": [
+        "src/api.ts",
+        "server/db.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-17",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-18",
+      "title": "Изоляция демо-состояний между двумя независимыми сессиями браузера",
+      "suite": "Статусы обработки и оплаты",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В контексте браузера A переключить заявку в «Отгрузка».",
+          "data": "",
+          "expected": "В контексте A отображается «Готово к отгрузке» (10/10, 136 746 ₽)."
+        },
+        {
+          "action": "Открыть главную страницу в новом чистом контексте браузера B.",
+          "data": "",
+          "expected": "В контексте B отображается исходное состояние «Подбираем товары» (9/10, 131 786 ₽, «Ожидает оплаты»)."
+        }
+      ],
+      "source": [
+        "server/db.ts",
+        "server/app.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-18",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-19",
+      "title": "Блок «Что происходит / Дальше» обновляется на каждом из 5 этапов",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Последовательно переключить этапы Принята → Подбор 9/10 → Готово 10/10 → Сборка → Отгрузка.",
+          "data": "",
+          "expected": "На каждом этапе меняются описание происходящего и строка «Дальше: …», без дублирования заголовков."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Статусы глазами покупателя»",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-19",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-20",
+      "title": "Отображение активного чипа demo-chip--active в DemoBar при клике по степперу",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Кликнуть в степпере на «Готово к отгрузке».",
+          "data": "",
+          "expected": "В верхней панели DemoBar кнопка «Отгрузка» получает класс demo-chip--active и aria-pressed=true."
+        }
+      ],
+      "source": [
+        "src/components/DemoBar.tsx",
+        "src/components/StageStepper.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-20",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-21",
+      "title": "Пояснение статуса оплаты (paymentInfo.description) обновляется для всех 4 статусов",
+      "suite": "Статусы обработки и оплаты",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить .status-axis__desc на состояниях Принята (not_invoiced), Подбор 9/10 (unpaid), Частично оплачена (partially_paid), Сборка (paid).",
+          "data": "",
+          "expected": "На каждом состоянии выводится соответствующий текст из PAYMENT_DEFINITIONS[status].description."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-ST-21",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-22",
+      "title": "Unit: buildStagesList строит 5 этапов в строгом порядке для каждого (stage, paymentStatus)",
+      "suite": "Статусы обработки и оплаты",
+      "type": "unit",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Вызвать buildStagesList(stage, normalizePaymentForStage(stage)) для каждого из 5 этапов.",
+          "data": "",
+          "expected": "Индексы идут 0..4, ровно один этап имеет state='current', предшествующие — 'completed', последующие — 'upcoming'."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-ST-22",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-23",
+      "title": "Unit: isValidStagePayment разрешает только допустимые пары",
+      "suite": "Статусы обработки и оплаты",
+      "type": "unit",
+      "priority": "high",
+      "severity": "major",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить допустимые и недопустимые пары (stage, paymentStatus).",
+          "data": "",
+          "expected": "received+paid=false, in_fulfillment+unpaid=false, shipped+partially_paid=false, matching+partially_paid=true, offer_ready+paid=true."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-ST-23",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-24",
+      "title": "Unit: normalizePaymentForStage корректно подбирает оплату при смене этапа",
+      "suite": "Статусы обработки и оплаты",
+      "type": "unit",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Вызвать normalizePaymentForStage('in_fulfillment', 'unpaid') и normalizePaymentForStage('received', 'paid').",
+          "data": "",
+          "expected": "Возвращает 'paid' для in_fulfillment и 'not_invoiced' для received."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-ST-24",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-ST-25",
+      "title": "Unit: resolveScenarioId сопоставляет пару (stage, payment) со сценарием",
+      "suite": "Статусы обработки и оплаты",
+      "type": "unit",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Вызвать resolveScenarioId('matching', 'partially_paid') и resolveScenarioId('matching', 'unpaid').",
+          "data": "",
+          "expected": "Возвращает 'matching_partial_paid' и 'matching'."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-ST-25",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-01",
+      "title": "В исходной таблице отображаются ровно 10 товарных позиций",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу на десктопе (1440×900).",
+          "data": "",
+          "expected": "В таблице .positions-table отображаются ровно 10 строк (№ 1..10), вкладка «Все» показывает «10»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "data/order.json",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-02",
+      "title": "Позиция 1: корректная связь «Заявка → Товар поставщика», артикул, кол-во, цена, сумма, срок",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить строку № 1 в таблице позиций.",
+          "data": "",
+          "expected": "Заявка: «Труба НПВХ для наружной канализации SN4 Ду110, 3 м»; Поставщик: «Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм», артикул «DEMO-001»; 8 шт.; 2 038 ₽; 16 304 ₽; «2-3 рабочих дня после оплаты»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Товарные позиции»",
+        "data/order.json"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-03",
+      "title": "Позиция 2: длинное название поставщика читается целиком без обрезания",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "usability",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить строку № 2 в таблице.",
+          "data": "",
+          "expected": "Видны оба названия целиком: «Труба НПВХ SN4 Ду110, 2 м» и «Труба ПВХ для наружной канализации DN110 SN4, 2000 мм» (DEMO-002), 32 шт., 905 ₽, 28 960 ₽."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Визуальное оформление»",
+        "data/order.json"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-04",
+      "title": "Позиции 3–7 (фитинги DN110): точные количества, цены, суммы и сроки 2–3 дня",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить строки № 3–7.",
+          "data": "",
+          "expected": "№3 Отвод 45°: 12 шт. × 410 ₽ = 4 920 ₽; №4 Отвод 87°: 10 шт. × 455 ₽ = 4 550 ₽; №5 Тройник 45°: 6 шт. × 980 ₽ = 5 880 ₽; №6 Муфта: 14 шт. × 265 ₽ = 3 710 ₽; №7 Заглушка: 8 шт. × 190 ₽ = 1 520 ₽; у всех срок «2-3 рабочих дня после оплаты»."
+        }
+      ],
+      "source": [
+        "data/order.json"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-05",
+      "title": "Позиции 8–9 (Труба DN160 и Клапан обратный): срок отгрузки 5–7 рабочих дней",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить строки № 8 и № 9.",
+          "data": "",
+          "expected": "№8 «Труба DN160, 3 м» → DEMO-008, 10 шт. × 4 870 ₽ = 48 700 ₽; №9 «Клапан обратный DN110» → DEMO-009, 2 шт. × 8 621 ₽ = 17 242 ₽; у обеих срок «5-7 рабочих дней после оплаты»."
+        }
+      ],
+      "source": [
+        "data/order.json"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-06",
+      "title": "Позиция 10 (ожидает подбора): не выглядит как 0 ₽ или ошибка",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить строку № 10 («Тройник DN160/110 45°», 4 шт.).",
+          "data": "",
+          "expected": "Строка имеет класс pos-row--pending, текст «Ожидает подбора у поставщиков — цена и срок уточняются», в цене «Уточняется», в сумме «Не в итоге», в сроке «После подбора». Текста «0 ₽» нет.",
+          "screenshot": "shots/BC-IT-06-1.png"
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "data/order.json",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-07",
+      "title": "Поясняющий баннер над таблицей при наличии неоценённых позиций",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить блок .pending-callout над таблицей в исходном состоянии (9/10).",
+          "data": "",
+          "expected": "Отображается текст: «1 позиция ещё в подборе. Отсутствие цены означает, что менеджер запрашивает предложение у поставщиков — это не ошибка и не бесплатный товар. После оценки итоговая сумма будет пересчитана.»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-08",
+      "title": "Баннер неоценённых позиций скрывается, когда все 10 позиций подобраны",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить заявку в сценарий «Готово 10/10».",
+          "data": "",
+          "expected": "Блок .pending-callout отсутствует, вкладка «Подобраны» показывает «10», «Ожидают» — «0»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-09",
+      "title": "Позиция 10 в сценарии «Готово 10/10» получает демо-подбор с прозрачной меткой",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить заявку в «Готово 10/10» и проверить строку № 10.",
+          "data": "",
+          "expected": "Поставщик: «Тройник ПВХ для наружной канализации DN160/110, 45°», артикул «DEMO-010», метка «демо-подбор», 4 шт. × 1 240 ₽ = 4 960 ₽, срок «5-7 рабочих дней после оплаты»."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-10",
+      "title": "На этапе «Принята» все 10 позиций показаны как «Ожидает подбора» без 0 ₽ и без баннера",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить заявку в «Принята».",
+          "data": "",
+          "expected": "Все 10 строк имеют класс pos-row--pending, текст «Ожидает подбора у поставщиков — цена и срок уточняются», в цене «Уточняется», в сумме «Не в итоге», в сроке «После подбора»; текста «0 ₽» нет; блок .pending-callout скрыт."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-11",
+      "title": "Фильтр «Подобраны» оставляет только 9 подобранных позиций",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "high",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать вкладку «Подобраны 9».",
+          "data": "",
+          "expected": "В таблице ровно 9 строк (№ 1..9), позиция № 10 скрыта, вкладка имеет aria-selected=true."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-12",
+      "title": "Фильтр «Ожидают» оставляет только 1 необработанную позицию",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "high",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать вкладку «Ожидают 1».",
+          "data": "",
+          "expected": "В таблице ровно 1 строка — № 10 «Тройник DN160/110 45°»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-13",
+      "title": "Фильтр «Все» восстанавливает отображение всех 10 позиций",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Ожидают 1», затем нажать «Все 10».",
+          "data": "",
+          "expected": "В таблице снова отображаются все 10 строк."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-13",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-14",
+      "title": "Поиск по наименованию клиента (регистронезависимый и с пробелами по краям)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Ввести «  клапан  » в поле поиска.",
+          "data": "  клапан  ",
+          "expected": "Остаётся ровно 1 строка — № 9 «Клапан обратный DN110»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-14",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-15",
+      "title": "Поиск по наименованию поставщика («Sinikon»)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Ввести «Sinikon» в поле поиска.",
+          "data": "Sinikon",
+          "expected": "Остаётся ровно 1 строка — № 1 «Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-15",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-16",
+      "title": "Поиск по артикулу поставщика («DEMO-008»)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Ввести «DEMO-008» в поле поиска.",
+          "data": "DEMO-008",
+          "expected": "Остаётся ровно 1 строка — № 8 «Труба DN160, 3 м»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-16",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-17",
+      "title": "Поиск по точному номеру строки id (на этапе «Принята», без артикулов)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить заявку в «Принята» (supplierSku отсутствует) и ввести «9» в поле поиска.",
+          "data": "9",
+          "expected": "Остаётся ровно 1 строка — № 9 «Клапан обратный DN110» (цифры 9 нет в clientName позиций, сработала ветка String(item.id) === q)."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-17",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-18",
+      "title": "Пустой результат поиска и сброс кнопкой «Показать все позиции»",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Ввести несуществующий запрос «абракадабра999».",
+          "data": "абракадабра999",
+          "expected": "Появляется блок «По текущему фильтру позиций нет.» и кнопка «Показать все позиции»."
+        },
+        {
+          "action": "Нажать «Показать все позиции».",
+          "data": "",
+          "expected": "Поле поиска очищается, фильтр сбрасывается на «Все», снова видны 10 позиций."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-18",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-19",
+      "title": "Совместная работа фильтра «Ожидают» и поиска",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Выбрать вкладку «Ожидают 1» и ввести «Sinikon».",
+          "data": "Sinikon",
+          "expected": "Список пуст («По текущему фильтру позиций нет.»), так как Sinikon уже подобран."
+        },
+        {
+          "action": "Изменить запрос на «Тройник».",
+          "data": "Тройник",
+          "expected": "Отображается ровно 1 строка — № 10 «Тройник DN160/110 45°»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-19",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-20",
+      "title": "Мобильное отображение позиций карточками без горизонтального скролла (390×844)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "usability",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть страницу на ширине 390×844 и прокрутить к позициям.",
+          "data": "",
+          "expected": "Десктопная таблица скрыта, отображаются 10 карточек .mobile-item; в 10-й карточке бейдж «Ожидает подбора» и текст «Менеджер подбирает товар у поставщиков; в текущий итог не входит.». Горизонтальный скролл равен 0.",
+          "screenshot": "shots/BC-IT-20-1.png"
+        }
+      ],
+      "source": [
+        "materials/brief.md «Визуальное оформление»",
+        "src/components/PositionsTable.tsx",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-20",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-21",
+      "title": "Тексты итоговой строки таблицы tfoot во всех 3 режимах оценки (received / matching / offer_ready)",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить tfoot в исходном состоянии (matching).",
+          "data": "",
+          "expected": "Текст «Предварительный итог по 9 оценённым позициям (+ 1 позиция на подборе)» и «131 786 ₽»."
+        },
+        {
+          "action": "Переключить на «Принята» (received).",
+          "data": "",
+          "expected": "Текст «Позиции ожидают оценки» и «Оценивается»."
+        },
+        {
+          "action": "Переключить на «Готово 10/10» (offer_ready).",
+          "data": "",
+          "expected": "Текст «Итого по всем 10 позициям» и «136 746 ₽»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IT-21",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-22",
+      "title": "Unit: точный расчёт суммы 131 786 ₽ в копейках без погрешностей float",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "unit",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Вызвать calculateTotals на исходных позициях data/order.json.",
+          "data": "",
+          "expected": "processedCount=9, pendingCount=1, totalCount=10, totalKopecks=13178600; каждая matched строка удовлетворяет quantity * unitPriceKopecks === lineTotalKopecks."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "server/statusMachine.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-IT-22",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IT-23",
+      "title": "Unit: сверка data/order.json и data/positions.csv — идентичные 10 строк",
+      "suite": "Товарные позиции и фильтрация",
+      "type": "unit",
+      "priority": "medium",
+      "severity": "major",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Сравнить все 10 записей в data/order.json и data/positions.csv.",
+          "data": "",
+          "expected": "Идентичные id, clientName, supplierName, supplierSku, quantity, unit, unitPriceKopecks, lineTotalKopecks, shippingEta, status."
+        }
+      ],
+      "source": [
+        "data/order.json",
+        "data/positions.csv"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-IT-23",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-01",
+      "title": "Итог 131 786 ₽ одинаково выведен в шапке, tfoot таблицы и правой сводке",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную страницу в исходном состоянии.",
+          "data": "",
+          "expected": "Во всех трёх местах (ось оплаты в шапке, tfoot таблицы, карточка «Предварительный итог») выведена точная сумма «131 786 ₽»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "src/components/OrderHeader.tsx",
+        "src/components/PositionsTable.tsx",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-02",
+      "title": "Пояснение, почему итог может измениться",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "acceptance",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить карточку «Предварительный итог».",
+          "data": "",
+          "expected": "Отображается метка «9 из 10 поз.» и пояснение: «Предварительный итог по 9 из 10 позиций. Оставшаяся позиция ещё на подборе — после её оценки итоговая сумма увеличится.»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Необработанные позиции и итог»",
+        "server/app.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-03",
+      "title": "Переход итога из предварительного в финальный на этапе «Готово 10/10»",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить сценарий в «Готово 10/10».",
+          "data": "",
+          "expected": "Заголовок карточки меняется на «Итог и счёт», метка — на «Финальная сумма», сумма — «136 746 ₽», пояснение: «Итоговая сумма по всем 10 подобранным позициям. Отдельное начисление НДС не предусмотрено (учебные данные).»."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-04",
+      "title": "Сводка ориентировочных сроков отгрузки в исходном состоянии (7 / 2 / 1)",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "high",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить блок «Ориентир по отгрузке» в правой колонке.",
+          "data": "",
+          "expected": "Отображаются 3 элемента списка: «2-3 рабочих дня после оплаты» + «7 позиций»; «5-7 рабочих дней после оплаты» + «2 позиции»; «Уточняется (ожидает подбора)» + «1 позиция»."
+        }
+      ],
+      "source": [
+        "data/order.json",
+        "server/statusMachine.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-05",
+      "title": "Сводка сроков отгрузки обновляется на этапе «Готово 10/10» (7 / 3)",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключить сценарий в «Готово 10/10».",
+          "data": "",
+          "expected": "Отображаются 2 элемента списка: «2-3 рабочих дня после оплаты» + «7 позиций» и «5-7 рабочих дней после оплаты» + «3 позиции»; строка «Уточняется (ожидает подбора)» отсутствует."
+        }
+      ],
+      "source": [
+        "server/statusMachine.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-06",
+      "title": "Скачивание PDF-счёта по ссылке в шапке заявки",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать ссылку «Скачать предварительный счёт» в шапке.",
+          "data": "",
+          "expected": "Браузер скачивает файл «invoice-DEMO-853933.pdf», размер 79 481 байт, заголовок файла «%PDF»."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Счёт»",
+        "server/app.ts",
+        "src/components/OrderHeader.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-07",
+      "title": "Скачивание PDF-счёта по ссылке в правой карточке сводки",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать ссылку «Скачать PDF (DEMO-853933)» в правой колонке.",
+          "data": "",
+          "expected": "Браузер скачивает валидный PDF-файл «invoice-DEMO-853933.pdf» (79 481 байт)."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-08",
+      "title": "Счётчик скачиваний счёта увеличивается и сохраняется в SQLite",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Скачать предварительный счёт» и дождаться обновления сводки.",
+          "data": "",
+          "expected": "В подписи под счётом появляется «Скачиваний/просмотров в сессии: 1»."
+        },
+        {
+          "action": "Перезагрузить страницу.",
+          "data": "",
+          "expected": "Счётчик по-прежнему показывает «1»."
+        }
+      ],
+      "source": [
+        "server/db.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-09",
+      "title": "Предпросмотр PDF в новой вкладке (?inline=1) увеличивает счётчик и отдаёт inline",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить ссылки «Открыть PDF» в шапке и «Открыть в новой вкладке» в сводке.",
+          "data": "",
+          "expected": "Обе ведут на /api/orders/853933/invoice?inline=1&session=…, target=_blank, rel='noopener noreferrer'; GET возвращает HTTP 200, Content-Type: application/pdf, Content-Disposition: inline; filename=\"invoice-DEMO-853933.pdf\"."
+        },
+        {
+          "action": "После GET с ?inline=1 проверить GET /api/orders/853933 в той же и в другой сессии.",
+          "data": "",
+          "expected": "В текущей сессии invoice.downloadCount === 1; в другой сессии invoice.downloadCount === 0."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "src/components/OrderHeader.tsx",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-10",
+      "title": "На этапе «Принята» ссылки скачивания PDF скрыты, выведено объяснение",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Переключиться на сценарий «Принята».",
+          "data": "",
+          "expected": "В шапке вместо ссылок PDF отображается «Счёт появится после подбора позиций», в правой колонке — текст «На этапе «Заявка принята» счёт ещё не сформирован…»."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-11",
+      "title": "Номер счёта DEMO-853933 и предупреждение об учебном счёте видны",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить блок счёта в правой колонке.",
+          "data": "",
+          "expected": "Указан номер «DEMO-853933», статус оплаты «Ожидает оплаты» и сноска «Учебный счёт. Не для реальных платежей.»."
+        }
+      ],
+      "source": [
+        "data/order.json",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-12",
+      "title": "Unit: formatRub форматирует целые рубли без копеек и дробные с копейками (через \\u00A0)",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "unit",
+      "priority": "high",
+      "severity": "normal",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить formatRub(13178600), formatRub(203800), formatRub(12345), formatRub(0).",
+          "data": "",
+          "expected": "13178600 → '131\\u00A0786\\u00A0₽', 203800 → '2\\u00A0038\\u00A0₽', 12345 → '123,45\\u00A0₽', 0 → '0\\u00A0₽'."
+        }
+      ],
+      "source": [
+        "shared/types.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-IN-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-13",
+      "title": "Unit: pluralPositions корректно склоняет 0 / 1 / 2 / 4 / 5 / 11 / 12 / 21 / 22",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "unit",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "unit",
+      "behavior": "positive",
+      "preconditions": [
+        "Установлены зависимости проекта; доступны исходные модули shared/types.ts, server/statusMachine.ts и файлы data/order.json, data/positions.csv."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить pluralPositions для 0, 1, 2, 4, 5, 11, 12, 21, 22.",
+          "data": "",
+          "expected": "0 позиций, 1 позиция, 2 позиции, 4 позиции, 5 позиций, 11 позиций, 12 позиций, 21 позиция, 22 позиции."
+        }
+      ],
+      "source": [
+        "shared/types.ts"
+      ],
+      "automation": "tests/statusMachine.test.ts › BC-IN-13",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-14",
+      "title": "Мобильная сводка .mobile-summary под карточками позиций во всех 3 режимах (390×844)",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "usability",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить .mobile-summary в исходном состоянии (matching).",
+          "data": "",
+          "expected": "Показаны «Предварительно (9 из 10)», «131 786 ₽» и «Ещё 1 позиция на подборе — итог обновится после оценки.»."
+        },
+        {
+          "action": "Переключить в «Готово 10/10» и «Принята».",
+          "data": "",
+          "expected": "В «Готово 10/10»: «Итого (10 поз.)» и «136 746 ₽»; в «Принята»: «Итог» и «Оценивается»."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-IN-14",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-IN-15",
+      "title": "Прямой GET /api/orders/853933/invoice на этапе «Принята» возвращает 409 Conflict",
+      "suite": "Итог, сроки отгрузки и счёт PDF",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Перевести сессию в stage='received' и отправить GET /api/orders/853933/invoice (и с ?inline=1).",
+          "data": "",
+          "expected": "Оба запроса возвращают HTTP 409 с error «Счёт ещё не сформирован на этапе «Заявка принята»», downloadCount остаётся 0."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-IN-15",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-01",
+      "title": "Отправка общего вопроса по заявке и отображение в списке",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Ввести «Подскажите возможную дату доставки» в поле «Вопрос менеджеру» и нажать «Отправить вопрос менеджеру».",
+          "data": "Подскажите возможную дату доставки",
+          "expected": "Поле очищается, ниже появляется карточка комментария с меткой «По всей заявке», временем и текстом «Подскажите возможную дату доставки».",
+          "screenshot": "shots/BC-CM-01-1.png"
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-02",
+      "title": "Сохранённый вопрос переживает перезагрузку страницы (SQLite)",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить вопрос «Уточните наличие тройника».",
+          "data": "",
+          "expected": "Вопрос появляется в списке."
+        },
+        {
+          "action": "Перезагрузить страницу (reload).",
+          "data": "",
+          "expected": "Вопрос «Уточните наличие тройника» остаётся в списке после загрузки с сервера."
+        }
+      ],
+      "source": [
+        "server/db.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-03",
+      "title": "Привязка вопроса к конкретной позиции с десктопной строки таблицы",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "high",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать кнопку сообщения в строке № 10.",
+          "data": "",
+          "expected": "Над полем ввода появляется плашка «По позиции №10: Тройник DN160/110 45°», фокус переходит в textarea."
+        },
+        {
+          "action": "Ввести «Когда появится цена?» и отправить.",
+          "data": "",
+          "expected": "В списке комментариев появляется запись с меткой «Позиция №10» и текстом «Когда появится цена?»."
+        }
+      ],
+      "source": [
+        "src/App.tsx",
+        "src/components/PositionsTable.tsx",
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-04",
+      "title": "Привязка вопроса к позиции на мобильной ширине (390×844)",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В карточке позиции № 1 нажать «Уточнить по позиции».",
+          "data": "",
+          "expected": "Появляется плашка «По позиции №1: Труба НПВХ для наружной канализации SN4 Ду110, 3 м», фокус переходит в поле ввода."
+        }
+      ],
+      "source": [
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-05",
+      "title": "Снятие привязки позиции кнопкой «Убрать»",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Выбрать позицию № 10 для вопроса, затем нажать «Убрать» в плашке.",
+          "data": "",
+          "expected": "Плашка контекста исчезает; отправленный после этого вопрос сохраняется с меткой «По всей заявке»."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-06",
+      "title": "Валидация пустого, пробельного и 1-символьного сообщения на клиенте",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Нажать «Отправить вопрос менеджеру» с пустым полем, с «   » и с текстом «а».",
+          "data": "   ",
+          "expected": "Показывается ошибка «Напишите хотя бы пару слов.», запрос POST /comments не отправляется."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-07",
+      "title": "Несколько вопросов отображаются в обратном хронологическом порядке (новые сверху)",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить последовательно «Первый вопрос» и «Второй вопрос».",
+          "data": "",
+          "expected": "В списке первым элементом отображается «Второй вопрос», вторым — «Первый вопрос»."
+        }
+      ],
+      "source": [
+        "server/db.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-08",
+      "title": "Защита от XSS: HTML-теги в комментарии рендерятся как обычный текст",
+      "suite": "Вопросы менеджеру",
+      "type": "security",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить комментарий «<img src=x onerror=alert(1)><b>тест</b>».",
+          "data": "<img src=x onerror=alert(1)><b>тест</b>",
+          "expected": "Скрипт не выполняется, в списке отображается буквальный текст «<img src=x onerror=alert(1)><b>тест</b>»."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-09",
+      "title": "Сброс сессии очищает состояние, комментарии, счётчик скачиваний и выбранную позицию",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Скачать PDF, выбрать позицию № 10 для вопроса, отправить вопрос, переключить сценарий в «Сборка», затем нажать «Исходные 9/10».",
+          "data": "",
+          "expected": "Состояние возвращается к 9/10 (131 786 ₽), список комментариев пуст, подпись «Скачиваний/просмотров в сессии» исчезает (downloadCount === 0), плашка выбранной позиции снята."
+        }
+      ],
+      "source": [
+        "server/db.ts",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-10",
+      "title": "Комментарии изолированы между разными сессиями",
+      "suite": "Вопросы менеджеру",
+      "type": "security",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить вопрос в контексте A, затем открыть кабинет в новом контексте B.",
+          "data": "",
+          "expected": "В контексте B список вопросов пуст."
+        }
+      ],
+      "source": [
+        "server/db.ts"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-11",
+      "title": "Ошибка сервера HTTP 500 при отправке вопроса сохраняет введённый текст",
+      "suite": "Вопросы менеджеру",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Перехватить POST /api/orders/853933/comments с HTTP 500, ввести «Тест ошибки» и нажать «Отправить вопрос менеджеру».",
+          "data": "",
+          "expected": "В .form-error выводится сообщение об ошибке, кнопка снова активна, текст «Тест ошибки» в textarea сохранён."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-CM-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-CM-12",
+      "title": "Лимит 30 комментариев на одну демо-сессию (HTTP 429) и независимость другой сессии",
+      "suite": "Вопросы менеджеру",
+      "type": "security",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить 30 валидных комментариев в сессии lim_a, затем 31-й комментарий.",
+          "data": "",
+          "expected": "Первые 30 возвращают HTTP 201; 31-й возвращает HTTP 429 с error «Достигнут лимит сообщений для одной демо-сессии (30).»."
+        },
+        {
+          "action": "Отправить комментарий в другой сессии lim_b.",
+          "data": "",
+          "expected": "Возвращает HTTP 201 (лимит изолирован по сессии)."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-CM-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-01",
+      "title": "GET /api/health возвращает статус ok, номер заявки и 10 позиций",
+      "suite": "REST API и бэкенд",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/health.",
+          "data": "",
+          "expected": "HTTP 200, JSON: status='ok', service='buyer-cabinet-api', orderNumber='853933', itemsCount=10."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-02",
+      "title": "GET /api/orders/853933 возвращает полный контракт заявки",
+      "suite": "REST API и бэкенд",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/orders/853933 с заголовком X-Demo-Session.",
+          "data": "",
+          "expected": "HTTP 200, number='853933', totalKopecks=13178600, processedCount=9, pendingCount=1, items.length=10, payer.inn='0000000000'."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-03",
+      "title": "GET /api/orders/999999 возвращает 404 для несуществующей заявки",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/orders/999999.",
+          "data": "",
+          "expected": "HTTP 404, JSON с полем error «Заявка не найдена»."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-04",
+      "title": "404 для несуществующей заявки 999999 на всех остальных эндпоинтах",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить PATCH /api/orders/999999/demo-state, POST /api/orders/999999/reset, POST /api/orders/999999/comments, GET /api/orders/999999/invoice.",
+          "data": "",
+          "expected": "Все 4 запроса возвращают HTTP 404 с error «Заявка не найдена»."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-05",
+      "title": "PATCH /api/orders/853933/demo-state с пустым телом возвращает 400 и details.formErrors",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить PATCH /api/orders/853933/demo-state с телом {}.",
+          "data": "{}",
+          "expected": "HTTP 400, error='Некорректные параметры состояния', details.formErrors содержит «Нужно указать scenario, stage или paymentStatus»."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-06",
+      "title": "PATCH /api/orders/853933/demo-state с невалидным stage возвращает 400",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить PATCH с телом {\"stage\":\"hacked\"}.",
+          "data": "{\"stage\":\"hacked\"}",
+          "expected": "HTTP 400, состояние в БД не изменяется."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-07",
+      "title": "PATCH /api/orders/853933/demo-state отклоняет несовместимую оплату (422)",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В состоянии matching отправить PATCH {\"paymentStatus\":\"paid\"}.",
+          "data": "{\"paymentStatus\":\"paid\"}",
+          "expected": "HTTP 422 с полем allowedPaymentStatuses=['unpaid','partially_paid']."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-08",
+      "title": "PATCH /api/orders/853933/demo-state с одновременными stage и несовместимым paymentStatus → 422",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить PATCH {\"stage\":\"received\",\"paymentStatus\":\"paid\"} и {\"stage\":\"in_fulfillment\",\"paymentStatus\":\"unpaid\"}.",
+          "data": "",
+          "expected": "Оба возвращают HTTP 422 с allowedPaymentStatuses."
+        },
+        {
+          "action": "Отправить совместимую пару {\"stage\":\"offer_ready\",\"paymentStatus\":\"partially_paid\"}.",
+          "data": "",
+          "expected": "Возвращает HTTP 200, stage='offer_ready', paymentStatus='partially_paid'."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-09",
+      "title": "POST /api/orders/853933/comments: граничные значения длины (1, пробелы, 2, 1000, 1001) и author",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить POST с message='a', message='   ', message длины 1001, author длины 81.",
+          "data": "",
+          "expected": "Все 4 запроса возвращают HTTP 400."
+        },
+        {
+          "action": "Отправить POST с message='Ок' (2 симв.) и message длины 1000 без поля author.",
+          "data": "",
+          "expected": "Оба возвращают HTTP 201, author по умолчанию равен 'Покупатель'."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-10",
+      "title": "POST /api/orders/853933/comments с несуществующим itemId возвращает 400",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить POST с {\"itemId\":99,\"message\":\"Тестовый вопрос\"}.",
+          "data": "{\"itemId\":99,\"message\":\"Тестовый вопрос\"}",
+          "expected": "HTTP 400, error «Позиция #99 не найдена в заявке»."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-11",
+      "title": "POST /api/orders/853933/reset сбрасывает demo_sessions, comments и invoice_downloads",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В сессии r1 переключить сценарий, скачать PDF, добавить комментарий; затем вызвать POST /api/orders/853933/reset.",
+          "data": "",
+          "expected": "HTTP 200, isDefaultState=true, comments=[], invoice.downloadCount=0, invoice.lastDownloadedAt=null; соседняя сессия r2 не затронута."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "server/db.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-12",
+      "title": "GET /api/orders/853933/invoice отдаёт PDF с attachment и Cache-Control: no-store",
+      "suite": "REST API и бэкенд",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/orders/853933/invoice.",
+          "data": "",
+          "expected": "HTTP 200, Content-Type='application/pdf', Content-Disposition='attachment; filename=\"invoice-DEMO-853933.pdf\"', Cache-Control='no-store', первые 4 байта '%PDF'."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-12",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-13",
+      "title": "GET /api/orders/853933/invoice?inline=1 отдаёт PDF с Content-Disposition: inline",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/orders/853933/invoice?inline=1.",
+          "data": "",
+          "expected": "HTTP 200, Content-Type='application/pdf', Content-Disposition='inline; filename=\"invoice-DEMO-853933.pdf\"'."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-13",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-14",
+      "title": "Санитизация X-Demo-Session от спецсимволов и SQL-инъекций",
+      "suite": "REST API и бэкенд",
+      "type": "security",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/orders/853933 с заголовком X-Demo-Session: \"' OR 1=1; DROP TABLE orders;--\".",
+          "data": "",
+          "expected": "HTTP 200, таблица orders цела, сессия безопасно очищена от спецсимволов и используется через параметризованный запрос."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "server/db.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-14",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-15",
+      "title": "Неизвестный API-маршрут отдаёт 404 JSON, а неизвестный веб-маршрут и чужой /order/999 — 404 HTML",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отправить GET /api/does-not-exist.",
+          "data": "",
+          "expected": "HTTP 404, Content-Type application/json, error='Эндпоинт API не найден'."
+        },
+        {
+          "action": "Отправить GET /unknown-page-xyz и GET /order/999.",
+          "data": "",
+          "expected": "Оба возвращают HTTP 404, Content-Type text/html, страница «Страница не найдена» со ссылкой на главную."
+        }
+      ],
+      "source": [
+        "server/app.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-15",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-AP-16",
+      "title": "Изоляция счётчика скачиваний PDF между сессиями (download и preview)",
+      "suite": "REST API и бэкенд",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "api",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "В сессии dl_a скачать PDF и открыть ?inline=1; затем проверить GET /api/orders/853933 в dl_a и dl_b.",
+          "data": "",
+          "expected": "В dl_a downloadCount=2 и lastDownloadedAt!=null; в dl_b downloadCount=0 и lastDownloadedAt=null."
+        }
+      ],
+      "source": [
+        "server/app.ts",
+        "server/db.ts"
+      ],
+      "automation": "tests/api.test.ts › BC-AP-16",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-01",
+      "title": "Отсутствие горизонтальной прокрутки на всех 6 контрольных ширинах (360–1920px)",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "usability",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить documentElement.scrollWidth <= clientWidth на ширинах 360, 390, 768, 1024, 1440, 1920.",
+          "data": "",
+          "expected": "На каждой из 6 ширин переполнение ровно 0 px."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Визуальное оформление»",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-01",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-02",
+      "title": "Размер основного шрифта >= 16px, поля ввода >= 16px на мобильном, шрифты локальные",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "usability",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить computed fontSize у body, input[type=search], textarea на 390×844 и сетевые запросы шрифтов.",
+          "data": "",
+          "expected": "fontSize >= 16px у body и полей ввода (без автозума iOS Safari); шрифты Golos Text и IBM Plex Mono загружаются с текущего origin (/assets/*.woff2)."
+        }
+      ],
+      "source": [
+        "src/main.tsx",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-02",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-03",
+      "title": "Нулевое число запросов к сторонним доменам (без CDN и Google Fonts)",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "security",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Отследить все сетевые запросы при загрузке главной страницы.",
+          "data": "",
+          "expected": "Все запросы идут строго на текущий origin, 0 обращений к fonts.googleapis.com / gstatic / внешним CDN."
+        }
+      ],
+      "source": [
+        "src/main.tsx",
+        "index.html"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-03",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-04",
+      "title": "Отсутствие ошибок консоли и pageerror при прохождении основного сценария",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "smoke",
+      "priority": "high",
+      "severity": "critical",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть главную, переключить «Принята» → «Готово 10/10» → «Отгрузка» → «Исходные 9/10», выбрать вкладку «Подобраны 9», ввести в поиск «Тройник».",
+          "data": "",
+          "expected": "Количество console.error и pageerror равно 0."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Срок и проверка»",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-04",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-05",
+      "title": "Планшетный брейкпоинт (768px и 1024px): корректная перестройка степпера и сайдбара",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "usability",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить страницу на 1024×900 (десктопная таблица видна, сайдбар под таблицей, степпер в 3 колонки) и на 768×900 (мобильные карточки видны, переполнения нет).",
+          "data": "",
+          "expected": "На обеих ширинах overflow=0, на 1024 видна .positions-table, на 768 видны .mobile-items."
+        }
+      ],
+      "source": [
+        "materials/brief.md «Визуальное оформление»",
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-05",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-06",
+      "title": "На ширине <= 680px скрывается верхняя навигация, но сохраняется полный доступ к функциям",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "usability",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), мобильная ширина 390×844."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Открыть страницу на 390×844.",
+          "data": "",
+          "expected": "Блок .topbar-nav скрыт (display: none), бренд, демо-переключатель, ссылки PDF, карточки позиций и форма вопроса полностью доступны."
+        }
+      ],
+      "source": [
+        "src/styles/main.css"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-06",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-07",
+      "title": "Ошибка API 500 при загрузке показывает понятный баннер и кнопку «Повторить»",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "functional",
+      "priority": "high",
+      "severity": "major",
+      "layer": "e2e",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Перехватить GET /api/orders/853933 через page.route и вернуть HTTP 500.",
+          "data": "",
+          "expected": "Отображается баннер ошибки с ролью alert и кнопкой «Повторить»."
+        },
+        {
+          "action": "Снять перехват и нажать «Повторить».",
+          "data": "",
+          "expected": "Заявка № 853933 успешно загружается, баннер ошибки исчезает."
+        }
+      ],
+      "source": [
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-07",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-08",
+      "title": "Ошибка API 500 при переключении сценария не ломает интерфейс и показывает сообщение",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "negative",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Загрузить страницу, перехватить PATCH /demo-state с HTTP 500 и нажать «Сборка».",
+          "data": "",
+          "expected": "Появляется баннер ошибки, исходные данные заявки (9/10, 131 786 ₽) остаются видны, кнопки снова активны."
+        }
+      ],
+      "source": [
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-08",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-09",
+      "title": "Защита от двойного нажатия при отправке вопроса менеджеру",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "functional",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Задержать ответ POST /comments на 400 мс, ввести вопрос и быстро нажать кнопку отправки дважды.",
+          "data": "",
+          "expected": "Во время отправки кнопка disabled с подписью «Сохраняю…», на сервер уходит ровно 1 запрос, создаётся ровно 1 комментарий."
+        }
+      ],
+      "source": [
+        "src/components/SummarySidebar.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-09",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-10",
+      "title": "Режим prefers-reduced-motion: reduce отключает плавные переходы и прокрутку",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "usability",
+      "priority": "low",
+      "severity": "minor",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Эмулировать prefers-reduced-motion: reduce и проверить computed style html и кнопок.",
+          "data": "",
+          "expected": "scroll-behavior равен auto, transitionDuration равен 0s."
+        }
+      ],
+      "source": [
+        "src/styles/main.css",
+        "src/App.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-10",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    },
+    {
+      "id": "BC-UI-11",
+      "title": "В строке 10-й позиции текст «Не в итоге» не слипается, а иконка IconClock не сжимается",
+      "suite": "Адаптивность, вёрстка и отказоустойчивость",
+      "type": "regression",
+      "priority": "medium",
+      "severity": "normal",
+      "layer": "e2e",
+      "behavior": "positive",
+      "preconditions": [
+        "Фронтенд собран (dist/), сервер запущен в production-режиме с исходными данными data/order.json.",
+        "Новая чистая сессия браузера (пустой sessionStorage), десктопная ширина 1440×900."
+      ],
+      "postconditions": [],
+      "steps": [
+        {
+          "action": "Проверить в строке № 10 на десктопе (1440×900) computed word-spacing у .pending-total и ширину SVG в .item-pair__pending.",
+          "data": "",
+          "expected": "word-spacing равен 0px (normal), ширина и высота SVG равны 14×14 px (flex-shrink: 0)."
+        },
+        {
+          "action": "Проверить в карточке № 10 на мобильном (390×844).",
+          "data": "",
+          "expected": "Ширина и высота SVG в .item-pair__pending равны 14×14 px."
+        }
+      ],
+      "source": [
+        "src/styles/main.css",
+        "src/components/PositionsTable.tsx"
+      ],
+      "automation": "tests/e2e/cabinet.spec.ts › BC-UI-11",
+      "run": {
+        "result": "passed",
+        "date": "2026-12-24",
+        "env": "local-prod",
+        "note": "Vitest 25/25 + Playwright E2E 17/17"
+      }
+    }
+  ]
+}

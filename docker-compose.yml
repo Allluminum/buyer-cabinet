@@ -1,0 +1,17 @@
+services:
+  buyer-cabinet:
+    build: .
+    container_name: buyer-cabinet
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - HOST=0.0.0.0
+      - DB_PATH=/app/state/cabinet.sqlite
+    volumes:
+      - cabinet-state:/app/state
+
+volumes:
+  cabinet-state:

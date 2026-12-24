@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+qa
+materials
+cases
+test-results
+playwright-report
+.git
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
