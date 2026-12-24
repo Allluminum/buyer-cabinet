@@ -49,6 +49,19 @@ describe('Unit: статусы, суммы и учебные данные', () =
       expect(stages.slice(0, idx).every((s) => s.state === 'completed')).toBe(true);
       expect(stages.slice(idx + 1).every((s) => s.state === 'upcoming')).toBe(true);
     }
+
+    // Специальные тексты при частичной и полной оплате на matching и offer_ready
+    const matchingPartial = buildStagesList('matching', 'partially_paid');
+    expect(matchingPartial[1].description).toContain('Предварительный счёт за 9 позиций оплачен');
+
+    const offerPartial = buildStagesList('offer_ready', 'partially_paid');
+    expect(offerPartial[2].actionRequiredText).toContain('доплатите остаток');
+    expect(offerPartial[2].actionOwner).toBe('buyer');
+
+    const offerPaid = buildStagesList('offer_ready', 'paid');
+    expect(offerPaid[2].description).toContain('передаём заявку в комплектацию');
+    expect(offerPaid[2].actionRequiredText).toBeNull();
+    expect(offerPaid[2].actionOwner).toBe('company');
   });
 
   it('BC-ST-23 — isValidStagePayment разрешает только допустимые пары', () => {
@@ -76,7 +89,9 @@ describe('Unit: статусы, суммы и учебные данные', () =
   it('BC-ST-25 — resolveScenarioId сопоставляет пару (stage, payment) со сценарием', () => {
     expect(resolveScenarioId('matching', 'partially_paid')).toBe('matching_partial_paid');
     expect(resolveScenarioId('matching', 'unpaid')).toBe('matching');
+    expect(resolveScenarioId('matching', 'paid')).toBe('matching');
     expect(resolveScenarioId('offer_ready', 'unpaid')).toBe('offer_ready');
+    expect(resolveScenarioId('offer_ready', 'paid')).toBe('offer_ready');
     expect(resolveScenarioId('shipped', 'paid')).toBe('shipped');
   });
 

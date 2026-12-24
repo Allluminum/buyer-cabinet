@@ -5,6 +5,7 @@ materials/
 qa/
 test-results/
 playwright-report/
+coverage/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

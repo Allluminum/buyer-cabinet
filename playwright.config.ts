@@ -32,8 +32,8 @@ const executablePath = findLocalChromium();
 
 export default defineConfig({
   testDir: './tests/e2e',
-  fullyParallel: false,
-  workers: 1,
+  fullyParallel: true,
+  workers: 4,
   retries: 0,
   timeout: 30_000,
   reporter: [['list']],

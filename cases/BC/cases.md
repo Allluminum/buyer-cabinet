@@ -3,20 +3,20 @@
 Проект Qase: BC. Кейсов: 117. Автоматизировано: 117.
 
 > Экспорт для TMS: [`qase.csv`](qase.csv) · [`qase-api.json`](qase-api.json) · машиночитаемый источник: [`cases.json`](cases.json)
-> Последний прогон автотестов: **2026-12-24** — Vitest **26/26 passed**, Playwright E2E **17/17 passed** (`npm run test:all`).
+> Последний прогон автотестов (**2026-12-24**): Vitest **32/32 passed** (v8 coverage **98.36%** строк / **100%** функций) · Playwright E2E **117/117 passed** (31.3 с, 1 тест на 1 кейс).
 
 ## Сводка по разделам
 
-| # | Раздел (сьют) | Кейсов | Слои | Автоматизация |
+| # | Раздел (сьют) | Кейсов | Файл E2E-тестов (1-в-1) | Автоматизация |
 |---:|---|---:|---|---|
-| 1 | Шапка заявки и реквизиты | 13 | `e2e` | 100% |
-| 2 | Статусы обработки и оплаты | 25 | `e2e, unit` | 100% |
-| 3 | Товарные позиции и фильтрация | 23 | `e2e, unit` | 100% |
-| 4 | Итог, сроки отгрузки и счёт PDF | 15 | `api, e2e, unit` | 100% |
-| 5 | Вопросы менеджеру | 13 | `api, e2e` | 100% |
-| 6 | REST API и бэкенд | 17 | `api` | 100% |
-| 7 | Адаптивность, вёрстка и отказоустойчивость | 11 | `e2e` | 100% |
-| | **Итого** | **117** | `unit`, `api`, `e2e` | **100%** |
+| 1 | Шапка заявки и реквизиты | 13 | [`tests/e2e/01-header.spec.ts`](../../tests/e2e/01-header.spec.ts) | 100% (13/13) |
+| 2 | Статусы обработки и оплаты | 25 | [`tests/e2e/02-statuses.spec.ts`](../../tests/e2e/02-statuses.spec.ts) | 100% (25/25) |
+| 3 | Товарные позиции и фильтрация | 23 | [`tests/e2e/03-positions.spec.ts`](../../tests/e2e/03-positions.spec.ts) | 100% (23/23) |
+| 4 | Итог, сроки отгрузки и счёт PDF | 15 | [`tests/e2e/04-invoice.spec.ts`](../../tests/e2e/04-invoice.spec.ts) | 100% (15/15) |
+| 5 | Вопросы менеджеру | 13 | [`tests/e2e/05-comments.spec.ts`](../../tests/e2e/05-comments.spec.ts) | 100% (13/13) |
+| 6 | REST API и бэкенд | 17 | [`tests/e2e/06-api.spec.ts`](../../tests/e2e/06-api.spec.ts) | 100% (17/17) |
+| 7 | Адаптивность, вёрстка и отказоустойчивость | 11 | [`tests/e2e/07-ui-resilience.spec.ts`](../../tests/e2e/07-ui-resilience.spec.ts) | 100% (11/11) |
+| | **Итого** | **117** | 7 spec-файлов E2E + 4 файла Vitest | **100%** |
 
 ---
 
@@ -35,7 +35,7 @@
 
 Источник: materials/brief.md «Заявка и реквизиты»; data/order.json; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-02. Отображение всех реквизитов плательщика в блоке «Реквизиты плательщика»
 
@@ -51,7 +51,7 @@
 
 Источник: materials/brief.md «Заявка и реквизиты»; data/order.json; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-03. Кликабельная ссылка электронной почты плательщика (mailto)
 
@@ -67,7 +67,7 @@
 
 Источник: data/order.json; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-04. Копирование ИНН и КПП по кнопке «Копировать»
 
@@ -83,7 +83,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-05. Навигация в верхней панели ведёт к существующим секциям (десктоп > 680px)
 
@@ -99,7 +99,7 @@
 
 Источник: src/App.tsx; src/components/PositionsTable.tsx; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-06. Ссылка скачивания счёта доступна на первом экране в 1 клик (1440×900)
 
@@ -115,7 +115,7 @@
 
 Источник: materials/brief.md «Счёт»; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-07. Ссылка скачивания счёта доступна на первом экране в 1 клик (390×844)
 
@@ -131,7 +131,7 @@
 
 Источник: materials/brief.md «Визуальное оформление»; src/components/OrderHeader.tsx; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-08. Корректные title, meta description и inline SVG favicon
 
@@ -147,7 +147,7 @@
 
 Источник: index.html
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-09. Дисклеймер об учебных данных в подвале страницы
 
@@ -163,7 +163,7 @@
 
 Источник: materials/brief.md:45; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-10. Бренд и название раздела в верхней полосе
 
@@ -179,7 +179,7 @@
 
 Источник: src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-11. На мобильном (360px) реквизит ИНН переносится чисто без висячей точки
 
@@ -195,7 +195,7 @@
 
 Источник: src/components/OrderHeader.tsx; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-12. Отсутствие авторизации при открытии демо-страницы
 
@@ -211,7 +211,7 @@
 
 Источник: materials/brief.md «Технические границы»; server/app.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-HD-13. Второй валидный веб-маршрут /order/853933 (вкл. trailing slash и query-параметры) открывает кабинет
 
@@ -227,7 +227,7 @@
 
 Источник: server/app.ts; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-HD-13`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-01. Исходное состояние при первом открытии: «Подбираем товары» + «Ожидает оплаты»
 
@@ -243,7 +243,7 @@
 
 Источник: materials/brief.md «Статусы глазами покупателя»; data/order.json; src/components/OrderHeader.tsx; server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-02. Раздельное отображение осей обработки и оплаты
 
@@ -259,7 +259,7 @@
 
 Источник: materials/brief.md «Отличайте процесс обработки заявки от оплаты»; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-03. Дорожка из 5 этапов показывает пройденные, текущий и будущие этапы
 
@@ -275,7 +275,7 @@
 
 Источник: materials/brief.md «Статусы глазами покупателя»; src/components/StageStepper.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-04. Переключение в сценарий «Принята» (received / not_invoiced)
 
@@ -291,7 +291,7 @@
 
 Источник: server/statusMachine.ts; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-05. Переключение в сценарий «Частично оплачена» (matching / partially_paid)
 
@@ -307,7 +307,7 @@
 
 Источник: materials/brief.md «Отличайте процесс обработки заявки от оплаты»; server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-06. Переключение в сценарий «Готово 10/10» (offer_ready / unpaid)
 
@@ -323,7 +323,7 @@
 
 Источник: server/statusMachine.ts; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-07. Переключение в сценарий «Сборка» (in_fulfillment / paid)
 
@@ -339,7 +339,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-08. Переключение в сценарий «Отгрузка» (shipped / paid)
 
@@ -355,7 +355,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-09. Переключение этапа кликом по элементу дорожки этапов (StageStepper)
 
@@ -372,7 +372,7 @@
 
 Источник: src/components/StageStepper.tsx; server/app.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-10. Повторный клик по уже активному этапу в степпере не шлёт лишний запрос
 
@@ -388,7 +388,7 @@
 
 Источник: src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-11. Переключение статуса оплаты внутри этапа «Подбор 9/10»
 
@@ -405,7 +405,7 @@
 
 Источник: src/components/OrderHeader.tsx; server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-12. Переключение статуса оплаты внутри этапа «Предложение готово» (3 варианта)
 
@@ -422,7 +422,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-13. Состояние «Предложение готово» + «Оплачено частично» показывает требование доплаты
 
@@ -438,7 +438,7 @@
 
 Источник: server/statusMachine.ts; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-13`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-14. На этапах received, in_fulfillment, shipped переключатель оплаты скрыт
 
@@ -454,7 +454,7 @@
 
 Источник: src/components/OrderHeader.tsx; server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-14`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-15. Повторный клик по уже активному статусу оплаты не шлёт лишний PATCH-запрос
 
@@ -470,7 +470,7 @@
 
 Источник: src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-15`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-16. Кнопка «Исходные 9/10» появляется только при отличии от исходного состояния
 
@@ -488,7 +488,7 @@
 
 Источник: src/components/DemoBar.tsx; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-16`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-17. Сохранение выбранного демо-состояния в SQLite после перезагрузки страницы
 
@@ -505,7 +505,7 @@
 
 Источник: src/api.ts; server/db.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-17`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-18. Изоляция демо-состояний между двумя независимыми сессиями браузера
 
@@ -522,7 +522,7 @@
 
 Источник: server/db.ts; server/app.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-18`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-19. Блок «Что происходит / Дальше» обновляется на каждом из 5 этапов
 
@@ -538,7 +538,7 @@
 
 Источник: materials/brief.md «Статусы глазами покупателя»; server/statusMachine.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-19`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-20. Отображение активного чипа demo-chip--active в DemoBar при клике по степперу
 
@@ -554,7 +554,7 @@
 
 Источник: src/components/DemoBar.tsx; src/components/StageStepper.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-20`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-21. Пояснение статуса оплаты (paymentInfo.description) обновляется для всех 4 статусов
 
@@ -570,7 +570,7 @@
 
 Источник: server/statusMachine.ts; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-ST-21`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-22. Unit: buildStagesList строит 5 этапов в строгом порядке для каждого (stage, paymentStatus)
 
@@ -585,7 +585,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/statusMachine.test.ts › BC-ST-22`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-23. Unit: isValidStagePayment разрешает только допустимые пары
 
@@ -600,7 +600,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/statusMachine.test.ts › BC-ST-23`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-24. Unit: normalizePaymentForStage корректно подбирает оплату при смене этапа
 
@@ -615,7 +615,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/statusMachine.test.ts › BC-ST-24`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-ST-25. Unit: resolveScenarioId сопоставляет пару (stage, payment) со сценарием
 
@@ -630,7 +630,7 @@
 
 Источник: server/statusMachine.ts
 Автотест: `tests/statusMachine.test.ts › BC-ST-25`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-01. В исходной таблице отображаются ровно 10 товарных позиций
 
@@ -646,7 +646,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; data/order.json; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-02. Позиция 1: корректная связь «Заявка → Товар поставщика», артикул, кол-во, цена, сумма, срок
 
@@ -662,7 +662,7 @@
 
 Источник: materials/brief.md «Товарные позиции»; data/order.json
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-03. Позиция 2: длинное название поставщика читается целиком без обрезания
 
@@ -678,7 +678,7 @@
 
 Источник: materials/brief.md «Визуальное оформление»; data/order.json
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-04. Позиции 3–7 (фитинги DN110): точные количества, цены, суммы и сроки 2–3 дня
 
@@ -694,7 +694,7 @@
 
 Источник: data/order.json
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-05. Позиции 8–9 (Труба DN160 и Клапан обратный): срок отгрузки 5–7 рабочих дней
 
@@ -710,7 +710,7 @@
 
 Источник: data/order.json
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-06. Позиция 10 (ожидает подбора): не выглядит как 0 ₽ или ошибка
 
@@ -726,7 +726,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; data/order.json; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-07. Поясняющий баннер над таблицей при наличии неоценённых позиций
 
@@ -742,7 +742,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-08. Баннер неоценённых позиций скрывается, когда все 10 позиций подобраны
 
@@ -758,7 +758,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-09. Позиция 10 в сценарии «Готово 10/10» получает демо-подбор с прозрачной меткой
 
@@ -774,7 +774,7 @@
 
 Источник: server/statusMachine.ts; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-10. На этапе «Принята» все 10 позиций показаны как «Ожидает подбора» без 0 ₽ и без баннера
 
@@ -790,7 +790,7 @@
 
 Источник: server/statusMachine.ts; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-11. Фильтр «Подобраны» оставляет только 9 подобранных позиций
 
@@ -806,7 +806,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-12. Фильтр «Ожидают» оставляет только 1 необработанную позицию
 
@@ -822,7 +822,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-13. Фильтр «Все» восстанавливает отображение всех 10 позиций
 
@@ -838,7 +838,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-13`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-14. Поиск по наименованию клиента (регистронезависимый и с пробелами по краям)
 
@@ -854,7 +854,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-14`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-15. Поиск по наименованию поставщика («Sinikon»)
 
@@ -870,7 +870,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-15`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-16. Поиск по артикулу поставщика («DEMO-008»)
 
@@ -886,7 +886,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-16`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-17. Поиск по точному номеру строки id (на этапе «Принята», без артикулов)
 
@@ -902,7 +902,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-17`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-18. Пустой результат поиска и сброс кнопкой «Показать все позиции»
 
@@ -919,7 +919,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-18`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-19. Совместная работа фильтра «Ожидают» и поиска
 
@@ -936,7 +936,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-19`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-20. Мобильное отображение позиций карточками без горизонтального скролла (390×844)
 
@@ -952,7 +952,7 @@
 
 Источник: materials/brief.md «Визуальное оформление»; src/components/PositionsTable.tsx; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-20`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-21. Тексты итоговой строки таблицы tfoot во всех 3 режимах оценки (received / matching / offer_ready)
 
@@ -970,7 +970,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IT-21`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-22. Unit: точный расчёт суммы 131 786 ₽ в копейках без погрешностей float
 
@@ -985,7 +985,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; server/statusMachine.ts
 Автотест: `tests/statusMachine.test.ts › BC-IT-22`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IT-23. Unit: сверка data/order.json и data/positions.csv — идентичные 10 строк
 
@@ -1000,7 +1000,7 @@
 
 Источник: data/order.json; data/positions.csv
 Автотест: `tests/statusMachine.test.ts › BC-IT-23`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-01. Итог 131 786 ₽ одинаково выведен в шапке, tfoot таблицы и правой сводке
 
@@ -1016,7 +1016,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; src/components/OrderHeader.tsx; src/components/PositionsTable.tsx; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-02. Пояснение, почему итог может измениться
 
@@ -1032,7 +1032,7 @@
 
 Источник: materials/brief.md «Необработанные позиции и итог»; server/app.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-03. Переход итога из предварительного в финальный на этапе «Готово 10/10»
 
@@ -1048,7 +1048,7 @@
 
 Источник: server/app.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-04. Сводка ориентировочных сроков отгрузки в исходном состоянии (7 / 2 / 1)
 
@@ -1064,7 +1064,7 @@
 
 Источник: data/order.json; server/statusMachine.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-05. Сводка сроков отгрузки обновляется на этапе «Готово 10/10» (7 / 3)
 
@@ -1080,7 +1080,7 @@
 
 Источник: server/statusMachine.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-06. Скачивание PDF-счёта по ссылке в шапке заявки
 
@@ -1096,7 +1096,7 @@
 
 Источник: materials/brief.md «Счёт»; server/app.ts; src/components/OrderHeader.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-07. Скачивание PDF-счёта по ссылке в правой карточке сводки
 
@@ -1112,7 +1112,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-08. Счётчик скачиваний счёта увеличивается и сохраняется в SQLite
 
@@ -1129,7 +1129,7 @@
 
 Источник: server/db.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-09. Предпросмотр PDF в новой вкладке (?inline=1) увеличивает счётчик и отдаёт inline
 
@@ -1146,7 +1146,7 @@
 
 Источник: server/app.ts; src/components/OrderHeader.tsx; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-10. На этапе «Принята» ссылки скачивания PDF скрыты, выведено объяснение
 
@@ -1162,7 +1162,7 @@
 
 Источник: server/app.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-11. Номер счёта DEMO-853933 и предупреждение об учебном счёте видны
 
@@ -1178,7 +1178,7 @@
 
 Источник: data/order.json; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-12. Unit: formatRub форматирует целые рубли без копеек и дробные с копейками (через \u00A0)
 
@@ -1193,7 +1193,7 @@
 
 Источник: shared/types.ts
 Автотест: `tests/statusMachine.test.ts › BC-IN-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-13. Unit: pluralPositions корректно склоняет 0 / 1 / 2 / 4 / 5 / 11 / 12 / 21 / 22
 
@@ -1208,7 +1208,7 @@
 
 Источник: shared/types.ts
 Автотест: `tests/statusMachine.test.ts › BC-IN-13`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-14. Мобильная сводка .mobile-summary под карточками позиций во всех 3 режимах (390×844)
 
@@ -1225,7 +1225,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-IN-14`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-IN-15. Прямой GET /api/orders/853933/invoice на этапе «Принята» возвращает 409 Conflict
 
@@ -1240,7 +1240,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-IN-15`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-01. Отправка общего вопроса по заявке и отображение в списке
 
@@ -1256,7 +1256,7 @@
 
 Источник: server/app.ts; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-02. Сохранённый вопрос переживает перезагрузку страницы (SQLite)
 
@@ -1273,7 +1273,7 @@
 
 Источник: server/db.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-03. Привязка вопроса к конкретной позиции с десктопной строки таблицы
 
@@ -1290,7 +1290,7 @@
 
 Источник: src/App.tsx; src/components/PositionsTable.tsx; src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-04. Привязка вопроса к позиции на мобильной ширине (390×844)
 
@@ -1306,7 +1306,7 @@
 
 Источник: src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-05. Снятие привязки позиции кнопкой «Убрать»
 
@@ -1322,7 +1322,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-06. Валидация пустого, пробельного и 1-символьного сообщения на клиенте
 
@@ -1338,7 +1338,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-07. Несколько вопросов отображаются в обратном хронологическом порядке (новые сверху)
 
@@ -1354,7 +1354,7 @@
 
 Источник: server/db.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-08. Защита от XSS: HTML-теги в комментарии рендерятся как обычный текст
 
@@ -1370,7 +1370,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-09. Сброс сессии очищает состояние, комментарии, счётчик скачиваний и выбранную позицию
 
@@ -1386,7 +1386,7 @@
 
 Источник: server/db.ts; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-10. Комментарии изолированы между разными сессиями
 
@@ -1402,7 +1402,7 @@
 
 Источник: server/db.ts
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-11. Ошибка сервера HTTP 500 при отправке вопроса сохраняет введённый текст
 
@@ -1418,7 +1418,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-CM-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-12. Лимит 30 комментариев на одну демо-сессию (HTTP 429) и независимость другой сессии
 
@@ -1434,7 +1434,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-CM-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-01. GET /api/health возвращает статус ok, номер заявки и 10 позиций
 
@@ -1449,7 +1449,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-02. GET /api/orders/853933 возвращает полный контракт заявки
 
@@ -1464,7 +1464,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-03. GET /api/orders/999999 возвращает 404 для несуществующей заявки
 
@@ -1479,7 +1479,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-04. 404 для несуществующей заявки 999999 на всех остальных эндпоинтах
 
@@ -1494,7 +1494,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-05. PATCH /api/orders/853933/demo-state с пустым телом возвращает 400 и details.formErrors
 
@@ -1509,7 +1509,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-06. PATCH /demo-state с невалидным stage или конфликтом scenario+stage возвращает 400
 
@@ -1524,7 +1524,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-07. PATCH /api/orders/853933/demo-state отклоняет несовместимую оплату (422)
 
@@ -1539,7 +1539,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-08. PATCH /api/orders/853933/demo-state с одновременными stage и несовместимым paymentStatus → 422
 
@@ -1555,7 +1555,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-09. POST /api/orders/853933/comments: граничные значения длины (1, пробелы, 2, 1000, 1001) и author
 
@@ -1571,7 +1571,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-10. POST /api/orders/853933/comments с несуществующим itemId возвращает 400
 
@@ -1586,7 +1586,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-11. POST /api/orders/853933/reset сбрасывает demo_sessions, comments и invoice_downloads
 
@@ -1601,7 +1601,7 @@
 
 Источник: server/app.ts; server/db.ts
 Автотест: `tests/api.test.ts › BC-AP-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-12. GET /api/orders/853933/invoice отдаёт PDF с attachment и Cache-Control: no-store
 
@@ -1616,7 +1616,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-12`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-13. GET /api/orders/853933/invoice?inline=1 отдаёт PDF с Content-Disposition: inline
 
@@ -1631,7 +1631,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-13`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-14. Санитизация X-Demo-Session от спецсимволов и SQL-инъекций
 
@@ -1646,7 +1646,7 @@
 
 Источник: server/app.ts; server/db.ts
 Автотест: `tests/api.test.ts › BC-AP-14`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-15. Неизвестный API-маршрут отдаёт 404 JSON, а неизвестный веб-маршрут и чужой /order/999 — 404 HTML
 
@@ -1662,7 +1662,7 @@
 
 Источник: server/app.ts
 Автотест: `tests/api.test.ts › BC-AP-15`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-16. Изоляция счётчика скачиваний PDF между сессиями (download и preview)
 
@@ -1677,7 +1677,7 @@
 
 Источник: server/app.ts; server/db.ts
 Автотест: `tests/api.test.ts › BC-AP-16`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-01. Отсутствие горизонтальной прокрутки на всех 6 контрольных ширинах (360–1920px)
 
@@ -1693,7 +1693,7 @@
 
 Источник: materials/brief.md «Визуальное оформление»; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-01`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-02. Размер основного шрифта >= 16px, поля ввода >= 16px на мобильном, шрифты локальные
 
@@ -1709,7 +1709,7 @@
 
 Источник: src/main.tsx; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-02`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-03. Нулевое число запросов к сторонним доменам (без CDN и Google Fonts)
 
@@ -1725,7 +1725,7 @@
 
 Источник: src/main.tsx; index.html
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-03`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-04. Отсутствие ошибок консоли и pageerror при прохождении основного сценария
 
@@ -1741,7 +1741,7 @@
 
 Источник: materials/brief.md «Срок и проверка»; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-04`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-05. Планшетный брейкпоинт (768px и 1024px): корректная перестройка степпера и сайдбара
 
@@ -1757,7 +1757,7 @@
 
 Источник: materials/brief.md «Визуальное оформление»; src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-05`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-06. На ширине <= 680px скрывается верхняя навигация, но сохраняется полный доступ к функциям
 
@@ -1773,7 +1773,7 @@
 
 Источник: src/styles/main.css
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-06`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-07. Ошибка API 500 при загрузке показывает понятный баннер и кнопку «Повторить»
 
@@ -1790,7 +1790,7 @@
 
 Источник: src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-07`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-08. Ошибка API 500 при переключении сценария не ломает интерфейс и показывает сообщение
 
@@ -1806,7 +1806,7 @@
 
 Источник: src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-08`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-09. Защита от двойного нажатия при отправке вопроса менеджеру
 
@@ -1822,7 +1822,7 @@
 
 Источник: src/components/SummarySidebar.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-09`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-10. Режим prefers-reduced-motion: reduce отключает плавные переходы и прокрутку
 
@@ -1838,7 +1838,7 @@
 
 Источник: src/styles/main.css; src/App.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-10`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-UI-11. В строке 10-й позиции текст «Не в итоге» не слипается, а иконка IconClock не сжимается
 
@@ -1855,7 +1855,7 @@
 
 Источник: src/styles/main.css; src/components/PositionsTable.tsx
 Автотест: `tests/e2e/cabinet.spec.ts › BC-UI-11`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-CM-13. Клиентская валидация формы «Вопрос менеджеру» при превышении лимита 1000 символов (1001 символ)
 
@@ -1871,7 +1871,7 @@
 
 Источник: s; r; c; /; c; o; m; p; o; n; e; n; t; s; /; S; u; m; m; a; r; y; S; i; d; e; b; a; r; .; t; s; x; ;;  ; s; r; c; /; a; p; i; .; t; s; ;;  ; s; e; r; v; e; r; /; a; p; p; .; t; s
 Автотест: `automated`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117
 
 ## BC-AP-17. Неизвестный маршрут /api/* возвращает 404 JSON даже без собранного фронтенда dist/
 
@@ -1886,4 +1886,4 @@
 
 Источник: s; e; r; v; e; r; /; a; p; p; .; t; s; ;;  ; t; e; s; t; s; /; a; p; i; .; t; e; s; t; .; t; s
 Автотест: `automated`
-Прогон: **passed** 2026-12-24 local-prod Vitest 26/26 + Playwright E2E 17/17
+Прогон: **passed** 2026-12-24 local-prod Vitest 32/32 (98.4% cov) + Playwright E2E 117/117

@@ -35,8 +35,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-01"
     },
     {
       "id": "BC-HD-02",
@@ -69,8 +70,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-02"
     },
     {
       "id": "BC-HD-03",
@@ -102,8 +104,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-03"
     },
     {
       "id": "BC-HD-04",
@@ -134,8 +137,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-04"
     },
     {
       "id": "BC-HD-05",
@@ -168,8 +172,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-05"
     },
     {
       "id": "BC-HD-06",
@@ -201,8 +206,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-06"
     },
     {
       "id": "BC-HD-07",
@@ -235,8 +241,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-07"
     },
     {
       "id": "BC-HD-08",
@@ -267,8 +274,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-08"
     },
     {
       "id": "BC-HD-09",
@@ -300,8 +308,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-09"
     },
     {
       "id": "BC-HD-10",
@@ -332,8 +341,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-10"
     },
     {
       "id": "BC-HD-11",
@@ -365,8 +375,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-11"
     },
     {
       "id": "BC-HD-12",
@@ -398,8 +409,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-12"
     },
     {
       "id": "BC-HD-13",
@@ -431,8 +443,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/01-header.spec.ts › BC-HD-13"
     },
     {
       "id": "BC-ST-01",
@@ -467,8 +480,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-01"
     },
     {
       "id": "BC-ST-02",
@@ -500,8 +514,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-02"
     },
     {
       "id": "BC-ST-03",
@@ -533,8 +548,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-03"
     },
     {
       "id": "BC-ST-04",
@@ -567,8 +583,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-04"
     },
     {
       "id": "BC-ST-05",
@@ -601,8 +618,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-05"
     },
     {
       "id": "BC-ST-06",
@@ -635,8 +653,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-06"
     },
     {
       "id": "BC-ST-07",
@@ -667,8 +686,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-07"
     },
     {
       "id": "BC-ST-08",
@@ -699,8 +719,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-08"
     },
     {
       "id": "BC-ST-09",
@@ -737,8 +758,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-09"
     },
     {
       "id": "BC-ST-10",
@@ -769,8 +791,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-10"
     },
     {
       "id": "BC-ST-11",
@@ -807,8 +830,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-11"
     },
     {
       "id": "BC-ST-12",
@@ -844,8 +868,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-12"
     },
     {
       "id": "BC-ST-13",
@@ -877,8 +902,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-13"
     },
     {
       "id": "BC-ST-14",
@@ -910,8 +936,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-14"
     },
     {
       "id": "BC-ST-15",
@@ -942,8 +969,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-15"
     },
     {
       "id": "BC-ST-16",
@@ -985,8 +1013,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-16"
     },
     {
       "id": "BC-ST-17",
@@ -1023,8 +1052,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-17"
     },
     {
       "id": "BC-ST-18",
@@ -1061,8 +1091,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-18"
     },
     {
       "id": "BC-ST-19",
@@ -1094,8 +1125,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-19"
     },
     {
       "id": "BC-ST-20",
@@ -1127,8 +1159,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-20"
     },
     {
       "id": "BC-ST-21",
@@ -1160,8 +1193,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-21"
     },
     {
       "id": "BC-ST-22",
@@ -1191,8 +1225,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-22 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-ST-23",
@@ -1222,8 +1257,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-23 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-ST-24",
@@ -1253,8 +1289,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-24 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-ST-25",
@@ -1284,8 +1321,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/02-statuses.spec.ts › BC-ST-25 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-IT-01",
@@ -1318,8 +1356,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-01"
     },
     {
       "id": "BC-IT-02",
@@ -1351,8 +1390,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-02"
     },
     {
       "id": "BC-IT-03",
@@ -1384,8 +1424,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-03"
     },
     {
       "id": "BC-IT-04",
@@ -1416,8 +1457,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-04"
     },
     {
       "id": "BC-IT-05",
@@ -1448,8 +1490,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-05"
     },
     {
       "id": "BC-IT-06",
@@ -1483,8 +1526,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-06"
     },
     {
       "id": "BC-IT-07",
@@ -1516,8 +1560,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-07"
     },
     {
       "id": "BC-IT-08",
@@ -1548,8 +1593,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-08"
     },
     {
       "id": "BC-IT-09",
@@ -1581,8 +1627,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-09"
     },
     {
       "id": "BC-IT-10",
@@ -1614,8 +1661,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-10"
     },
     {
       "id": "BC-IT-11",
@@ -1646,8 +1694,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-11"
     },
     {
       "id": "BC-IT-12",
@@ -1678,8 +1727,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-12"
     },
     {
       "id": "BC-IT-13",
@@ -1710,8 +1760,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-13"
     },
     {
       "id": "BC-IT-14",
@@ -1742,8 +1793,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-14"
     },
     {
       "id": "BC-IT-15",
@@ -1774,8 +1826,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-15"
     },
     {
       "id": "BC-IT-16",
@@ -1806,8 +1859,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-16"
     },
     {
       "id": "BC-IT-17",
@@ -1838,8 +1892,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-17"
     },
     {
       "id": "BC-IT-18",
@@ -1875,8 +1930,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-18"
     },
     {
       "id": "BC-IT-19",
@@ -1912,8 +1968,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-19"
     },
     {
       "id": "BC-IT-20",
@@ -1947,8 +2004,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-20"
     },
     {
       "id": "BC-IT-21",
@@ -1989,8 +2047,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-21"
     },
     {
       "id": "BC-IT-22",
@@ -2021,8 +2080,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-22 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-IT-23",
@@ -2053,8 +2113,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/03-positions.spec.ts › BC-IT-23 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-IN-01",
@@ -2088,8 +2149,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-01"
     },
     {
       "id": "BC-IN-02",
@@ -2122,8 +2184,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-02"
     },
     {
       "id": "BC-IN-03",
@@ -2155,8 +2218,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-03"
     },
     {
       "id": "BC-IN-04",
@@ -2189,8 +2253,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-04"
     },
     {
       "id": "BC-IN-05",
@@ -2222,8 +2287,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-05"
     },
     {
       "id": "BC-IN-06",
@@ -2256,8 +2322,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-06"
     },
     {
       "id": "BC-IN-07",
@@ -2288,8 +2355,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-07"
     },
     {
       "id": "BC-IN-08",
@@ -2326,8 +2394,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-08"
     },
     {
       "id": "BC-IN-09",
@@ -2365,8 +2434,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-09"
     },
     {
       "id": "BC-IN-10",
@@ -2398,8 +2468,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-10"
     },
     {
       "id": "BC-IN-11",
@@ -2431,8 +2502,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-11"
     },
     {
       "id": "BC-IN-12",
@@ -2462,8 +2534,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-12 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-IN-13",
@@ -2493,8 +2566,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-13 (+ tests/statusMachine.test.ts)"
     },
     {
       "id": "BC-IN-14",
@@ -2530,8 +2604,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-14"
     },
     {
       "id": "BC-IN-15",
@@ -2561,8 +2636,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/04-invoice.spec.ts › BC-IN-15 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-CM-01",
@@ -2595,8 +2671,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-01"
     },
     {
       "id": "BC-CM-02",
@@ -2632,8 +2709,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-02"
     },
     {
       "id": "BC-CM-03",
@@ -2671,8 +2749,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-03"
     },
     {
       "id": "BC-CM-04",
@@ -2703,8 +2782,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-04"
     },
     {
       "id": "BC-CM-05",
@@ -2735,8 +2815,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-05"
     },
     {
       "id": "BC-CM-06",
@@ -2767,8 +2848,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-06"
     },
     {
       "id": "BC-CM-07",
@@ -2799,8 +2881,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-07"
     },
     {
       "id": "BC-CM-08",
@@ -2831,8 +2914,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-08"
     },
     {
       "id": "BC-CM-09",
@@ -2864,8 +2948,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-09"
     },
     {
       "id": "BC-CM-10",
@@ -2896,8 +2981,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-10"
     },
     {
       "id": "BC-CM-11",
@@ -2928,8 +3014,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-11"
     },
     {
       "id": "BC-CM-12",
@@ -2964,8 +3051,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-12 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-01",
@@ -2995,8 +3083,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-01 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-02",
@@ -3026,8 +3115,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-02 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-03",
@@ -3057,8 +3147,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-03 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-04",
@@ -3088,8 +3179,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-04 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-05",
@@ -3119,8 +3211,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-05 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-06",
@@ -3150,8 +3243,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-06 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-07",
@@ -3181,8 +3275,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-07 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-08",
@@ -3217,8 +3312,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-08 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-09",
@@ -3253,8 +3349,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-09 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-10",
@@ -3284,8 +3381,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-10 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-11",
@@ -3316,8 +3414,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-11 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-12",
@@ -3347,8 +3446,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-12 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-13",
@@ -3378,8 +3478,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-13 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-14",
@@ -3410,8 +3511,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-14 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-15",
@@ -3446,8 +3548,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-15 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-AP-16",
@@ -3478,8 +3581,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-16 (+ tests/api.test.ts)"
     },
     {
       "id": "BC-UI-01",
@@ -3511,8 +3615,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-01"
     },
     {
       "id": "BC-UI-02",
@@ -3544,8 +3649,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-02"
     },
     {
       "id": "BC-UI-03",
@@ -3577,8 +3683,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-03"
     },
     {
       "id": "BC-UI-04",
@@ -3610,8 +3717,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-04"
     },
     {
       "id": "BC-UI-05",
@@ -3643,8 +3751,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-05"
     },
     {
       "id": "BC-UI-06",
@@ -3675,8 +3784,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-06"
     },
     {
       "id": "BC-UI-07",
@@ -3712,8 +3822,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-07"
     },
     {
       "id": "BC-UI-08",
@@ -3744,8 +3855,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-08"
     },
     {
       "id": "BC-UI-09",
@@ -3776,8 +3888,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-09"
     },
     {
       "id": "BC-UI-10",
@@ -3809,8 +3922,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-10"
     },
     {
       "id": "BC-UI-11",
@@ -3847,8 +3961,9 @@
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
-      }
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
+      },
+      "autotest": "tests/e2e/07-ui-resilience.spec.ts › BC-UI-11"
     },
     {
       "id": "BC-CM-13",
@@ -3873,12 +3988,12 @@
         }
       ],
       "source": "src/components/SummarySidebar.tsx; src/api.ts; server/app.ts",
-      "autotest": "tests/e2e/cabinet.spec.ts › BC-CM-07",
+      "autotest": "tests/e2e/05-comments.spec.ts › BC-CM-13",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
       }
     },
     {
@@ -3903,12 +4018,12 @@
         }
       ],
       "source": "server/app.ts; tests/api.test.ts",
-      "autotest": "tests/api.test.ts › BC-AP-17",
+      "autotest": "tests/e2e/06-api.spec.ts › BC-AP-17 (+ tests/api.test.ts)",
       "run": {
         "result": "passed",
         "date": "2026-12-24",
         "env": "local-prod",
-        "note": "Vitest 26/26 + Playwright E2E 17/17"
+        "note": "Vitest 32/32 (98.4% cov) + Playwright E2E 117/117"
       }
     }
   ]

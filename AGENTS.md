@@ -65,10 +65,18 @@
 │   └── invoice-demo.pdf           # Учебный PDF-счёт DEMO-853933 (79 481 байт)
 ├── tests/
 │   ├── statusMachine.test.ts      # 8 unit-тестов (статусы, копейки, сверка CSV/JSON, formatRub, pluralPositions)
-│   ├── api.test.ts                # 18 API-тестов (Fastify.inject + :memory: SQLite, изоляция, 400/404/409/422/429)
+│   ├── db.test.ts                 # 3 unit-теста SQLite (файловая БД, сид, defaultStage, транзакционный reset)
+│   ├── apiClient.test.ts          # 3 unit-теста клиентского src/api.ts (сессии, заголовки, разбор ошибок Zod)
+│   ├── api.test.ts                # 18 API-тестов (Fastify.inject + :memory: SQLite, 200/201/400/404/409/422/429)
 │   └── e2e/
 │       ├── pages/CabinetPage.ts   # Page Object модели кабинета + снятие скриншотов (animations: 'disabled')
-│       └── cabinet.spec.ts        # 17 сквозных E2E-сценариев Playwright (360–1920px, PDF, формы, отказоустойчивость)
+│       ├── 01-header.spec.ts      # 13 E2E-тестов (BC-HD-01..BC-HD-13)
+│       ├── 02-statuses.spec.ts    # 25 E2E-тестов (BC-ST-01..BC-ST-25)
+│       ├── 03-positions.spec.ts   # 23 E2E-теста  (BC-IT-01..BC-IT-23)
+│       ├── 04-invoice.spec.ts     # 15 E2E-тестов (BC-IN-01..BC-IN-15)
+│       ├── 05-comments.spec.ts    # 13 E2E-тестов (BC-CM-01..BC-CM-13)
+│       ├── 06-api.spec.ts         # 17 E2E-тестов (BC-AP-01..BC-AP-17)
+│       └── 07-ui-resilience.spec.ts # 11 E2E-тестов (BC-UI-01..BC-UI-11)
 ├── cases/BC/
 │   ├── cases.json                 # Машиночитаемый реестр 117 тест-кейсов (7 сьютов)
 │   ├── cases.md                   # Оформленная документация тест-кейсов со сводкой и скриншотами
@@ -143,8 +151,9 @@ npm run build
 npm start
 
 # Автотесты
-npm test              # 26 unit + API тестов (Vitest; работает без предварительного build)
-npm run test:e2e      # 17 сквозных E2E-сценариев (Playwright Chromium)
+npm test              # 32 unit + API теста (Vitest; работает без предварительного build)
+npm run test:coverage # Замер v8-покрытия (98.36% строк, 100% функций)
+npm run test:e2e      # 117 отдельных E2E-тестов 1-в-1 с тест-кейсами (Playwright Chromium, 4 воркера)
 npm run test:all      # Полный конвейер: typecheck -> build -> Vitest -> Playwright E2E
 ```
 
@@ -167,10 +176,9 @@ npm run test:all      # Полный конвейер: typecheck -> build -> Vit
   5. Вопросы менеджеру (`BC-CM-*`)
   6. REST API и бэкенд (`BC-AP-*`)
   7. Адаптивность, вёрстка и отказоустойчивость (`BC-UI-*`)
-- **Автотесты (43 теста в 3 файлах):**
-  - `tests/statusMachine.test.ts` — 8 unit-тестов (доменная логика, копейки, сверка `order.json` ↔ `positions.csv`, форматирование и склонения);
-  - `tests/api.test.ts` — 18 интеграционных API-тестов (`Fastify.inject` + `:memory:` SQLite, все эндпоинты, коды `200/201/400/404/409/422/429`, изоляция сессий, инъекции в `X-Demo-Session`, работа без `dist/`);
-  - `tests/e2e/cabinet.spec.ts` — 17 E2E-тестов Playwright (все 6 сценариев, степпер, фильтры, поиск, реальное скачивание и inline-просмотр PDF, форма комментариев с XSS и валидацией, 6 ширин экрана, 0 внешних CDN, обработка HTTP 500, защита от двойного клика, `prefers-reduced-motion`).
+- **Автотесты (149 тестов: 117 E2E + 32 unit/API):**
+  - **Playwright E2E (`tests/e2e/01-header.spec.ts` … `07-ui-resilience.spec.ts`)** — **117 отдельных E2E-тестов** (строго 1 тест на 1 тест-кейс `BC-XX-NN`), запускаются параллельно на 4 воркерах с изолированными сессиями (~31 с);
+  - **Vitest unit + API (`tests/*.test.ts`)** — **32 теста** (`statusMachine.test.ts` — 8, `db.test.ts` — 3, `apiClient.test.ts` — 3, `api.test.ts` — 18) с v8-покрытием **98.36% строк / 100% функций** (`shared/types.ts` и `server/statusMachine.ts` — 100%).
 
 ---
 
@@ -178,6 +186,6 @@ npm run test:all      # Полный конвейер: typecheck -> build -> Vit
 
 1. Все денежные изменения проверены в целых копейках; `npm run typecheck` — 0 ошибок.
 2. `npm test` проходит даже при удалённом `dist/` (`rm -rf dist && npm test`).
-3. `npm run test:all` зелёный (Vitest 26/26 + Playwright E2E 17/17).
+3. `npm run test:coverage` и `npm run test:all` зелёные (Vitest 32/32 + Playwright E2E 117/117).
 4. При добавлении/изменении поведения обновлены `cases/BC/cases.json` и переэкспортированы `cases.md`, `qase.csv`, `qase-api.json`.
 5. Обновлён этот `AGENTS.md`, если изменились архитектура, контракты API или команды запуска.

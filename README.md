@@ -72,8 +72,9 @@ npm start
 
 # 4. Проверка типов и автотесты
 npm run typecheck
-npm test              # 26 unit + API тестов (Vitest)
-npm run test:e2e      # 17 сквозных E2E-сценариев (Playwright)
+npm test              # 32 unit + API теста (Vitest)
+npm run test:coverage # Отчёт v8-покрытия (98.36% строк, 100% функций)
+npm run test:e2e      # 117 отдельных E2E-тестов 1-в-1 с тест-кейсами (Playwright)
 npm run test:all      # typecheck + build + Vitest + Playwright E2E
 ```
 
